@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+      <meta name="theme-color" content="#E0C200">
+
+    <title>Liceo de Colombia Bilingüe</title>
+  
+    <link rel="icon" type="image/png" href="/cdn/favicon.png">
+  <link rel="shortcut icon" href="/cdn/favicon.png">
+  
+      <link rel="manifest" href="https://lcb.phidias.co/system/appmanifest">
+    <script type="text/javascript" src="/cdn/system/notification/initialize.js"></script>
+    <script type="module" src="/cdn/system/notification/load.js"></script>
+      
+    <link rel="stylesheet" type="text/css" media="screen" href="/cdn/index-vue.css?20230726-2">
+  <link rel="stylesheet" type="text/css" media="screen" href="/cdn/index-box.css?20230818">
+
+          
+  <style>
+    :root {
+      --phidias-box-color: #4EAA68;
+      --phidias-box-image: url(https://core.phidias.co/interface/xhtml/./img/login-background.jpg);
+    }
+  </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;1,100;1,200;1,300;1,400;1,500&amp;family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;1,100;1,200;1,300;1,400;1,500&amp;display=swap" rel="stylesheet">
+
+<link rel="stylesheet" type="text/css" media="screen" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css">
+<link rel="stylesheet" href="/cdn/lib/phidias-pwa.css?20261112">
+<link rel="stylesheet" href="/cdn/css/design-system.css?20261112">
+
+<script type="text/javascript">
+  var __=atob('dG9rZW4=');const PhidiasApp = {
+    url: "https://lcb.api.phidias.co",
+    language: "es",
+    timezone: "America/Bogota",
+    
+      }
+</script>
+
+<script src="/cdn/lib/phidias-pwa.umd.js?20261112"></script>
+
+<script>
+  const PhidiasI18n = PWA.i18n.provideI18n({
+    language: PhidiasApp.language,
+    fallbackLanguage: 'en',
+    currency: 'cop', //default currency
+    timeZone: "America/Bogota",
+    languages: {
+   es: 'Español (LA)',   es_ES: 'Español (ES)',   en: 'English',    ca: 'Català',    gl: 'Gallego',    it: 'Italiano',    fr: 'Français',    de: 'Deutsch',    pt: 'Português',    ja: 'Japanese', }, // Available language list
+  });
+  PhidiasI18n.updateDictionary(PhidiasApp.language, ({}))
+
+  function createPhidiasApp(options) {
+    return PWA.Vue.createApp({
+      ...options,
+      setup(props, context) {
+
+        PWA.api.provideClient('core', {
+          baseURL: 'https://lcb.phidias.co/',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+
+        PWA.api.provideClient('phi', {
+          baseURL: 'https://phi.co'
+        })
+
+                  PWA.api.provideClient('v4', {
+            baseURL: "https://lcb.api.phidias.co",
+                      })
+        
+        /* dialog polyfill */
+        PWA.Vue.onMounted(() => {
+          document.querySelectorAll('dialog').forEach(PWA.dialogPolyfill.registerDialog)
+        })
+
+        if (options.setup) {
+          return options.setup(props, context)
+        }
+      }
+    })
+  }
+
+
+  document.addEventListener("DOMContentLoaded", function (event) {
+    const containers = document.querySelectorAll('.pwa-container')
+    containers.forEach((containerElement) => {
+      createPhidiasApp({
+        components: {
+          UiIcon: PWA.ui.UiIcon,
+          UiItem: PWA.ui.UiItem,
+          UiInput: PWA.ui.UiInput,
+          UiButton: PWA.ui.UiButton,
+          UiCard: PWA.ui.UiCard,
+          UiDialog: PWA.ui.UiDialog,
+          UiTabs: PWA.ui.UiTabs,
+          UiTab: PWA.ui.UiTab,
+        },
+
+        setup() {
+          return {
+            window,
+            document
+          }
+        }
+      }).mount(containerElement)
+    })
+  })
+</script>
+
+
+
+	<style type="text/css">
+		
+body {
+  --ui-color-primary: #E0C200;
+  --ui-color-z1: #ededed;
+}
+
+/* !!! fix weird position bug.  #branches has an inline width set dynamically which is f'd when page takes long to load */
+#branches {
+  min-width: 70vw;
+}
+
+.UiDataTable {
+  max-height: 70vh;
+}
+
+fieldset .CmsBlock.UiInput {
+  margin: 0 0.25rem;
+  /* margin-bottom: 1.6rem; */
+  margin: 1rem 0.25rem;
+}
+
+fieldset .CmsBlock.UiInput--type-text {
+  flex: 1;
+}
+
+#pwa *,
+.UiWindow * {
+  box-sizing: border-box;
+}
+
+#pwa fieldset,
+div[data-tippy-root] fieldset,
+.UiDialog__contents fieldset,
+.UiWindow fieldset {
+  background: rgba(0,0,0, 0.02);
+  max-width: 650px;
+  padding: 50px 12px 12px 12px;
+}
+
+#pwa fieldset legend,
+div[data-tippy-root] fieldset legend,
+.UiDialog__contents fieldset legend,
+.UiWindow fieldset legend {
+  font-size: 1em;
+  padding: 0 16px;
+}
+
+.UiInputUrl__input {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+		</style>
+	<style type="text/css">
+		
+.phidias_privacy {
+  padding: 12px;
+}
+
+		</style>
+	<style type="text/css">
+		
+/* OCULTAR EL MENU DE PRIVACIDAD DEL DROPDOWN (!) */
+.phidias_toolbar_dropdown .UiDialog {
+  display: none;
+}
+
+#phidias_box_footer {
+  margin: 36px 0;
+  text-align: center;
+}
+
+#phidias_box_footer .UiDialog {
+  display: inline-block;
+  margin: auto;
+}
+
+#phidias_box_footer .UiItem {
+  --ui-item-padding: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#phidias_box_footer .UiItem:hover {
+  background-color: var(--ui-color-hover);
+}
+
+		</style>
+</head>
+
+<body>
+  <div id="phidias_box">
+    <div id="phidias_box_left" class="scroll">
+      <div id="phidias_box_top" data-v-app=""><div class="phidias_language_picker UiInput UiInput--type-select-native UiInput--full UiInput--enabled"><!----><div class="UiInput__body"><!----><select class="UiSelectNative UiInput__element" id="UiInput1" label="" subtext="" errors="" debounce="0"><!----><option value="es">Español (LA)</option><option value="es_ES">Español (ES)</option><option value="en">English</option><option value="ca">Català</option><option value="gl">Gallego</option><option value="it">Italiano</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ja">Japanese</option></select><!----><div class="UiInput__body--actions"></div></div><!----><!----></div></div>
+      <script>
+      createPhidiasApp({
+        components: {
+          UiInput: PWA.ui.UiInput
+        },
+        setup() {
+          const i18n = PWA.i18n.useI18n()
+          const configuredLanguages = ({
+   es: 'Español (LA)',   es_ES: 'Español (ES)',   en: 'English',    ca: 'Català',    gl: 'Gallego',    it: 'Italiano',    fr: 'Français',    de: 'Deutsch',    pt: 'Português',    ja: 'Japanese', })
+          const availableLanguages = Object.keys(configuredLanguages).map(k => ({ value: k, text: configuredLanguages[k] }))
+          return {
+            availableLanguages,
+            currentLanguage: i18n.language,
+            setLanguage: function(lang) {
+              window.location = 'https://lcb.phidias.co/language/change?to='+lang
+            }
+          }
+        }
+      }).mount('#phidias_box_top')
+      </script>
+
+      <div align="center">
+        <img id="phidias_box_logo" src="https://lcb.phidias.co/interface/xhtml/./img/label.png">
+      </div>
+
+      <div id="phidias_box_contents">
+            
+
+<style>
+body {
+    --phidias-box-image: url(https://core.phidias.co/interface/xhtml/img/login-background-error.jpg) center center / cover;
+}
+</style>
+
+
+
+<script>
+    var lcount = 0;
+    function checksubmit(event) {
+        lcount++;
+        if (lcount >= 5) {
+            event.stopPropagation();
+            event.preventDefault();
+            return false;
+        }
+        return true;
+    }
+
+    if ( window.history.replaceState ) {
+        window.history.replaceState( null, null, window.location.href );
+    }
+
+    var heightInput, heightSwitch = null;
+    document.addEventListener("DOMContentLoaded", function(){
+        heightInput = document.querySelector("input.height-input");
+        heightSwitch = document.getElementById("height-sw");
+
+        if(heightInput && heightSwitch){
+            heightInput.addEventListener("keyup", function(evt){
+                if(evt.target.value.length > 0){
+                    heightSwitch.classList.remove("hidden-block");
+                }else{
+                    heightSwitch.classList.add("hidden-block");
+                }
+            });
+
+            heightSwitch.addEventListener("click", function(evt){
+                if(heightInput.type == "password"){
+                    heightInput.type = "text";
+                    heightSwitch.src = heightSwitch.src.replace("hide.png", "view.png");
+                    heightSwitch.title = heightSwitch.dataset.hideTitle;
+                }else{
+                    heightInput.type = "password";
+                    heightSwitch.src = heightSwitch.src.replace("view.png", "hide.png");
+                    heightSwitch.title = heightSwitch.dataset.showTitle;
+                }
+            });
+        }
+    });
+</script>
+
+<style>
+    #height-sw{
+        position: absolute;
+        margin-left: 5px;
+        cursor: pointer;
+    }
+    .hidden-block{
+        visibility: hidden;
+        display: none;
+    }
+</style>
+
+<div>
+    <div class="authorization_error">
+        <h1>Error al iniciar sesión</h1>
+        <p>Nombre de usuario o contraseña incorrectos</p>
+    </div>
+
+    <form method="post" action="" autocomplete="off" onsubmit="return checksubmit(event)">
+        <div class="field">
+            <label>Usuario</label>
+            <input type="text" name="_width" id="autofocus" autofocus="" autocorrect="off" autocapitalize="off" spellcheck="false" value="" style="">
+        </div>
+
+        <div class="field">
+            <label>Contraseña</label>
+            <input type="password" name="_height" class="height-input" style="">
+            <img src="/cdn/authentication/../img/hide.png" id="height-sw" title="Ver contraseña" data-show-title="Ver contraseña" data-hide-title="Ocultar contraseña" class="hidden-block">
+        </div>
+
+        <div class="recovery-pw">
+            <div class="recovery-pw-left">
+                <div class="remindme">
+                    <input id="remindme-box" type="checkbox" name="remember" value="1" style="">
+                    <label for="remindme-box" style="margin-left: 5px;">Recordarme</label>
+                </div>
+            </div>
+                        <div class="recovery-pw-right">
+                <small><a href="https://lcb.phidias.co/person/password/remind" style="color: #dc2626; font-weight: normal;" title="Restablece tu contraseña o crea una nueva">Restablecer o crear contraseña</a></small>
+            </div>
+                    </div>
+
+        <input type="submit" value="Ingresar" class="primaryButton" style="">
+                    <a href="https://lcb.phidias.co/person/password/magiclink">
+                <input type="button" value="Ingresar sin contraseña" class="secondaryButton" style="">
+            </a>
+            </form>
+
+    
+    
+    </div>
+
+
+      </div>
+
+      <div id="phidias_box_footer" data-v-app=""><div class="UiDialog"><div class="UiDialog__trigger" tabindex=""><div class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-information" full-value="mdi:information"></span></span><div class="UiItem__body"><div class="UiItem__text">Aviso de privacidad</div><!----><!----></div><!----><!----></div></div><dialog class="UiDialog__dialog"><form class="UiDialog__box" method="dialog"><!----><!----><div class="UiDialog__contents"><div class="phidias_privacy"><h2>Aviso de privacidad</h2><p>Phidias tiene el rol de encargado sobre los datos personales recopilados por sus clientes, y como encargado, su responsabilidad es resguardarlos, custodiarlos y garantizar su seguridad en términos de disponibilidad, integridad y confidencialidad. En ningún caso y en ninguna circunstancia Phidias recolecta bajo su propio nombre esta información.</p></div></div><footer class="UiDialog__footer"><!----><button type="button" class="UiButton UiButton--component UiButton--only-icon UiDialog__cancelButton UiButton--cancel UiDialog__cancelButton UiButton--cancel" style="--ui-button-loading-label: ''; display: block;">Cerrar</button><!----></footer></form></dialog></div></div>
+
+<script>
+createPhidiasApp({
+  components: {
+    UiDialog: PWA.ui.UiDialog,
+    UiItem: PWA.ui.UiItem,
+  }
+}).mount('#phidias_box_footer')
+</script>
+
+
+
+    </div>
+    <div id="phidias_box_image"></div>
+  </div>
+
+
+
+</body></html>

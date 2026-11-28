@@ -1,0 +1,3252 @@
+<!DOCTYPE html><html lang="en" translate="no" data-theme="light" slick-uniqueid="1"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+      <meta name="theme-color" content="#E0C200">
+  <meta name="robots" content="noindex">
+
+      <title>Liceo de Colombia Bilingüe</title>
+  
+      <link rel="icon" type="image/png" href="/cdn/favicon.png">
+    <link rel="shortcut icon" href="/cdn/favicon.png">
+  
+      <link rel="manifest" href="https://lcb.phidias.co/system/appmanifest">
+    <script type="text/javascript" src="/cdn/system/notification/initialize.js"></script>
+    <script type="module" src="/cdn/system/notification/load.js"></script>
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Liceo de Colombia Bilingüe">
+    <link rel="apple-touch-icon" href="https://core.phidias.co/interface/xhtml/img/pwa/icons/icon_192.png">
+      
+  <script type="text/javascript">
+  var langJs = {
+    noResults: 'No hay resultados',
+    wrongAccountNumber: 'Número de cuenta incorrecto',
+    enterTheIBANNumber: 'Digite el número IBAN',
+    enterTheBIC: 'Digíte el BIC',
+    EnterYourAccountNumber: 'Digite el número de su cuenta',
+    remove: 'quitar',
+    apply: 'Aplicar',
+    submit: 'Aceptar',
+    since: 'Desde',
+    until: 'Hasta',
+    addFilter: 'Agregar filtro',
+    and: 'y',
+    changePassword1: 'La contraseña debe tener al menos 6 caracteres',
+    changePassword2: 'Debes usar al menos una mayúscula, una minúscula y un número',
+  };
+</script>
+
+  <script type="text/javascript">
+    var nativeRequest = typeof Request != 'undefined' ? Request : null;
+    var nativeEvent = typeof Event != 'undefined' ? Event : null;
+  </script>
+
+  <link rel="stylesheet" type="text/css" media="screen" href="/cdn/css/compiled.css?20260129">
+  <script type="text/javascript" src="/cdn/js/compiled.js?20260909"></script>
+  <script type="text/javascript">
+    var mooRequest = Request;
+    var mooEvent = Event;
+    var GlobalLang = 'es';
+  </script>
+
+  
+  
+  <link rel="stylesheet" type="text/css" media="screen" href="/cdn/css/responsive.css?20251202-2"> 
+  <link rel="stylesheet" type="text/css" media="screen" href="/cdn/index-vue.css?20250809">
+  <link rel="stylesheet" type="text/css" media="print" href="/cdn/index-print.css?20260917-2">
+
+  <script type="text/javascript" src="/cdn/js/responsive.js?20260707"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-554GSP04Q0"></script>
+  <script>
+  
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-554GSP04Q0');
+  
+  </script>
+
+  
+
+
+<link href="//netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome.css" rel="stylesheet">
+	<style type="text/css">
+		
+#phidias_content {
+  padding: 0 !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+}
+
+.phidias_bubble {
+    padding: 12px !important;
+    background-color: var(--ui-bg-primary);
+    border-radius: 4px;
+}
+
+.phidias_bubble:empty {
+    display: none;
+}
+
+.phidias_bubble .field:last-child {
+    border-bottom: none !important;
+}
+
+div.entity {
+  margin: 0;
+  padding: 0;
+}
+
+div.entity .title {
+  margin: 0;
+}
+
+		</style>
+	<style type="text/css">
+		
+.dash {
+  background-color: #fff;
+  border-radius: 5px;
+}
+
+#phidias_tour_banner {
+    max-width: 1064px;
+}
+
+/* Estilos nuevos (estan en index-vue.css, pero se agregan aca mientras NO este activa la nueva interfaz) */
+.dashboard_list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+}
+
+.dashboard_list_item {
+  --ui-item-padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.dashboard_list_item .UiItem__badge {
+  width: 16px;
+  height: 16px;
+}
+
+.dashboard_list_item .UiItem__icon {
+  font-size: 14pt;
+}
+
+.dashboard_list_item .UiIcon__image {
+  background-position: center;
+}
+
+.dashboard_list_item:hover {
+  background-color: var(--ui-color-background);
+}
+
+/* Este falta agregarlo en index-vue.css!!!! */
+.dashboard_list_item .UiItem__text {
+    white-space: normal;
+}
+
+		</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;1,100;1,200;1,300;1,400;1,500&amp;family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;1,100;1,200;1,300;1,400;1,500&amp;display=swap" rel="stylesheet">
+
+<link rel="stylesheet" type="text/css" media="screen" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css">
+<link rel="stylesheet" href="/cdn/lib/phidias-pwa.css?20261112">
+<link rel="stylesheet" href="/cdn/css/design-system.css?20261112">
+
+<script type="text/javascript">
+  var __=atob('dG9rZW4=');const PhidiasApp = {
+    url: "https://lcb.api.phidias.co",
+    language: "es",
+    timezone: "America/Bogota",
+    [__]: "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcHBsaWNhdGlvbiI6InYzIiwiaXNzIjoidjMiLCJpYXQiOjE3OTUxMTcyMjMsImV4cCI6MTc5NTEyNDQyMywiaWQiOiIxMTg1NiIsInN1YiI6IjExODU2IiwidHlwZSI6IjIifQ.zV9q1F-_zggwxJxZbpkZT5iZMib0S7NOR9naiv6RJ9I",
+            user: {
+      id: '11856',
+      text: ("Cristian Julian Cardenas Parra"),
+      icon: 'https://phidias-storage-1.s3.amazonaws.com/lcb/pictures/current/picture_bce89a69519a717ca60c1e0c7d12bb67.jpg',
+      gender: '1',
+    }
+      }
+</script>
+
+<script src="/cdn/lib/phidias-pwa.umd.js?20261112"></script>
+
+<script>
+  const PhidiasI18n = PWA.i18n.provideI18n({
+    language: PhidiasApp.language,
+    fallbackLanguage: 'en',
+    currency: 'cop', //default currency
+    timeZone: "America/Bogota",
+    languages: {
+   es: 'Español (LA)',   es_ES: 'Español (ES)',   en: 'English',    ca: 'Català',    gl: 'Gallego',    it: 'Italiano',    fr: 'Français',    de: 'Deutsch',    pt: 'Português',    ja: 'Japanese', }, // Available language list
+  });
+  PhidiasI18n.updateDictionary(PhidiasApp.language, ({}))
+
+  function createPhidiasApp(options) {
+    return PWA.Vue.createApp({
+      ...options,
+      setup(props, context) {
+
+        PWA.api.provideClient('core', {
+          baseURL: 'https://lcb.phidias.co/',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+
+        PWA.api.provideClient('phi', {
+          baseURL: 'https://phi.co'
+        })
+
+                  PWA.api.provideClient('v4', {
+            baseURL: "https://lcb.api.phidias.co",
+            [__]: PhidiasApp[__]          })
+        
+        /* dialog polyfill */
+        PWA.Vue.onMounted(() => {
+          document.querySelectorAll('dialog').forEach(PWA.dialogPolyfill.registerDialog)
+        })
+
+        if (options.setup) {
+          return options.setup(props, context)
+        }
+      }
+    })
+  }
+
+
+  document.addEventListener("DOMContentLoaded", function (event) {
+    const containers = document.querySelectorAll('.pwa-container')
+    containers.forEach((containerElement) => {
+      createPhidiasApp({
+        components: {
+          UiIcon: PWA.ui.UiIcon,
+          UiItem: PWA.ui.UiItem,
+          UiInput: PWA.ui.UiInput,
+          UiButton: PWA.ui.UiButton,
+          UiCard: PWA.ui.UiCard,
+          UiDialog: PWA.ui.UiDialog,
+          UiTabs: PWA.ui.UiTabs,
+          UiTab: PWA.ui.UiTab,
+        },
+
+        setup() {
+          return {
+            window,
+            document
+          }
+        }
+      }).mount(containerElement)
+    })
+  })
+</script>
+
+
+
+	<style type="text/css">
+		
+body {
+  --ui-color-primary: #E0C200;
+  --ui-color-z1: #ededed;
+}
+
+/* !!! fix weird position bug.  #branches has an inline width set dynamically which is f'd when page takes long to load */
+#branches {
+  min-width: 70vw;
+}
+
+.UiDataTable {
+  max-height: 70vh;
+}
+
+fieldset .CmsBlock.UiInput {
+  margin: 0 0.25rem;
+  /* margin-bottom: 1.6rem; */
+  margin: 1rem 0.25rem;
+}
+
+fieldset .CmsBlock.UiInput--type-text {
+  flex: 1;
+}
+
+#pwa *,
+.UiWindow * {
+  box-sizing: border-box;
+}
+
+#pwa fieldset,
+div[data-tippy-root] fieldset,
+.UiDialog__contents fieldset,
+.UiWindow fieldset {
+  background: rgba(0,0,0, 0.02);
+  max-width: 650px;
+  padding: 50px 12px 12px 12px;
+}
+
+#pwa fieldset legend,
+div[data-tippy-root] fieldset legend,
+.UiDialog__contents fieldset legend,
+.UiWindow fieldset legend {
+  font-size: 1em;
+  padding: 0 16px;
+}
+
+.UiInputUrl__input {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+		</style>
+
+<script src="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.js.iife.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.css">
+	<style type="text/css">
+		
+#v4_dashboard_inbox .dashboard_list_item {
+    font-size: 1.1em;
+}
+
+#v4_dashboard_inbox .dashboard_list_item .UiItem__actions {
+    pointer-events: none !important;
+}
+
+#v4_dashboard_inbox .message_item_counter {
+    font-size: 0.9em;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 4px;
+    background-color: var(--ui-color-hover);
+}
+
+#v4_dashboard_billboard .contents .description img {
+    max-width: 100%;
+    height: auto;
+}
+
+.dash .contents table td div, .dash .contents table td {
+    white-space: normal !important;
+}
+
+.dash .contents table td {
+    padding-top: 3px !important;
+}
+
+		</style>
+	<style type="text/css">
+		
+
+.form_list {
+    clear: both;
+    margin-top: 1.5em;
+}
+
+.form_list_item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+.form_list_item:hover {
+    background-color: #ffff8855;
+}
+
+.form_list_item label {
+    font-weight: normal;
+    opacity: 0.8;
+    min-width: 25%;
+    margin-right: 0.5em;
+}
+
+.form_list_item span {
+    font-weight: 500;
+}
+
+.form_list .person {
+    padding: 0;
+    background: none;
+}
+
+		</style>
+	<style type="text/css">
+		
+.ProcessListItem {
+    align-items: flex-start !important;
+}
+
+.ProcessListItem .UiItem__text {
+    font-weight: bold;
+    white-space: normal;
+}
+
+.ProcessListItem .UiItem__icon {
+    position: relative;
+    top: 3px;
+}
+
+.ProcessListItem__target {
+    margin-bottom: 4px;
+}
+
+.ProcessListItem__endDate {
+    display: inline-block;
+    font-size: 0.8em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background-color: var(--ui-color-hover);
+
+}
+
+		</style>
+	<style type="text/css">
+		
+#dashboard_panel_files .UiDetails__contents {
+    padding-right: 0;
+}
+
+.dashboard_file_item {
+    align-items: flex-start !important;
+    user-select: none;
+    border-bottom: 1px dotted #ddd;
+}
+
+
+		</style>
+	<style type="text/css">
+		
+.dashboard_person_item {
+    font-size: 1.4em;
+    align-items: center !important;
+    padding: 5px;
+}
+
+.dashboard_person_item .UiIcon__image {
+    width: 48px !important;
+    height: 48px !important;
+    background-size: cover !important;
+    border-radius: 5px;
+}
+
+		</style>
+	<style type="text/css">
+		
+    .non-visible{
+        display: none;
+        visibility: hidden;
+    }
+    #online-status-wraper {
+        background: none repeat scroll 0 0 rgba(0, 0, 0, 0);
+        border: 0 none;
+        height: 40px;
+        left: 50%;
+        margin-left: -50px;
+        margin-top: -50px;
+        position: fixed;
+        top: 53px;
+        width: 200px;
+        z-index: 9999999;
+    }
+    #online-status-dialog {
+        color: #D8000C !important;
+        background-color: #FFBABA !important;
+        border: 1px solid;
+        border-radius: 5px;
+        display: block;
+        height: 40px;
+        line-height: 40px;
+        margin: 0;
+        padding: 1px;
+        text-align: center;
+        width: 200px;
+        box-shadow: 3px 3px 5px #888888;
+    }
+    .auth-help-container{
+        text-align: right;
+    }
+
+    span.permission-block{
+        color: #000;
+        display: inline-block;
+        z-index: 1;
+        font-size: 12px;
+        margin:0 10px 0 10px;
+        padding: 3px;
+        border: 2px solid #fff;
+    }
+
+    span.permission-block.fetched{
+        color: #00529B;
+        background-color: #BDE5F8;
+    }
+
+    span.permission-block.authorized{
+        color: #4F8A10;
+        background-color: #DFF2BF;
+    }
+
+    span.permission-block.non-authorized{
+        color: #D8000C;
+        background-color: #FFD2D2;
+    }
+
+    .hidden-block{
+        visibility: hidden;
+        display: none;
+    }
+
+    #stayconnected{
+        margin-right: 10px;
+        border-left: 3px solid var(--phi-color-main);
+        border-radius: 3px 0 0 3px;
+    }
+
+    #stayconnected:hover{
+        border-left-width: 5px;
+    }
+
+		</style>
+
+  <meta name="theme-color" content="#E0C200">
+  	<style type="text/css">
+		
+  body {
+    --ui-color-primary: #E0C200;
+  }
+  
+		</style>
+	<style type="text/css">
+		
+/* Expanded/collapsed spacing in TOOLBAR */
+#phidias_container.--collapsed .phidias_sidebar_content {
+  display: none;
+}
+
+#phidias_container.--collapsed #phidias_toolbar {
+  margin-left: 56px;
+}
+
+#phidias_left {
+  position: relative;
+}
+
+#phidias_left_toggler {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 3;
+
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+
+  border-radius: 4px;
+  cursor: pointer;
+
+  background-color: var(--ui-bg-primary);
+  color: var(--ui-color-text-disabled);
+}
+
+#phidias_left_toggler:hover {
+  color: var(--ui-color-text-small);
+}
+
+.phidias_sidebar_content {
+  box-sizing: border-box;
+  width: 250px;
+  padding: 0 10px;
+  background-color: var(--ui-bg-primary);
+  min-height: 100%;
+  user-select: none;
+}
+
+#phidias_logo_container {
+  display: block;
+  margin-top: 0;
+  background-color: var(--ui-bg-primary);
+}
+
+#phidias_left {
+  --ui-bg-primary: var(--color-surface, #fff);
+}
+
+
+#phidias_sidebar .UiDetails > .UiDetails__contents {
+  padding: 0 0 8px 16px;
+}
+
+#phidias_sidebar_input {
+  width: 100%;
+  font-size: 0.9em;
+  padding-left: 32px;
+}
+
+.main_side_input {
+  position: sticky;
+  top: 0;
+  background: transparent;
+  z-index: 2;
+  padding: 6px 0;
+  margin-bottom: 8px;
+}
+
+.main_side_input>.UiIcon {
+  position: absolute;
+  top: 18px;
+  left: 12px;
+  pointer-events: none;
+}
+
+#phidias_sidebar_input:focus {
+  border-bottom: 1px solid var(--ui-color-primary);
+}
+
+.MenuItem {
+  cursor: pointer;
+  border-radius: 4px;
+  margin-bottom: 4px;
+
+  transition: all var(--ui-duration-snap);
+
+  font-size: 0.9em;
+
+  --ui-item-padding: 9px 14px;
+  padding-left: 10px;
+  gap: 16px;
+}
+
+.MenuItem .UiItem__icon {
+  font-size: 16px;
+}
+
+#phidias_sidebar .MenuItem {
+  border-radius: 4px;
+}
+
+.MenuItem:hover {
+  background-color: var(--ui-color-hover);
+}
+
+/*
+.MenuLink {
+  background-color: rgba(0,0,0, 0.03);
+}
+*/
+
+.MenuLink--active {
+  font-weight: 500;
+
+  background-color: var(--ui-color-primary) !important;
+  color: #fff;
+}
+
+
+.UiTree__children .MenuLink--active {
+  opacity: 0.5;
+}
+
+.MenuGroup--open {
+  font-weight: 500;
+  background-color: rgba(0,0,0,0.08);
+}
+
+
+.MenuGroup--active {
+  font-weight: 500;
+}
+
+.MenuGroup--depth0.MenuGroup--active {
+  background-color: var(--ui-color-primary) !important;
+  color: #fff;
+}
+
+.MenuGroup--depth1.MenuGroup--active {
+  background-color: var(--ui-color-primary) !important;
+  color: #fff;
+  opacity: 0.7;
+}
+
+		</style>
+	<script language="javascript" type="text/javascript">
+		
+var isDraggingPerson = false
+
+/* Imagen junto al cursor en drag (muñequito que patalea) */
+let floatingGhost;
+
+document.addEventListener('dragstart', (e) => {
+    if (!e.target.classList.contains('person')) {
+      return;
+    }
+
+    e.dataTransfer.setDragImage(new Image(), 0, 0); // Invisible drag image
+
+    floatingGhost = document.createElement('img');
+    floatingGhost.src = '/cdn/img/ghost.png'; // Empieza quieto
+    floatingGhost.style.position = 'fixed';
+    floatingGhost.style.pointerEvents = 'none';
+    floatingGhost.style.zIndex = 9999;
+    floatingGhost.style.width = '30px';
+    floatingGhost.style.height = '26px';
+    document.body.appendChild(floatingGhost);
+
+    updateGhostPosition(e);
+
+    // Empezar a patalear despues de 2 segundos
+    setTimeout(() => floatingGhost && (floatingGhost.src = '/cdn/img/ghost.gif'), 2000);
+});
+
+document.addEventListener('drag', updateGhostPosition);
+document.addEventListener('dragend', () => {
+    if (floatingGhost) {
+        floatingGhost.remove();
+        floatingGhost = null;
+    }
+});
+
+function updateGhostPosition(e) {
+    if (floatingGhost && e.pageX && e.pageY) {
+        floatingGhost.style.left = `${e.pageX + 10}px`;
+        floatingGhost.style.top = `${e.pageY + 10}px`;
+    }
+}
+
+
+function dragover_handler(ev) {
+  if (!isDraggingPerson) {
+    return false
+  }
+
+  ev.preventDefault();
+  ev.dataTransfer.dropEffect = "move";
+}
+
+function drop_handler(ev) {
+  const elemId = ev.dataTransfer.getData("text/plain")
+  let personId = null
+  if (elemId.startsWith('http')) {
+    const matches = elemId.match(/person=([0-9]+)/)
+    personId = matches[1]
+  } else {
+    personId = elemId.replace('phidias_person_', '')
+  }
+  if (!personId) {
+    return false
+  }
+
+  let formData = new FormData()
+  formData.append('people[]', personId)
+
+  fetch("/navigation/open?json=1",
+    { method: "post", body: formData })
+    .then((res) => res.json())
+    .then((arrNewTabs) => tabs.value.push(...arrNewTabs))
+
+  isDraggingPerson = false
+}
+
+function dragstart_handler(ev) {
+  ev.dataTransfer.setData("text/plain", ev.target.id)
+  isDraggingPerson = true
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const personElements = document.querySelectorAll("*[person_role], *[id^=phidias_person_]")
+  personElements.forEach(node => {
+    node.setAttribute('draggable', true)
+    node.addEventListener("dragstart", dragstart_handler)
+  })
+})
+
+		</script>
+	<style type="text/css">
+		
+.phidias_privacy {
+  padding: 12px;
+}
+
+		</style>
+	<style type="text/css">
+		
+#phidias_toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  margin: 0;
+  margin-left: 12px;
+}
+
+.close_all_tabs {
+  cursor: pointer;
+  user-select: none;
+  text-align: right;
+  font-size: 0.9em;
+  font-weight: 500;
+  border-radius: 0 0 8px 8px;
+
+  --ui-item-padding: 8px 12px;
+}
+
+.close_all_tabs .UiIcon {
+  order: 2;
+  width: 26px;
+}
+
+.close_all_tabs:hover {
+  color: #fff;
+  background-color: var(--ui-color-danger) !important;
+}
+
+#phidias_tabs {
+  flex: 1;
+  min-width: 0;
+  min-height: 50px;
+
+  --ui-duration-snap: 0;
+}
+
+#phidias_tabs .phidias_interface_tab {
+  border-radius: 0 0 var(--ui-border-radius) var(--ui-border-radius);
+  background-color: #f7f7f7;
+  max-width: 275px;
+  white-space: nowrap;
+}
+
+#phidias_tabs .phidias_interface_tab .UiItem__subtext {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.phidias_interface_tab {
+  align-items: center;
+  --ui-item-padding: 0 8px;
+  padding: 0 8px;
+  line-height: 15px;
+
+  box-sizing: border-box;
+  height: 50px;
+
+  .UiItem__text {
+    font-weight: 500;
+  }
+}
+
+
+/* Fix screwy "Administration" tab */
+.phidias_admin_tab.phidias_interface_tab .UiIcon__image {
+  width: 20px !important;
+  background-size: contain !important;
+  opacity: 0.6;
+  background-position: center;
+  margin: 0 4px 0 8px;
+}
+
+.phidias_admin_tab.phidias_interface_tab--active .UiIcon__image {
+  background-image: url("/cdn/img/phidias_icon_white.svg") !important;
+  opacity: 1;
+}
+
+#phidias_toolbar_mobile .phidias_admin_icon.MainToolbarIcon .UiIcon__image {
+  background-image: url("/cdn/img/phidias_icon_white.svg") !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+
+.phidias_interface_tab .UiItem__body:last-child {
+  padding-right: 1em;
+}
+
+/* User image in tabs */
+.phidias_interface_tab .UiIcon__image {
+  overflow: hidden;
+  background-size: cover !important;
+  width: 32px !important;
+  height: 36px !important;
+  border-radius: var(--ui-border-radius);
+}
+
+.phidias_interface_tab:hover {
+  background-color: var(--ui-color-hover) !important;
+}
+
+.phidias_interface_tab--active, .phidias_interface_tab--active:hover {
+  background-color: var(--ui-color-primary) !important;
+  color: #fff;
+}
+
+.phidias_toolbar_icon {
+  display: flex;
+  font-size: 16pt;
+  width: 36px;
+  height: 36px;
+
+  overflow: hidden;
+  border-radius: var(--ui-border-radius);
+  border: 3px solid var(--ui-color-primary);
+
+  box-sizing: border-box;
+  margin: 0 8px;
+  margin-top: 4px;
+}
+
+.phidias_toolbar_icon .UiIcon__image {
+  background-size: cover !important;
+}
+
+
+.phidias_toolbar_dropdown {
+  background: var(--ui-bg-primary);
+  padding: 10px;
+  border-radius: var(--ui-border-radius);
+  overflow: hidden;
+}
+
+.phidias_toolbar_dropdown .UiItem {
+  border-radius: var(--ui-border-radius);
+  --ui-item-padding: 8px 12px;
+  font-weight: 500;
+  font-size: 0.9em;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+.phidias_toolbar_dropdown .UiItem:hover {
+  background-color: var(--ui-color-hover);
+}
+
+.phidias_toolbar_dropdown .phidias_item_logout {
+  border-radius: var(--ui-border-radius);
+  padding-top: 8px;
+  margin-top: 8px;
+  border-top: 1px solid #ccc;
+  background-color: var(--ui-color-primary) !important;
+  color: #fff;
+}
+
+.phidias_toolbar_dropdown .phidias_language_picker {
+  margin-bottom: 8px;
+}
+
+.phidias_toolbar_dropdown .phidias_language_picker select {
+  width: 100%;
+}
+
+.phidias_toolbar_dropdown a {
+    text-decoration: none;
+}
+
+
+.InterfaceTabs__button {
+  margin: 0 0.7em;
+  opacity: 0.5;
+  height: 38px;
+}
+
+.InterfaceTabs__button:hover {
+  opacity: 1;
+}
+
+.phidias_search_button {
+  border-radius: var(--ui-border-radius);
+  background-color: var(--ui-color-primary) !important;
+  color: #fff;
+  margin: 0 8px;
+  --ui-item-padding: 8px 11px;
+}
+
+.quicklinks {
+  display: grid;
+  grid-template-columns: repeat(3, 93px);
+}
+
+.quicklinks__item {
+  background: red;
+  text-align: center;
+}
+
+.quicklinks .UiItem {
+  width: auto;
+  text-align: center;
+  min-width: auto;
+  display: block;
+}
+
+.quicklinks .UiItem .UiItem__body {
+  font-size: 10px;
+}
+
+.quicklinks .UiItem .UiItem__body .UiItem__text {
+    white-space: normal;
+}
+
+.quicklinks .UiItem .UiIcon {
+  font-size: 22px;
+}
+
+		</style>
+	<style type="text/css">
+		
+.phidias_scrim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999; /* fight vs .phi-state-feed .controls (which has z-index: 1000) */
+
+  background-color: rgba(0,0,0, 0.5);
+  display: flex;
+  justify-content: center;
+
+  transition: all var(--ui-duration-snap);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.phidias_scrim_close {
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 18px;
+  color: #666;
+}
+
+.phidias_scrim--open {
+  opacity: 1;
+  pointer-events: initial;
+}
+
+.phidias_scrim .phidias_interface_tab {
+  border-radius: 4px;
+}
+
+
+.phidias_mobile_panel {
+  margin: 16px;
+  border-radius: 5px;
+  background-color: #fff;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+
+  transition: all var(--ui-duration-snap);
+  transform: translateY(-5%);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+
+  width: 100%;
+  max-height: 90vh;
+  max-width: 95vw;
+
+  position: absolute;
+  top: -4px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.phidias_tab_list {
+  padding: 12px;
+
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.phidias_tab_list .UiItem {
+  margin: 4px 0;
+}
+
+.phidias_mobile_panel--open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: initial;
+  z-index: 10;
+}
+
+#phidias_toolbar_mobile {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+
+  background-color: var(--ui-color-primary);
+  color: #fff;
+}
+
+#phidias_toolbar_mobile .MainToolbarItem {
+  flex: 1;
+  align-self: stretch;
+  --ui-item-padding: 6px 16px;
+  user-select: none;
+  border-right: 1px solid #FFFFFF22;
+}
+
+.phidias_search_icon {
+  border-right: 1px solid #FFFFFF22;
+}
+
+#phidias_toolbar_mobile .MainToolbarItem .UiItem__text {
+  font-weight: bold;
+}
+
+#phidias_toolbar_mobile .MainToolbarItem .UiItem__subtext {
+  order: -1;
+  opacity: 0.6;
+  line-height: 9px;
+  margin-top: -6px;
+}
+
+#phidias_toolbar_mobile .MainToolbarItem .UiIcon {
+  font-size: 15pt;
+}
+
+#phidias_toolbar_mobile .MainToolbarIcon .UiIcon__image {
+  background-size: cover !important;
+  border-radius: 4px;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+#phidias_toolbar_mobile .MainToolbarIcon {
+  width: 56px;
+  height: 56px;
+  font-size: 15pt;
+  border-left: 1px solid #00000016;
+}
+
+.phidias_mobile_nav {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 46px;
+  bottom: 0;
+
+  background: #fff;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  border-radius: 0;
+
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+
+  transition: all var(--ui-duration-snap);
+  transform: translateX(-5%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.phidias_mobile_nav_header {
+  --ui-item-padding: 12px 16px;
+  font-size: 20px;
+}
+
+.phidias_mobile_nav_body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding: 12px;
+}
+
+
+.phidias_mobile_nav .UiDetails__contents {
+  padding: 0 0 0 12px;
+}
+
+.phidias_mobile_nav--open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: initial;
+}
+
+.phidias_mobile_nav .MenuItem {
+  font-size: 1em;
+  --ui-item-padding: 12px;
+}
+
+.phidias_option_list {
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+
+  padding-top: 14px;
+}
+
+.phidias_option_list > * {
+  box-sizing: border-box;
+  min-width: 84px;
+}
+
+.phidias_option_list .UiItem {
+  padding: 16px;
+  font-size: 0.8em;
+
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.phidias_option_list .UiItem__body {
+  justify-content: flex-start;
+}
+
+.phidias_option_list .UiItem__text {
+  text-align: center;
+  white-space: break-spaces;
+}
+
+.phidias_option_list .UiIcon {
+  font-size: 16pt;
+  color: #444;
+}
+
+
+/* Circulo alrededor del icono */
+.phidias_option_list .UiItem {
+  position: relative;
+}
+
+.phidias_option_list .UiItem::before {
+  content: ' ';
+  display: block;
+  position: absolute;
+  top: 4px;
+
+  width: 46px;
+  height: 46px;
+  border-radius: 40% 6px 40% 6px;
+
+  background: rgba(0,0,0, 0.05);
+}
+
+
+.phidias_card_footer {
+  padding: 12px;
+
+  display: flex;
+  flex-wrap: nowrap;
+
+  background-color: #f8f8f8;
+  border-radius: 0 0 5px 5px;
+}
+
+.phidias_card_footer .phidias_item_logout {
+  --ui-item-padding: 10px 16px;
+  border-radius: 4px;
+  background-color: var(--ui-color-primary);
+  color: #fff;
+  margin-left: auto;
+}
+
+.quicklinks_nav {
+  display: flex;
+  overflow-x: auto;
+  padding: 16px 0;
+  margin: 8px 13px;
+  white-space: nowrap;
+  border: 1px solid #DCE3EC;
+  border-radius: 8px;
+  align-items: flex-start;
+}
+
+.quicklinks_nav > a, .quicklinks_nav > .UiItem {
+  gap: 8px;
+  width: 100px;
+  display: flex;
+  color: #718096;
+  min-width: 100px;
+  flex-direction: column;
+  box-sizing: border-box;
+  align-items: center;
+  overflow: hidden;
+}
+
+.quicklinks_nav .UiItem > .UiIcon {
+  font-size: 25px;
+  color: var(--ui-color-primary);
+}
+
+.quicklinks_nav .UiItem .UiItem__text {
+  white-space: break-spaces;
+  text-align: center;
+}
+
+		</style>
+	<style type="text/css">
+		
+#phidias_search .phidias_person a {
+  display: block;
+  clear: both;
+  border-radius: 4px;
+  padding: 4px;
+  margin-bottom: 4px;
+}
+
+#phidias_search .phidias_person a:hover {
+  background-color: var(--ui-color-hover);
+}
+
+#phidias_search .phidias_person a h2 {
+  font-size: 1.3em;
+  font-weight: 500;
+}
+
+#phidias_search .phidias_person a img {
+  object-fit: cover;
+  width: 40px;
+  border-radius: 4px;
+
+  float: left;
+  margin-right: 8px;
+  margin-bottom: 18px;
+}
+
+#phidias_search .UiDialog__dialog {
+  width: auto;
+  min-width: 50vw;
+  max-width: min(500px, 95vw);
+  box-shadow: 0 0 #0000, 0 0 #0000, 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+#phidias_search .UiDialog__footer {
+  justify-content: flex-end;
+}
+
+.InterfaceSearch * {
+  box-sizing: border-box;
+}
+
+.InterfaceSearch {
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+}
+
+.InterfaceSearch__header section {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+.InterfaceSearch__header section h3 {
+  margin: 0;
+  flex: 1;
+}
+
+.InterfaceSearch__input {
+  margin: 4px;
+}
+
+.InterfaceSearch__input input {
+  width: 100%;
+}
+
+.InterfaceSearch__filters {
+  display: flex;
+  flex-wrap: nowrap;
+  font-size: 0.9em;
+  padding: 4px;
+}
+
+.InterfaceSearch__filters label {
+  padding-right: 1em;
+}
+
+.InterfaceSearch__results {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+
+  background: var(--ui-bg-primary);
+}
+
+.phidias_result_div--focused {
+  border-radius: 5px;
+  background-color: #ff8;
+}
+
+[v-cloak] {
+  display: none;
+}
+
+		</style>
+</head>
+
+<body style="overflow: hidden;">
+  <script type="text/javascript">
+    if (nativeRequest) { Request = nativeRequest; }
+    if (nativeEvent) { Event = nativeEvent; }
+    const isTablet = 600 <= window.innerWidth && window.innerWidth <= 1135
+
+    window.PhidiasInterface = {
+      isSearchOpen: PWA.Vue.ref(false),
+      isSidebarCollapsed: PWA.Vue.ref(isTablet),
+      isUserMenuOpen: PWA.Vue.ref(false),
+    }
+  </script>
+
+  
+  
+
+
+
+  <div id="phidias_container">
+    <div id="phidias_left" data-v-app=""><span class="UiIcon" id="phidias_left_toggler" title="ocultar (ctrl-m)"><span class="mdi mdi-menu-open" full-value="mdi:menu-open"></span></span><div class="phidias_sidebar_content"><a id="phidias_logo_container" href="/"><img id="phidias_logo" src="https://lcb.phidias.co/interface/xhtml/interface/../img/logo.png"></a><div id="phidias_sidebar"><div class="main_side_input"><span class="UiIcon"><span class="mdi mdi-dots-horizontal" full-value="mdi:dots-horizontal"></span></span><div class="UiInput UiInput--type-search UiInput--empty UiInput--enabled"><!----><div class="UiInput__body"><!----><input id="phidias_sidebar_input" type="search" label="" placeholder="Filtrar menú" subtext="" errors="" debounce="0" class="UiInput__element" value="" style=""><div class="UiInput__body--actions"></div></div><!----><!----></div></div><div class="UiTree"><div class="UiTree UiTree--open"><div class="UiTree__face UiTree__face--open"><a href="https://lcb.phidias.co/person/dashboard?person=11856" class="UiItem MenuItem MenuLink MenuLink--active" title="Tablero"><span class="UiIcon UiItem__icon"><span class="mdi mdi-view-dashboard" full-value="mdi:view-dashboard"></span></span><div class="UiItem__body"><div class="UiItem__text">Tablero</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed" style="--phidias-tab-color: #E0C200;"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0" title="Perfil"><span class="UiIcon UiItem__icon"><span class="mdi mdi-account" full-value="mdi:account"></span></span><div class="UiItem__body"><div class="UiItem__text">Perfil</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/details?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Información personal"><!----><div class="UiItem__body"><div class="UiItem__text">Información personal</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/student/printable?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Hoja de contactos"><!----><div class="UiItem__body"><div class="UiItem__text">Hoja de contactos</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/clinic?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Ficha médica"><!----><div class="UiItem__body"><div class="UiItem__text">Ficha médica</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/timestamp/history?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Actividad"><!----><div class="UiItem__body"><div class="UiItem__text">Actividad</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/security?person=11856" class="UiItem MenuItem MenuLink" title="Seguridad"><!----><div class="UiItem__body"><div class="UiItem__text">Seguridad</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/system/stayconnected?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Instalar aplicación"><!----><div class="UiItem__body"><div class="UiItem__text">Instalar aplicación</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/communications?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Mensajería"><span class="UiIcon UiItem__icon"><span class="mdi mdi-inbox" full-value="mdi:inbox"></span></span><div class="UiItem__body"><div class="UiItem__text">Mensajería</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed" style="--phidias-tab-color: #E0C200;"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0" title="Comunidad"><span class="UiIcon UiItem__icon"><span class="mdi mdi-account-group" full-value="mdi:account-group"></span></span><div class="UiItem__body"><div class="UiItem__text">Comunidad</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/v4/calendar/feed?person=11856" class="UiItem MenuItem MenuLink" title="Calendario"><!----><div class="UiItem__body"><div class="UiItem__text">Calendario</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/poll/consolidate/bystudent?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Seguimientos"><!----><div class="UiItem__body"><div class="UiItem__text">Seguimientos</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/process/pending?person=11856" class="UiItem MenuItem MenuLink" title="Procesos"><!----><div class="UiItem__body"><div class="UiItem__text">Procesos</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/file?person=11856" class="UiItem MenuItem MenuLink" title="Archivos globales"><!----><div class="UiItem__body"><div class="UiItem__text">Archivos globales</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/call/summary?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Llamadas"><!----><div class="UiItem__body"><div class="UiItem__text">Llamadas</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/ads/summary?person=11856" class="UiItem MenuItem MenuLink" title="Clasificados"><!----><div class="UiItem__body"><div class="UiItem__text">Clasificados</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed" style="--phidias-tab-color: #4EAA68;"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0" title="Docencia"><span class="UiIcon UiItem__icon"><span class="mdi mdi-human-male-board" full-value="mdi:human-male-board"></span></span><div class="UiItem__body"><div class="UiItem__text">Docencia</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/employee/dashboard/direction?person=11856" class="UiItem MenuItem MenuLink" title="Dirección de grupo"><!----><div class="UiItem__body"><div class="UiItem__text">Dirección de grupo</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/employee/dashboard/classes?person=11856" class="UiItem MenuItem MenuLink" title="Clases"><!----><div class="UiItem__body"><div class="UiItem__text">Clases</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed" style="--phidias-tab-color: #E0C200;"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0" title="Academia"><span class="UiIcon UiItem__icon"><span class="mdi mdi-book-edit" full-value="mdi:book-edit"></span></span><div class="UiItem__body"><div class="UiItem__text">Academia</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/academic/period/dashboard?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Aula"><!----><div class="UiItem__body"><div class="UiItem__text">Aula</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/academic/consolidate/student?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Calificaciones"><!----><div class="UiItem__body"><div class="UiItem__text">Calificaciones</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/academic/grading/indicator/recovery/report?person=11856" class="UiItem MenuItem MenuLink" title="Recuperaciones"><!----><div class="UiItem__body"><div class="UiItem__text">Recuperaciones</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/academic/grading/course/remedial/report?person=11856" class="UiItem MenuItem MenuLink" title="Remediales"><!----><div class="UiItem__body"><div class="UiItem__text">Remediales</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed" style="--phidias-tab-color: #4EAA68;"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0" title="Matrícula"><span class="UiIcon UiItem__icon"><span class="mdi mdi-school" full-value="mdi:school"></span></span><div class="UiItem__body"><div class="UiItem__text">Matrícula</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/course/section/enrollment?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Historial"><!----><div class="UiItem__body"><div class="UiItem__text">Historial</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/attendance/absence/history?person=11856" class="UiItem MenuItem MenuLink" title="Ausencias"><!----><div class="UiItem__body"><div class="UiItem__text">Ausencias</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/obligation/request/person?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Obligaciones"><!----><div class="UiItem__body"><div class="UiItem__text">Obligaciones</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed" style="--phidias-tab-color: #4EAA68;"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0" title="Tesorería"><span class="UiIcon UiItem__icon"><span class="mdi mdi-cash" full-value="mdi:cash"></span></span><div class="UiItem__body"><div class="UiItem__text">Tesorería</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/billing/dashboard?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Consolidado"><!----><div class="UiItem__body"><div class="UiItem__text">Consolidado</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/debit/planning?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Plan de cobros"><!----><div class="UiItem__body"><div class="UiItem__text">Plan de cobros</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/billing/invalid?person=11856" class="UiItem MenuItem MenuLink" title="Anulaciones"><!----><div class="UiItem__body"><div class="UiItem__text">Anulaciones</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/credit/apply?person=11856" class="UiItem MenuItem MenuLink" title="Agregar pago"><!----><div class="UiItem__body"><div class="UiItem__text">Agregar pago</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/credit/todate?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Resumen de pagos"><!----><div class="UiItem__body"><div class="UiItem__text">Resumen de pagos</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/billing/userstanding?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Paz y salvos"><!----><div class="UiItem__body"><div class="UiItem__text">Paz y salvos</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed" style="--phidias-tab-color: #4EAA68;"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0" title="Transporte"><span class="UiIcon UiItem__icon"><span class="mdi mdi-bus" full-value="mdi:bus"></span></span><div class="UiItem__body"><div class="UiItem__text">Transporte</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/transport/person?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Detalles"><!----><div class="UiItem__body"><div class="UiItem__text">Detalles</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed" style="--phidias-tab-color: #4EAA68;"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0" title="Pasarelas"><span class="UiIcon UiItem__icon"><span class="mdi mdi-link" full-value="mdi:link"></span></span><div class="UiItem__body"><div class="UiItem__text">Pasarelas</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/external/login?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink" title="Acceso"><!----><div class="UiItem__body"><div class="UiItem__text">Acceso</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/external/credential?person=11856" class="UiItem MenuItem MenuLink" title="Autorizaciones"><!----><div class="UiItem__body"><div class="UiItem__text">Autorizaciones</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed" style="--phidias-tab-color: #E0C200;"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0" title="Education intelligence"><span class="UiIcon UiItem__icon"><span class="mdi mdi-chart-bar" full-value="mdi:chart-bar"></span></span><div class="UiItem__body"><div class="UiItem__text">Education intelligence</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/education/intelligence/reports?person=11856" class="UiItem MenuItem MenuLink" title="Análisis"><!----><div class="UiItem__body"><div class="UiItem__text">Análisis</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/education/intelligence/files?person=11856" class="UiItem MenuItem MenuLink" title="Archivos"><!----><div class="UiItem__body"><div class="UiItem__text">Archivos</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div></div></div></div></div>
+
+  
+  
+
+<script>
+  createPhidiasApp({
+    components: {
+      UiTree: PWA.ui.UiTree,
+      UiItem: PWA.ui.UiItem,
+      UiInput: PWA.ui.UiInput,
+      UiIcon: PWA.ui.UiIcon,
+    },
+
+    setup() {
+      PWA.Vue.onMounted(() => {
+        setTimeout(() => scrollToActiveMenuItem(), 100)
+      })
+
+      const tree = PWA.Vue.ref([{"module":"person\/dashboard","text":"Tablero","href":"https:\/\/lcb.phidias.co\/person\/dashboard?person=11856","isActive":true,"icon":"mdi:view-dashboard"},{"text":"Perfil","color":"#E0C200","navigation_name":"profile","children":[{"module":"person\/details","text":"Informaci\u00f3n personal","href":"https:\/\/lcb.phidias.co\/person\/details?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"person\/student\/printable","text":"Hoja de contactos","href":"https:\/\/lcb.phidias.co\/person\/student\/printable?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"person\/clinic","text":"Ficha m\u00e9dica","href":"https:\/\/lcb.phidias.co\/person\/clinic?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"person\/timestamp\/history","text":"Actividad","href":"https:\/\/lcb.phidias.co\/person\/timestamp\/history?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"person\/security","text":"Seguridad","href":"https:\/\/lcb.phidias.co\/person\/security?person=11856","isActive":false},{"module":"system\/stayconnected","text":"Instalar aplicaci\u00f3n","href":"https:\/\/lcb.phidias.co\/system\/stayconnected?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false}],"isActive":false,"icon":"mdi:account"},{"module":"communications","text":"Mensajer\u00eda","href":"https:\/\/lcb.phidias.co\/communications?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false,"icon":"mdi:inbox"},{"text":"Comunidad","color":"#E0C200","navigation_name":"community","children":[{"module":"v4\/calendar\/feed","text":"Calendario","href":"https:\/\/lcb.phidias.co\/v4\/calendar\/feed?person=11856","isActive":false},{"module":"poll\/consolidate\/bystudent","text":"Seguimientos","href":"https:\/\/lcb.phidias.co\/poll\/consolidate\/bystudent?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"process\/pending","text":"Procesos","href":"https:\/\/lcb.phidias.co\/process\/pending?person=11856","isActive":false},{"module":"person\/file","text":"Archivos globales","href":"https:\/\/lcb.phidias.co\/person\/file?person=11856","isActive":false},{"module":"call\/summary","text":"Llamadas","href":"https:\/\/lcb.phidias.co\/call\/summary?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"ads\/summary","text":"Clasificados","href":"https:\/\/lcb.phidias.co\/ads\/summary?person=11856","isActive":false}],"isActive":false,"icon":"mdi:account-group"},{"text":"Docencia","color":"#4EAA68","navigation_name":"teaching","children":[{"module":"person\/employee\/dashboard\/direction","text":"Direcci\u00f3n de grupo","href":"https:\/\/lcb.phidias.co\/person\/employee\/dashboard\/direction?person=11856","isActive":false},{"module":"person\/employee\/dashboard\/classes","text":"Clases","href":"https:\/\/lcb.phidias.co\/person\/employee\/dashboard\/classes?person=11856","isActive":false}],"isActive":false,"icon":"mdi:human-male-board"},{"text":"Academia","color":"#E0C200","navigation_name":"academics","children":[{"module":"academic\/period\/dashboard","text":"Aula","href":"https:\/\/lcb.phidias.co\/academic\/period\/dashboard?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"academic\/consolidate\/student","text":"Calificaciones","href":"https:\/\/lcb.phidias.co\/academic\/consolidate\/student?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"academic\/grading\/indicator\/recovery\/report","text":"Recuperaciones","href":"https:\/\/lcb.phidias.co\/academic\/grading\/indicator\/recovery\/report?person=11856","isActive":false},{"module":"academic\/grading\/course\/remedial\/report","text":"Remediales","href":"https:\/\/lcb.phidias.co\/academic\/grading\/course\/remedial\/report?person=11856","isActive":false}],"isActive":false,"icon":"mdi:book-edit"},{"text":"Matr\u00edcula","color":"#4EAA68","navigation_name":"enrollment","children":[{"module":"course\/section\/enrollment","text":"Historial","href":"https:\/\/lcb.phidias.co\/course\/section\/enrollment?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"attendance\/absence\/history","text":"Ausencias","href":"https:\/\/lcb.phidias.co\/attendance\/absence\/history?person=11856","isActive":false},{"module":"obligation\/request\/person","text":"Obligaciones","href":"https:\/\/lcb.phidias.co\/obligation\/request\/person?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false}],"isActive":false,"icon":"mdi:school"},{"text":"Tesorer\u00eda","color":"#4EAA68","navigation_name":"billing","children":[{"module":"billing\/dashboard","text":"Consolidado","href":"https:\/\/lcb.phidias.co\/billing\/dashboard?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"debit\/planning","text":"Plan de cobros","href":"https:\/\/lcb.phidias.co\/debit\/planning?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"billing\/invalid","text":"Anulaciones","href":"https:\/\/lcb.phidias.co\/billing\/invalid?person=11856","isActive":false},{"module":"credit\/apply","text":"Agregar pago","href":"https:\/\/lcb.phidias.co\/credit\/apply?person=11856","isActive":false},{"module":"credit\/todate","text":"Resumen de pagos","href":"https:\/\/lcb.phidias.co\/credit\/todate?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"billing\/userstanding","text":"Paz y salvos","href":"https:\/\/lcb.phidias.co\/billing\/userstanding?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false}],"isActive":false,"icon":"mdi:cash"},{"text":"Transporte","color":"#4EAA68","navigation_name":"transportation","children":[{"module":"transport\/person","text":"Detalles","href":"https:\/\/lcb.phidias.co\/transport\/person?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false}],"isActive":false,"icon":"mdi:bus"},{"text":"Pasarelas","color":"#4EAA68","navigation_name":"academic externals","children":[{"module":"external\/login","text":"Acceso","href":"https:\/\/lcb.phidias.co\/external\/login?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"external\/credential","text":"Autorizaciones","href":"https:\/\/lcb.phidias.co\/external\/credential?person=11856","isActive":false}],"isActive":false,"icon":"mdi:link"},{"text":"Education intelligence","color":"#E0C200","navigation_name":"education intelligence","children":[{"module":"education\/intelligence\/reports","text":"An\u00e1lisis","href":"https:\/\/lcb.phidias.co\/education\/intelligence\/reports?person=11856","isActive":false},{"module":"education\/intelligence\/files","text":"Archivos","href":"https:\/\/lcb.phidias.co\/education\/intelligence\/files?person=11856","isActive":false}],"isActive":false,"icon":"mdi:chart-bar"}])
+      const searchString = PWA.Vue.ref('')
+
+      const filteredTree = PWA.Vue.computed(() => {
+        const words = PWA.ui.normalize(searchString.value).split(' ').filter(w => !!w)
+        return filterTree(tree.value, words, { children:tree.value })
+      })
+
+      function filterTree(arrTree, words, __parent = null) {
+        let retval = []
+        arrTree.forEach((node) => {
+          const targetNode = {
+            ...node,
+            isOpen: typeof node.isOpen == 'undefined' ? node.isActive : node.isOpen,
+            style: node.color ? { '--phidias-tab-color': node.color } : null,
+            __searchKey: PWA.ui.normalize(node.text + (node.module||'')) + (__parent.__searchKey||''),
+            __node: node,
+            __parent
+          }
+
+          if (node && node.children && node.children.length) {
+            targetNode.children = filterTree(node.children, words, targetNode)
+          }
+
+          if (!words.length) {
+            retval.push(targetNode)
+            return
+          }
+
+          if (matchesWords(targetNode.__searchKey, words) || (targetNode.children && targetNode.children.length)) {
+            targetNode.isOpen = true
+            retval.push(targetNode)
+          }
+        })
+
+        return retval
+      }
+
+      function matchesWords(string, words) {
+        return words.every(word => string.includes(word))
+      }
+
+      function toggleItem(item) {
+        const targetValue = !item.isOpen
+        // Close siblings
+        if (item.__parent.children.length) {
+          item.__parent.children.forEach(sibling => sibling.isOpen = false)
+        }
+        item.__node.isOpen = targetValue // update original item (triggers recompute)
+      }
+
+      const isSidebarCollapsed = window.PhidiasInterface.isSidebarCollapsed
+
+      PWA.Vue.watch(
+        isSidebarCollapsed,
+        (newValue) => {
+          const phidiasContainer = document.getElementById('phidias_container')
+          if (!phidiasContainer) {
+            return
+          }
+          if (newValue) {
+            phidiasContainer.classList.add('--collapsed')
+          } else {
+            phidiasContainer.classList.remove('--collapsed')
+          }
+        },
+        { immediate: true }
+      )
+
+      // Load initial value from localStorage
+      const storedValue = sessionStorage.getItem('phidias-sidebar-collapsed')
+      if (storedValue !== null) {
+        isSidebarCollapsed.value = parseInt(storedValue)
+      }
+
+      function toggleSidebar() {
+        isSidebarCollapsed.value = !isSidebarCollapsed.value
+        sessionStorage.setItem('phidias-sidebar-collapsed', isSidebarCollapsed.value ? 1 : 0)
+      }
+
+      // Toggle menu with CTRL-M
+      const hotkeyListener = (e) => {
+        if (e.key !== 'm' || !e.ctrlKey) return
+        e.preventDefault()
+        toggleSidebar()
+      }
+      PWA.Vue.onMounted(() => document.addEventListener('keydown', hotkeyListener))
+      PWA.Vue.onUnmounted(() => document.removeEventListener('keydown', hotkeyListener))
+
+      return {
+        tree,
+        filteredTree,
+        searchString,
+        toggleItem,
+        isSidebarCollapsed,
+        toggleSidebar,
+      }
+    }
+  }).mount('#phidias_left')
+</script>
+
+
+
+
+    <div id="phidias_right">
+      
+
+<div id="phidias_toolbar_container" class="phidias_desktop_only">
+  <div id="phidias_toolbar" ondragover="dragover_handler(event)" ondrop="drop_handler(event)" data-v-app=""><div class="InterfaceTabs" id="phidias_tabs"><div class="UiOverflow InterfaceTabs__contents" hiddencount="0" visiblecount="2"><div class="InterfaceTabs__slot InterfaceTabs__slot--visible"><a href="https://lcb.phidias.co/school" class="UiItem phidias_interface_tab phidias_admin_tab" id="admin" isactive="false" islocked="true" title="Administración"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="/cdn/img/phidias_icon.svg" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;/cdn/img/phidias_icon.svg&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">Administración</div><!----><!----></div><!----><!----></a></div><div class="InterfaceTabs__slot InterfaceTabs__slot--visible"><a href="https://lcb.phidias.co/person/details?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem phidias_interface_tab phidias_interface_tab--active" id="person:11856" isactive="true" islocked="true" data="[object Object]" title="Cristian Julian Cardenas Parra"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="//phidias-storage-1.s3.amazonaws.com/lcb/pictures/current/thumb_bce89a69519a717ca60c1e0c7d12bb67.jpg" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://phidias-storage-1.s3.amazonaws.com/lcb/pictures/current/thumb_bce89a69519a717ca60c1e0c7d12bb67.jpg&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">Cristian Julian Cardenas Parra</div><p class="UiItem__subtext">colaborador</p><!----></div><!----><!----></a></div></div><div style="display: none;"><div class="UiDropdown"><div class="UiDropdown__trigger"><button type="button" class="InterfaceTabs__button">0+</button></div><div class="UiDropdown__container"><div class="UiDropdown__body"><div class="UiItem close_all_tabs"><span class="UiIcon UiItem__icon"><span class="mdi mdi-close" full-value="mdi:close"></span></span><div class="UiItem__body"><div class="UiItem__text">Cerrar todos</div><!----><!----></div><!----><!----></div></div></div></div></div></div><div class="UiItem phidias_search_button ui--clickable" title="buscar (ctrl-k)"><span class="UiIcon UiItem__icon"><span class="mdi mdi-magnify" full-value="mdi:magnify"></span></span><div class="UiItem__body"><div class="UiItem__text">Buscar</div><!----><!----></div><!----><!----></div><div class="UiDropdown toolbar_user_icon"><div class="UiDropdown__trigger"><span class="UiIcon ui--clickable phidias_toolbar_icon" title="opciones"><span class="mdi mdi-dots-grid" full-value="mdi:dots-grid"></span></span></div><div class="UiDropdown__container"><div class="UiDropdown__body"><div class="phidias_toolbar_dropdown quicklinks"><a href="https://lcb.phidias.co/school/about" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-school" full-value="mdi:school"></span></span><div class="UiItem__body"><div class="UiItem__text">Colegio</div><!----><!----></div><!----><!----></a><a href="https://lcb.phidias.co/school/card" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-badge-account" full-value="mdi:badge-account"></span></span><div class="UiItem__body"><div class="UiItem__text">Carnet</div><!----><!----></div><!----><!----></a><a href="https://lcb.phidias.co/communications?person=11856&amp;tab=inbox&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-inbox" full-value="mdi:inbox"></span></span><div class="UiItem__body"><div class="UiItem__text">Bandeja de entrada</div><!----><!----></div><!----><!----></a><a href="https://lcb.phidias.co/v4/calendar/feed?person=11856" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-calendar" full-value="mdi:calendar"></span></span><div class="UiItem__body"><div class="UiItem__text">Calendario</div><!----><!----></div><!----><!----></a><div class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-comment-multiple-outline" full-value="mdi:comment-multiple-outline"></span></span><div class="UiItem__body"><div class="UiItem__text">Opinión sobre Phidias</div><!----><!----></div><!----><!----></div></div></div></div></div><div class="UiDropdown toolbar_user_icon"><div class="UiDropdown__trigger"><span class="UiIcon ui--clickable phidias_toolbar_icon" title="opciones"><div class="UiIcon__image" value="//phidias-storage-1.s3.amazonaws.com/lcb/pictures/current/picture_bce89a69519a717ca60c1e0c7d12bb67.jpg" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://phidias-storage-1.s3.amazonaws.com/lcb/pictures/current/picture_bce89a69519a717ca60c1e0c7d12bb67.jpg&quot;); background-size: contain; background-repeat: no-repeat;"></div></span></div><div class="UiDropdown__container"><div class="UiDropdown__body"><div class="phidias_toolbar_dropdown"><div class="phidias_language_picker UiInput UiInput--type-select-native UiInput--full UiInput--enabled"><!----><div class="UiInput__body"><!----><select class="UiSelectNative UiInput__element" id="UiInput2" label="" subtext="" errors="" debounce="0"><!----><option value="es">Español (LA)</option><option value="es_ES">Español (ES)</option><option value="en">English</option><option value="ca">Català</option><option value="gl">Gallego</option><option value="it">Italiano</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ja">Japanese</option></select><!----><div class="UiInput__body--actions"></div></div><!----><!----></div><div class="phidias_toolbar_items"><a href="https://lcb.phidias.co/help?with=person/dashboard" class="UiItem" target="_blank"><span class="UiIcon UiItem__icon"><span class="mdi mdi-help-box" full-value="mdi:help-box"></span></span><div class="UiItem__body"><div class="UiItem__text">Ayuda</div><!----><!----></div><!----><!----></a><a href="https://lcb.phidias.co/person/dashboard?_output=xls&amp;person=11856" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-file-excel" full-value="mdi:file-excel"></span></span><div class="UiItem__body"><div class="UiItem__text">Exportar xls</div><!----><!----></div><!----><!----></a><a href="https://lcb.phidias.co/person/dashboard?_output=csv&amp;person=11856" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-file-delimited" full-value="mdi:file-delimited"></span></span><div class="UiItem__body"><div class="UiItem__text">Exportar csv</div><!----><!----></div><!----><!----></a><a href="https://lcb.phidias.co/system/stayconnected" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-download" full-value="mdi:download"></span></span><div class="UiItem__body"><div class="UiItem__text">Instalar aplicación</div><!----><!----></div><!----><!----></a><div class="UiDialog"><div class="UiDialog__trigger" tabindex=""><div class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-information" full-value="mdi:information"></span></span><div class="UiItem__body"><div class="UiItem__text">Aviso de privacidad</div><!----><!----></div><!----><!----></div></div><dialog class="UiDialog__dialog"><form class="UiDialog__box" method="dialog"><!----><!----><div class="UiDialog__contents"><div class="phidias_privacy"><h2>Aviso de privacidad</h2><p>Phidias tiene el rol de encargado sobre los datos personales recopilados por sus clientes, y como encargado, su responsabilidad es resguardarlos, custodiarlos y garantizar su seguridad en términos de disponibilidad, integridad y confidencialidad. En ningún caso y en ninguna circunstancia Phidias recolecta bajo su propio nombre esta información.</p></div></div><footer class="UiDialog__footer"><!----><button type="button" class="UiButton UiButton--component UiButton--only-icon UiDialog__cancelButton UiButton--cancel UiDialog__cancelButton UiButton--cancel" style="--ui-button-loading-label: ''; display: block;">Cerrar</button><!----></footer></form></dialog></div></div><a href="https://lcb.phidias.co/session/logout" class="UiItem phidias_item_logout"><span class="UiIcon UiItem__icon"><span class="mdi mdi-logout" full-value="mdi:logout"></span></span><div class="UiItem__body"><div class="UiItem__text">Salir</div><!----><!----></div><!----><!----></a></div></div></div></div><div class="UiDialog UiDialog--feedback"><!----><dialog class="UiDialog__dialog"><form class="UiDialog__box" method="dialog"><span class="UiIcon UiDialog__close"><span class="mdi mdi-close" full-value="mdi:close"></span></span><!----><div class="UiDialog__contents"><div id="phidias_tour_feedback"><h2>¿Qué opinas de Phidias?</h2><p style="margin-bottom: 20px;">Tu opinión es importante para nosotros, comparte tu experiencia de forma anónima y contribuye a mejorar nuestra plataforma.</p><div class="UiInput UiInput--type-rating UiInput--empty UiInput--enabled"><label class="UiInput__label" for="UiInput4">¿Cómo calificas tu experiencia general en Phidias?*</label><div class="UiInput__body"><!----><div class="UiInputRating"><span class="UiInputRating__label UiInputRating__label--min">Muy insatisfecho</span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiInputRating__label UiInputRating__label--max">Muy satisfecho</span></div><!----><!----><div class="UiInput__body--actions"></div></div><!----><!----></div><div class="UiInput UiInput--type-textarea UiInput--empty UiInput--enabled"><label class="UiInput__label" for="UiInput5">¿Qué aspectos de la plataforma Phidias podríamos mejorar para ofrecerte una mejor experiencia de uso?</label><div class="UiInput__body"><!----><textarea id="UiInput5" class="UiInput__element" type="textarea" label="¿Qué aspectos de la plataforma Phidias podríamos mejorar para ofrecerte una mejor experiencia de uso?" placeholder="" subtext="" errors="" debounce="0" value="" style=""></textarea><div class="UiInput__body--actions"></div></div><!----><!----></div><div class="feedback_confirm"><input type="checkbox" id="feedback_confirm_cb" style=""><label for="feedback_confirm_cb">Entiendo que este comentario es anónimo y será utilizado únicamente por el equipo de producto para mejorar la experiencia de uso de la plataforma Phidias. No será compartido con el colegio, ni recibiré una respuesta</label></div><!----></div></div><footer class="UiDialog__footer"><button type="button" class="UiButton">Enviar</button><button type="button" class="UiButton UiButton--secondary">Cancelar</button></footer></form></dialog></div></div>
+</div>
+
+<script>
+tabs = PWA.Vue.ref([{"id":"admin","icon":"\/cdn\/img\/phidias_icon.svg","text":"Administraci\u00f3n","href":"https:\/\/lcb.phidias.co\/school","isActive":false,"isLocked":true},{"id":"person:11856","icon":"https:\/\/phidias-storage-1.s3.amazonaws.com\/lcb\/pictures\/current\/thumb_bce89a69519a717ca60c1e0c7d12bb67.jpg","text":"Cristian Julian Cardenas Parra","subtext":"colaborador","href":"https:\/\/lcb.phidias.co\/person\/details?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":true,"isLocked":true,"data":{"person":{"id":"11856","firstname":"Cristian Julian","lastname":"Cardenas Parra","gender":"1","avatar":"https:\/\/phidias-storage-1.s3.amazonaws.com\/lcb\/pictures\/current\/thumb_bce89a69519a717ca60c1e0c7d12bb67.jpg"}}}])
+
+createPhidiasApp({
+  components: {
+    UiItem: PWA.ui.UiItem,
+    UiIcon: PWA.ui.UiIcon,
+    UiInput: PWA.ui.UiInput,
+    UiDropdown: PWA.ui.UiDropdown,
+    UiDialog: PWA.ui.UiDialog,
+    UiAlert: PWA.ui.UiAlert,
+    InterfaceTabs: PWA.i4face.InterfaceTabs,
+  },
+
+  setup() {
+    const closeTabUrl = 'https://lcb.phidias.co/navigation/closetab'
+    const webClient = PWA.api.getClient('core')
+    const isUserMenuOpen = window.PhidiasInterface.isUserMenuOpen
+    const isQuickLinkMenuOpen = PWA.Vue.ref(false)
+
+    async function closeTab(tab) {
+      if (!tab.data.person.id) {
+        return
+      }
+
+      await webClient.fetch(closeTabUrl + '?i=' + tab.data.person.id, { method: 'POST' })
+
+      if (tab.isActive) {
+        let prevTab = tabs.value[tabs.value.indexOf(tab) - 1]
+        if (prevTab.href) {
+          window.location = prevTab.href
+          return
+        }
+      }
+
+      tabs.value.splice(tabs.value.indexOf(tab), 1)
+    }
+
+    async function closeAllTabs() {
+      if (!confirm("Cerrar todos ?")) {
+        return
+      }
+      const targetTabIds = tabs.value.filter(t => !t.isLocked).map(t => t.id.replace('person:',''))
+      if (!targetTabIds.length) {
+        return
+      }
+
+      await webClient.fetch(closeTabUrl + '?i=' + targetTabIds.join(','), { method: 'POST' })
+      window.location.reload()
+    }
+
+    const i18n = PWA.i18n.useI18n()
+    const configuredLanguages = ({
+   es: 'Español (LA)',   es_ES: 'Español (ES)',   en: 'English',    ca: 'Català',    gl: 'Gallego',    it: 'Italiano',    fr: 'Français',    de: 'Deutsch',    pt: 'Português',    ja: 'Japanese', })
+    const availableLanguages = Object.keys(configuredLanguages).map(k => ({ value: k, text: configuredLanguages[k] }))
+
+    // Dialogo "Opinión sobre Phidias" (invocado desde quicklinks.htm)
+    const loader = PWA.Vue.ref(false)
+    const toggleDialog = PWA.Vue.ref(false)
+    const openDialog = () => {
+      isQuickLinkMenuOpen.value = false
+      toggleDialog.value = true
+    }
+    const responsePost = PWA.Vue.ref({})
+    const feedback = PWA.Vue.reactive({
+      score: null,
+      comments: '',
+      confirm: false,
+      role: "2",
+      role_list: "Soporte TIC, employee",
+      school: "https://lcb.phidias.co/",
+    })
+
+    async function sendFeedback() {
+      const { validationFeedback } = await import('/cdn/interface/banner/feedback.js')
+      validationFeedback({
+        body: feedback,
+        onBefore: () => loader.value = true,
+        onSuccess: (res) => {
+          responsePost.value = { rating: '', alert: false } // Value default
+          alert("Gracias!")
+          toggleDialog.value = false
+        },
+        onError: (err) => responsePost.value = err,
+        onFinally: () => loader.value = false
+      })
+    }
+
+    return {
+      loader,
+      toggleDialog,
+      openDialog,
+      responsePost,
+      feedback,
+      sendFeedback,
+
+      isUserMenuOpen,
+      isQuickLinkMenuOpen,
+
+      tabs,
+      closeTab,
+      closeAllTabs,
+      isSearchOpen: window.PhidiasInterface.isSearchOpen,
+
+      availableLanguages,
+      currentLanguage: i18n.language, // i18n.language is a REF
+      setLanguage: function(lang) {
+        window.location = 'https://lcb.phidias.co/language/change?to='+lang
+      },
+    }
+  }
+}).mount('#phidias_toolbar')
+</script>
+
+
+
+      <div id="phidias_toolbar_mobile_container" class="phidias_mobile_only" data-v-app=""><div id="phidias_toolbar_mobile"><div class="UiItem MainToolbarItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-menu" full-value="mdi:menu"></span></span><div class="UiItem__body"><div class="UiItem__text">Mi perfil</div><!----><!----></div><!----><!----></div><span class="UiIcon MainToolbarIcon phidias_search_icon"><span class="mdi mdi-magnify" full-value="mdi:magnify"></span></span><span class="UiIcon MainToolbarIcon"><div class="UiIcon__image" value="//phidias-storage-1.s3.amazonaws.com/lcb/pictures/current/thumb_bce89a69519a717ca60c1e0c7d12bb67.jpg" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://phidias-storage-1.s3.amazonaws.com/lcb/pictures/current/thumb_bce89a69519a717ca60c1e0c7d12bb67.jpg&quot;); background-size: contain; background-repeat: no-repeat;"></div></span></div><div class="phidias_scrim"><div class="phidias_mobile_nav"><div class="phidias_mobile_nav_header"><div class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-menu-open" full-value="mdi:menu-open"></span></span><!----><!----><!----></div></div><div class="quicklinks_nav"><a href="https://lcb.phidias.co/school/about" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-school" full-value="mdi:school"></span></span><div class="UiItem__body"><div class="UiItem__text">Colegio</div><!----><!----></div><!----><!----></a><a href="https://lcb.phidias.co/school/card" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-badge-account" full-value="mdi:badge-account"></span></span><div class="UiItem__body"><div class="UiItem__text">Carnet</div><!----><!----></div><!----><!----></a><a href="https://lcb.phidias.co/communications?person=11856&amp;tab=inbox&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-inbox" full-value="mdi:inbox"></span></span><div class="UiItem__body"><div class="UiItem__text">Bandeja de entrada</div><!----><!----></div><!----><!----></a><a href="https://lcb.phidias.co/v4/calendar/feed?person=11856" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-calendar" full-value="mdi:calendar"></span></span><div class="UiItem__body"><div class="UiItem__text">Calendario</div><!----><!----></div><!----><!----></a><div class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-comment-multiple-outline" full-value="mdi:comment-multiple-outline"></span></span><div class="UiItem__body"><div class="UiItem__text">Opinión sobre Phidias</div><!----><!----></div><!----><!----></div></div><div class="phidias_mobile_nav_body"><div class="UiTree"><div class="UiTree UiTree--open"><div class="UiTree__face UiTree__face--open"><a href="https://lcb.phidias.co/person/dashboard?person=11856" class="UiItem MenuItem MenuLink MenuLink--active"><span class="UiIcon UiItem__icon"><span class="mdi mdi-view-dashboard" full-value="mdi:view-dashboard"></span></span><div class="UiItem__body"><div class="UiItem__text">Tablero</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0"><span class="UiIcon UiItem__icon"><span class="mdi mdi-account" full-value="mdi:account"></span></span><div class="UiItem__body"><div class="UiItem__text">Perfil</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/details?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Información personal</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/student/printable?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Hoja de contactos</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/clinic?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Ficha médica</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/timestamp/history?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Actividad</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/security?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Seguridad</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/system/stayconnected?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Instalar aplicación</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/communications?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><span class="UiIcon UiItem__icon"><span class="mdi mdi-inbox" full-value="mdi:inbox"></span></span><div class="UiItem__body"><div class="UiItem__text">Mensajería</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0"><span class="UiIcon UiItem__icon"><span class="mdi mdi-account-group" full-value="mdi:account-group"></span></span><div class="UiItem__body"><div class="UiItem__text">Comunidad</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/v4/calendar/feed?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Calendario</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/poll/consolidate/bystudent?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Seguimientos</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/process/pending?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Procesos</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/file?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Archivos globales</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/call/summary?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Llamadas</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/ads/summary?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Clasificados</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0"><span class="UiIcon UiItem__icon"><span class="mdi mdi-human-male-board" full-value="mdi:human-male-board"></span></span><div class="UiItem__body"><div class="UiItem__text">Docencia</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/employee/dashboard/direction?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Dirección de grupo</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/person/employee/dashboard/classes?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Clases</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0"><span class="UiIcon UiItem__icon"><span class="mdi mdi-book-edit" full-value="mdi:book-edit"></span></span><div class="UiItem__body"><div class="UiItem__text">Academia</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/academic/period/dashboard?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Aula</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/academic/consolidate/student?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Calificaciones</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/academic/grading/indicator/recovery/report?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Recuperaciones</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/academic/grading/course/remedial/report?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Remediales</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0"><span class="UiIcon UiItem__icon"><span class="mdi mdi-school" full-value="mdi:school"></span></span><div class="UiItem__body"><div class="UiItem__text">Matrícula</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/course/section/enrollment?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Historial</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/attendance/absence/history?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Ausencias</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/obligation/request/person?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Obligaciones</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0"><span class="UiIcon UiItem__icon"><span class="mdi mdi-cash" full-value="mdi:cash"></span></span><div class="UiItem__body"><div class="UiItem__text">Tesorería</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/billing/dashboard?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Consolidado</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/debit/planning?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Plan de cobros</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/billing/invalid?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Anulaciones</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/credit/apply?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Agregar pago</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/credit/todate?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Resumen de pagos</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/billing/userstanding?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Paz y salvos</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0"><span class="UiIcon UiItem__icon"><span class="mdi mdi-bus" full-value="mdi:bus"></span></span><div class="UiItem__body"><div class="UiItem__text">Transporte</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/transport/person?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Detalles</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0"><span class="UiIcon UiItem__icon"><span class="mdi mdi-link" full-value="mdi:link"></span></span><div class="UiItem__body"><div class="UiItem__text">Pasarelas</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/external/login?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Acceso</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/external/credential?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Autorizaciones</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><div class="UiItem MenuItem MenuGroup MenuGroup--depth0"><span class="UiIcon UiItem__icon"><span class="mdi mdi-chart-bar" full-value="mdi:chart-bar"></span></span><div class="UiItem__body"><div class="UiItem__text">Education intelligence</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-chevron-right" full-value="mdi:chevron-right"></span></span></div><!----></div></div><details class="UiDetails" style="--details-transition-duration: 150ms;"><summary class="UiDetails__summary" style="display: none;"><div class="UiItem UiDetails__item" open="false" duration="150" easing="ease-out"><!----><div class="UiItem__body"><!----><!----><div class="UiItem__slot"></div></div><div class="UiItem__actions"></div><!----></div></summary><div class="UiDetails__contents"><div class="UiTree UiTree__children UiTree__children--closed"><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/education/intelligence/reports?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Análisis</div><!----><!----></div><!----><!----></a></div><!----></div><div class="UiTree UiTree--closed"><div class="UiTree__face UiTree__face--closed"><a href="https://lcb.phidias.co/education/intelligence/files?person=11856" class="UiItem MenuItem MenuLink"><!----><div class="UiItem__body"><div class="UiItem__text">Archivos</div><!----><!----></div><!----><!----></a></div><!----></div></div></div></details></div></div></div></div><div class="phidias_mobile_panel"><span class="UiIcon phidias_scrim_close"><span class="mdi mdi-close-thick" full-value="mdi:close-thick"></span></span><div id="phidias_logo_container"><img id="phidias_logo" src="https://lcb.phidias.co/interface/xhtml/interface/../img/logo.png"></div><div class="phidias_tab_list"><a href="https://lcb.phidias.co/school" class="UiItem phidias_interface_tab phidias_admin_tab"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="/cdn/img/phidias_icon.svg" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;/cdn/img/phidias_icon.svg&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">Administración</div><!----><!----></div><!----><!----></a><a href="https://lcb.phidias.co/person/details?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem phidias_interface_tab phidias_interface_tab--active"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="//phidias-storage-1.s3.amazonaws.com/lcb/pictures/current/thumb_bce89a69519a717ca60c1e0c7d12bb67.jpg" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://phidias-storage-1.s3.amazonaws.com/lcb/pictures/current/thumb_bce89a69519a717ca60c1e0c7d12bb67.jpg&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">Cristian Julian Cardenas Parra</div><!----><!----></div><!----><!----></a></div><div class="phidias_option_list"><a href="https://lcb.phidias.co/help?with=person/dashboard" class="UiItem" target="_blank"><span class="UiIcon UiItem__icon"><span class="mdi mdi-help-box" full-value="mdi:help-box"></span></span><div class="UiItem__body"><div class="UiItem__text">Ayuda</div><!----><!----></div><!----><!----></a><a href="https://lcb.phidias.co/person/dashboard?_output=xls&amp;person=11856" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-file-excel" full-value="mdi:file-excel"></span></span><div class="UiItem__body"><div class="UiItem__text">Exportar xls</div><!----><!----></div><!----><!----></a><a href="https://lcb.phidias.co/person/dashboard?_output=csv&amp;person=11856" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-file-delimited" full-value="mdi:file-delimited"></span></span><div class="UiItem__body"><div class="UiItem__text">Exportar csv</div><!----><!----></div><!----><!----></a><a href="https://lcb.phidias.co/system/stayconnected" class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-download" full-value="mdi:download"></span></span><div class="UiItem__body"><div class="UiItem__text">Instalar aplicación</div><!----><!----></div><!----><!----></a><div class="UiDialog"><div class="UiDialog__trigger" tabindex=""><div class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-information" full-value="mdi:information"></span></span><div class="UiItem__body"><div class="UiItem__text">Aviso de privacidad</div><!----><!----></div><!----><!----></div></div><dialog class="UiDialog__dialog"><form class="UiDialog__box" method="dialog"><!----><!----><div class="UiDialog__contents"><div class="phidias_privacy"><h2>Aviso de privacidad</h2><p>Phidias tiene el rol de encargado sobre los datos personales recopilados por sus clientes, y como encargado, su responsabilidad es resguardarlos, custodiarlos y garantizar su seguridad en términos de disponibilidad, integridad y confidencialidad. En ningún caso y en ninguna circunstancia Phidias recolecta bajo su propio nombre esta información.</p></div></div><footer class="UiDialog__footer"><!----><button type="button" class="UiButton UiButton--component UiButton--only-icon UiDialog__cancelButton UiButton--cancel UiDialog__cancelButton UiButton--cancel" style="--ui-button-loading-label: ''; display: block;">Cerrar</button><!----></footer></form></dialog></div></div><div class="phidias_card_footer"><div class="phidias_language_picker UiInput UiInput--type-select-native UiInput--full UiInput--enabled"><!----><div class="UiInput__body"><!----><select class="UiSelectNative UiInput__element" id="UiInput7" label="" subtext="" errors="" debounce="0"><!----><option value="es">Español (LA)</option><option value="es_ES">Español (ES)</option><option value="en">English</option><option value="ca">Català</option><option value="gl">Gallego</option><option value="it">Italiano</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ja">Japanese</option></select><!----><div class="UiInput__body--actions"></div></div><!----><!----></div><a href="https://lcb.phidias.co/session/logout" class="UiItem phidias_item_logout"><span class="UiIcon UiItem__icon"><span class="mdi mdi-logout" full-value="mdi:logout"></span></span><div class="UiItem__body"><div class="UiItem__text">Salir</div><!----><!----></div><!----><!----></a></div></div><div class="UiDialog UiDialog--feedback"><!----><dialog class="UiDialog__dialog"><form class="UiDialog__box" method="dialog"><span class="UiIcon UiDialog__close"><span class="mdi mdi-close" full-value="mdi:close"></span></span><!----><div class="UiDialog__contents"><div id="phidias_tour_feedback"><h2>¿Qué opinas de Phidias?</h2><p style="margin-bottom: 20px;">Tu opinión es importante para nosotros, comparte tu experiencia de forma anónima y contribuye a mejorar nuestra plataforma.</p><div class="UiInput UiInput--type-rating UiInput--empty UiInput--enabled"><label class="UiInput__label" for="UiInput8">¿Cómo calificas tu experiencia general en Phidias?*</label><div class="UiInput__body"><!----><div class="UiInputRating"><span class="UiInputRating__label UiInputRating__label--min">Muy insatisfecho</span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiInputRating__label UiInputRating__label--max">Muy satisfecho</span></div><!----><!----><div class="UiInput__body--actions"></div></div><!----><!----></div><div class="UiInput UiInput--type-textarea UiInput--empty UiInput--enabled"><label class="UiInput__label" for="UiInput9">¿Qué aspectos de la plataforma Phidias podríamos mejorar para ofrecerte una mejor experiencia de uso?</label><div class="UiInput__body"><!----><textarea id="UiInput9" class="UiInput__element" type="textarea" label="¿Qué aspectos de la plataforma Phidias podríamos mejorar para ofrecerte una mejor experiencia de uso?" placeholder="" subtext="" errors="" debounce="0" value="" style=""></textarea><div class="UiInput__body--actions"></div></div><!----><!----></div><div class="feedback_confirm"><input type="checkbox" id="feedback_confirm_cb" style=""><label for="feedback_confirm_cb">Entiendo que este comentario es anónimo y será utilizado únicamente por el equipo de producto para mejorar la experiencia de uso de la plataforma Phidias. No será compartido con el colegio, ni recibiré una respuesta</label></div><!----></div></div><footer class="UiDialog__footer"><button type="button" class="UiButton">Enviar</button><button type="button" class="UiButton UiButton--secondary">Cancelar</button></footer></form></dialog></div></div></div>
+
+<script type="module">
+import { validationFeedback } from '/cdn/interface/banner/feedback.js'
+
+createPhidiasApp({
+  components: {
+    UiItem: PWA.ui.UiItem,
+    UiIcon: PWA.ui.UiIcon,
+    UiInput: PWA.ui.UiInput,
+    UiDropdown: PWA.ui.UiDropdown,
+    UiDialog: PWA.ui.UiDialog,
+    UiAlert: PWA.ui.UiAlert,
+    UiTree: PWA.ui.UiTree,
+  },
+
+  setup() {
+    const tabs = [{"id":"admin","icon":"\/cdn\/img\/phidias_icon.svg","text":"Administraci\u00f3n","href":"https:\/\/lcb.phidias.co\/school","isActive":false,"isLocked":true},{"id":"person:11856","icon":"https:\/\/phidias-storage-1.s3.amazonaws.com\/lcb\/pictures\/current\/thumb_bce89a69519a717ca60c1e0c7d12bb67.jpg","text":"Cristian Julian Cardenas Parra","subtext":"colaborador","href":"https:\/\/lcb.phidias.co\/person\/details?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":true,"isLocked":true,"data":{"person":{"id":"11856","firstname":"Cristian Julian","lastname":"Cardenas Parra","gender":"1","avatar":"https:\/\/phidias-storage-1.s3.amazonaws.com\/lcb\/pictures\/current\/thumb_bce89a69519a717ca60c1e0c7d12bb67.jpg"}}}]
+    const tree = [{"module":"person\/dashboard","text":"Tablero","href":"https:\/\/lcb.phidias.co\/person\/dashboard?person=11856","isActive":true,"icon":"mdi:view-dashboard"},{"text":"Perfil","color":"#E0C200","navigation_name":"profile","children":[{"module":"person\/details","text":"Informaci\u00f3n personal","href":"https:\/\/lcb.phidias.co\/person\/details?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"person\/student\/printable","text":"Hoja de contactos","href":"https:\/\/lcb.phidias.co\/person\/student\/printable?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"person\/clinic","text":"Ficha m\u00e9dica","href":"https:\/\/lcb.phidias.co\/person\/clinic?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"person\/timestamp\/history","text":"Actividad","href":"https:\/\/lcb.phidias.co\/person\/timestamp\/history?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"person\/security","text":"Seguridad","href":"https:\/\/lcb.phidias.co\/person\/security?person=11856","isActive":false},{"module":"system\/stayconnected","text":"Instalar aplicaci\u00f3n","href":"https:\/\/lcb.phidias.co\/system\/stayconnected?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false}],"isActive":false,"icon":"mdi:account"},{"module":"communications","text":"Mensajer\u00eda","href":"https:\/\/lcb.phidias.co\/communications?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false,"icon":"mdi:inbox"},{"text":"Comunidad","color":"#E0C200","navigation_name":"community","children":[{"module":"v4\/calendar\/feed","text":"Calendario","href":"https:\/\/lcb.phidias.co\/v4\/calendar\/feed?person=11856","isActive":false},{"module":"poll\/consolidate\/bystudent","text":"Seguimientos","href":"https:\/\/lcb.phidias.co\/poll\/consolidate\/bystudent?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"process\/pending","text":"Procesos","href":"https:\/\/lcb.phidias.co\/process\/pending?person=11856","isActive":false},{"module":"person\/file","text":"Archivos globales","href":"https:\/\/lcb.phidias.co\/person\/file?person=11856","isActive":false},{"module":"call\/summary","text":"Llamadas","href":"https:\/\/lcb.phidias.co\/call\/summary?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"ads\/summary","text":"Clasificados","href":"https:\/\/lcb.phidias.co\/ads\/summary?person=11856","isActive":false}],"isActive":false,"icon":"mdi:account-group"},{"text":"Docencia","color":"#4EAA68","navigation_name":"teaching","children":[{"module":"person\/employee\/dashboard\/direction","text":"Direcci\u00f3n de grupo","href":"https:\/\/lcb.phidias.co\/person\/employee\/dashboard\/direction?person=11856","isActive":false},{"module":"person\/employee\/dashboard\/classes","text":"Clases","href":"https:\/\/lcb.phidias.co\/person\/employee\/dashboard\/classes?person=11856","isActive":false}],"isActive":false,"icon":"mdi:human-male-board"},{"text":"Academia","color":"#E0C200","navigation_name":"academics","children":[{"module":"academic\/period\/dashboard","text":"Aula","href":"https:\/\/lcb.phidias.co\/academic\/period\/dashboard?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"academic\/consolidate\/student","text":"Calificaciones","href":"https:\/\/lcb.phidias.co\/academic\/consolidate\/student?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"academic\/grading\/indicator\/recovery\/report","text":"Recuperaciones","href":"https:\/\/lcb.phidias.co\/academic\/grading\/indicator\/recovery\/report?person=11856","isActive":false},{"module":"academic\/grading\/course\/remedial\/report","text":"Remediales","href":"https:\/\/lcb.phidias.co\/academic\/grading\/course\/remedial\/report?person=11856","isActive":false}],"isActive":false,"icon":"mdi:book-edit"},{"text":"Matr\u00edcula","color":"#4EAA68","navigation_name":"enrollment","children":[{"module":"course\/section\/enrollment","text":"Historial","href":"https:\/\/lcb.phidias.co\/course\/section\/enrollment?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"attendance\/absence\/history","text":"Ausencias","href":"https:\/\/lcb.phidias.co\/attendance\/absence\/history?person=11856","isActive":false},{"module":"obligation\/request\/person","text":"Obligaciones","href":"https:\/\/lcb.phidias.co\/obligation\/request\/person?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false}],"isActive":false,"icon":"mdi:school"},{"text":"Tesorer\u00eda","color":"#4EAA68","navigation_name":"billing","children":[{"module":"billing\/dashboard","text":"Consolidado","href":"https:\/\/lcb.phidias.co\/billing\/dashboard?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"debit\/planning","text":"Plan de cobros","href":"https:\/\/lcb.phidias.co\/debit\/planning?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"billing\/invalid","text":"Anulaciones","href":"https:\/\/lcb.phidias.co\/billing\/invalid?person=11856","isActive":false},{"module":"credit\/apply","text":"Agregar pago","href":"https:\/\/lcb.phidias.co\/credit\/apply?person=11856","isActive":false},{"module":"credit\/todate","text":"Resumen de pagos","href":"https:\/\/lcb.phidias.co\/credit\/todate?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"billing\/userstanding","text":"Paz y salvos","href":"https:\/\/lcb.phidias.co\/billing\/userstanding?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false}],"isActive":false,"icon":"mdi:cash"},{"text":"Transporte","color":"#4EAA68","navigation_name":"transportation","children":[{"module":"transport\/person","text":"Detalles","href":"https:\/\/lcb.phidias.co\/transport\/person?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false}],"isActive":false,"icon":"mdi:bus"},{"text":"Pasarelas","color":"#4EAA68","navigation_name":"academic externals","children":[{"module":"external\/login","text":"Acceso","href":"https:\/\/lcb.phidias.co\/external\/login?person=11856&_ach=877479970b12865adb386ad651ebb888","isActive":false},{"module":"external\/credential","text":"Autorizaciones","href":"https:\/\/lcb.phidias.co\/external\/credential?person=11856","isActive":false}],"isActive":false,"icon":"mdi:link"},{"text":"Education intelligence","color":"#E0C200","navigation_name":"education intelligence","children":[{"module":"education\/intelligence\/reports","text":"An\u00e1lisis","href":"https:\/\/lcb.phidias.co\/education\/intelligence\/reports?person=11856","isActive":false},{"module":"education\/intelligence\/files","text":"Archivos","href":"https:\/\/lcb.phidias.co\/education\/intelligence\/files?person=11856","isActive":false}],"isActive":false,"icon":"mdi:chart-bar"}]
+
+    const currentTab = PWA.Vue.computed(() => {
+      return tabs.find((t) => t.isActive) || {}
+    })
+
+    // mark active tree items as open
+    function sanitizeTree(arrTree, parent = null) {
+      if (!arrTree) {
+        return
+      }
+      arrTree.forEach(node => {
+        node.isOpen = node.isActive
+        node.__parent = parent
+        sanitizeTree(node.children, node)
+      })
+    }
+
+    sanitizeTree(tree, { children:tree })
+
+    function toggleItem(item) {
+      const newValue = !item.isOpen
+      item.__parent.children.forEach((c) => c.isOpen = false)
+      item.isOpen = newValue
+    }
+
+    const isPanelOpen = PWA.Vue.ref(false)
+    const isTreeOpen = PWA.Vue.ref(false)
+
+    function onClickIcon(e) {
+      isTreeOpen.value = !isTreeOpen.value
+      scrollToActiveMenuItem()
+    }
+
+    // PWA.Vue.watch(isPanelOpen, (newValue) => {
+    //   if (newValue) {
+    //     document.body.style.overflow = 'hidden'
+    //   } else {
+    //     document.body.style.overflow = null
+    //   }
+    // })
+
+    const i18n = PWA.i18n.useI18n()
+    const configuredLanguages = ({
+   es: 'Español (LA)',   es_ES: 'Español (ES)',   en: 'English',    ca: 'Català',    gl: 'Gallego',    it: 'Italiano',    fr: 'Français',    de: 'Deutsch',    pt: 'Português',    ja: 'Japanese', })
+    const availableLanguages = Object.keys(configuredLanguages).map(k => ({ value: k, text: configuredLanguages[k] }))
+
+    // Hide menus on back button
+    let _shouldGoBack = true
+
+    function backButtonListener(event) {
+      isPanelOpen.value = false
+      isTreeOpen.value = false
+      _shouldGoBack = false
+    }
+
+    PWA.Vue.watch(
+      () => isPanelOpen.value || isTreeOpen.value,
+      (newValue) => {
+        if (newValue) {
+          window.addEventListener('popstate', backButtonListener)
+          window.history.pushState('forward', null)
+          _shouldGoBack = true
+        } else {
+          window.removeEventListener('popstate', backButtonListener)
+          if (_shouldGoBack) {
+            history.back()
+          }
+        }
+      }
+    )
+
+    const loader = PWA.Vue.ref(false)
+    const toggleDialog = PWA.Vue.ref(false)
+    const openDialog = () => toggleDialog.value = true
+    const responsePost = PWA.Vue.ref({});
+    const feedback = PWA.Vue.reactive({
+      score: null,
+      comments: '',
+      confirm: false,
+      role: "2",
+      role_list: "Soporte TIC, employee",
+      school: "https://lcb.phidias.co/",
+    })
+
+    function sendFeedback() {
+      validationFeedback({
+        body: feedback,
+        onBefore: () => loader.value = true,
+        onSuccess: (res) => {
+          responsePost.value = { rating: '', alert: false } // Value default
+          alert("Gracias!")
+          toggleDialog.value = false;
+        },
+        onError: (err) => responsePost.value = err,
+        onFinally: () => loader.value = false
+      });
+    }
+
+    return {
+      isSearchOpen: window.PhidiasInterface.isSearchOpen,
+      isTreeOpen,
+      isPanelOpen,
+      tabs,
+      tree,
+      currentTab,
+      toggleItem,
+      onClickIcon,
+
+      availableLanguages,
+      currentLanguage: i18n.language, // i18n.language is a REF
+      setLanguage: function(lang) {
+        window.location = 'https://lcb.phidias.co/language/change?to='+lang
+      },
+
+      onClickScrim: function(e) {
+        if (isTreeOpen.value && e.target.classList.contains('phidias_scrim')) {
+          isTreeOpen.value = false
+        }
+
+        if (isPanelOpen.value && e.target.classList.contains('phidias_scrim')) {
+          isPanelOpen.value = false
+        }
+      },
+
+      loader,
+      toggleDialog,
+      openDialog,
+      responsePost,
+      feedback,
+      sendFeedback,
+    }
+  }
+}).mount('#phidias_toolbar_mobile_container')
+</script>
+
+
+
+
+      <div id="phidias_body">
+                  
+
+<div id="phidias_search" data-v-app=""><div class="UiDialog UiDialog--open"><!----><dialog class="UiDialog__dialog" open=""><form class="UiDialog__box" method="dialog"><!----><!----><div class="UiDialog__contents"><div class="InterfaceSearch"><div class="InterfaceSearch__header"><div class="InterfaceSearch__input"><div class="UiInput UiInput--type-search UiInput--full UiInput--focused UiInput--enabled"><!----><div class="UiInput__body"><!----><input id="UiInput10" type="search" label="" placeholder="Buscar" subtext="" errors="" debounce="600" class="UiInput__element" value="Valentina Susatama Jiménez" style=""><div class="UiInput__body--actions"></div></div><!----><!----></div></div><div class="UiTabs UiTabs--direction-left InterfaceSearch__tabs"><div class="UiTabs__header"><div class="UiTabs__left"></div><div class="UiTabs__tabList"><div class="UiTab"><div class="UiItem ui--clickable" value="people" style="white-space: nowrap;"><!----><div class="UiItem__body"><div class="UiItem__text">Personas</div><!----><!----></div><!----><!----></div></div><div class="UiTab UiTab--selected"><div class="UiItem ui--clickable" value="students" style="white-space: nowrap;"><!----><div class="UiItem__body"><div class="UiItem__text">Estudiantes</div><!----><!----></div><!----><!----></div></div><div class="UiTab"><div class="UiItem ui--clickable" value="employees" style="white-space: nowrap;"><!----><div class="UiItem__body"><div class="UiItem__text">Colaboradores</div><!----><!----></div><!----><!----></div></div><div class="UiTab"><div class="UiItem ui--clickable" value="relatives" style="white-space: nowrap;"><!----><div class="UiItem__body"><div class="UiItem__text">Familiares</div><!----><!----></div><!----><!----></div></div><div class="UiTab"><div class="UiItem ui--clickable" value="billing" style="white-space: nowrap;"><!----><div class="UiItem__body"><div class="UiItem__text">Tesorería</div><!----><!----></div><!----><!----></div></div></div><div class="UiTabs__right"></div></div><div class="UiTabs__contents"><!----></div></div><div class="InterfaceSearch__filters"><div class="UiInput UiInput--type-checkbox UiInput--full UiInput--enabled"><!----><div class="UiInput__body"><!----><label type="checkbox"><input type="checkbox" modelvalue="true" label="" placeholder="Solo año actual" subtext="" errors="" debounce="0" checked="" id="UiInput11" class="UiInput__element" style=""><span>Solo año actual</span></label><div class="UiInput__body--actions"></div></div><!----><!----></div><div class="UiInput UiInput--type-checkbox UiInput--empty UiInput--enabled"><!----><div class="UiInput__body"><!----><label type="checkbox"><input type="checkbox" modelvalue="false" label="" placeholder="Activo" subtext="" errors="" debounce="0" id="UiInput12" class="UiInput__element" style=""><span>Activo</span></label><div class="UiInput__body--actions"></div></div><!----><!----></div></div></div><div class="InterfaceSearch__results" style=""><div>No hay resultados</div></div></div></div><footer class="UiDialog__footer"><!----><button type="button" class="UiButton UiButton--component UiButton--only-icon UiDialog__cancelButton UiButton--cancel UiDialog__cancelButton UiButton--cancel" style="--ui-button-loading-label: ''; display: block;">Cerrar</button><!----></footer></form></dialog></div></div>
+
+<script type="module">
+  import searchApi from '/cdn/interface/api.js'
+
+  createPhidiasApp({
+    components: {
+      UiDialog: PWA.ui.UiDialog,
+      UiInput: PWA.ui.UiInput,
+      UiTabs: PWA.ui.UiTabs,
+      UiTab: PWA.ui.UiTab,
+    },
+
+    setup() {
+      const { ref, computed, watch, nextTick } = PWA.Vue
+      const api = PWA.api.useApi(searchApi)
+      const isDialogOpen = window.PhidiasInterface.isSearchOpen
+
+      // Argumentos de busqueda
+      const q = ref('')
+
+                        const resultType = ref('students')
+              
+      const queryParams = ref({
+        t: null,
+        cy: true,
+        active: false,
+        activable: 1,
+      })
+
+      // Resultados
+      const results = ref([])
+      const isLoading = ref(false)
+      const isEmpty = ref(false)
+
+      const focusedIndex = ref(-1)
+
+      watch(
+        () => [q.value, resultType.value, queryParams.value],
+        fetchResults,
+        { deep: true }
+      )
+
+      async function fetchResults() {
+        focusedIndex.value = -1
+        isLoading.value = true
+        isEmpty.value = false
+        try {
+          results.value = await api.find(
+            q.value,
+            resultType.value,
+            {
+              ...queryParams.value,
+              cy: queryParams.value.cy ? '1' : null,
+              active: queryParams.value.active ? '1' : null,
+              activable: queryParams.value.activable ? '1' : null,
+            }
+          )
+
+          isEmpty.value = results.value !== null && !(results.value?.results?.length > 0)
+
+          if (results.value?.results?.length) {
+            focusedIndex.value = 0
+          }
+        } catch (err) {
+          console.error(err)
+          results.value = []
+          isEmpty.value = true
+        }
+        isLoading.value = false
+      }
+
+      const resultItems = computed(() => {
+        if (!Array.isArray(results.value?.results)) {
+          return []
+        }
+        return results.value.results
+      })
+
+
+      /* Focused item navigation */
+      function focusNext() {
+        focusedIndex.value = Math.min(resultItems.value.length - 1, focusedIndex.value + 1)
+        scrollToFocused()
+      }
+
+      function focusPrev() {
+        focusedIndex.value = Math.max(0, focusedIndex.value - 1)
+        scrollToFocused()
+      }
+
+      function scrollToFocused() {
+        nextTick(() => {
+          document.querySelector('.phidias_result_div--focused').scrollIntoView({ block: 'nearest' })
+        })
+      }
+
+      function onSearchEnter(event) {
+        if (focusedIndex.value >= 0) {
+          const link = document.querySelector('.phidias_result_div--focused a')
+          if (!link) {
+            return
+          }
+          if (event.ctrlKey) {
+            window.open(link.href)
+          } else {
+            window.location = link.href
+          }
+        }
+      }
+
+      // Open search with CTRL-K
+      const escapeListener = (e) => {
+        if (e.key !== 'k' || !e.ctrlKey) return
+        e.preventDefault()
+        isDialogOpen.value = !isDialogOpen.value
+      }
+      PWA.Vue.onMounted(() => document.addEventListener('keydown', escapeListener))
+      PWA.Vue.onUnmounted(() => document.removeEventListener('keydown', escapeListener))
+
+      return {
+        isDialogOpen,
+        isLoading,
+        queryParams,
+        isEmpty,
+        resultItems,
+        q,
+        resultType,
+        focusNext,
+        focusPrev,
+        focusedIndex,
+        onSearchEnter
+      }
+    }
+  }).mount('#phidias_search')
+</script>
+        
+        <div id="phidias_breadcrumbs">
+          
+        </div>
+
+        <div id="phidias_content">
+          
+
+<div id="phidias_warning_8bbf3736e94d88a0dc00a10a5d867a1e" class="phidias_warning  phidias_warning_align--left" data-v-app=""><!----></div>
+
+<script>
+  createPhidiasApp({
+    components: {
+      UiIcon: PWA.ui.UiIcon,
+      UiAlert: PWA.ui.UiAlert,
+    },
+    setup() {
+      const text  = "";
+      const subtext  = "";
+      const content = "";
+      const hideClose = "1";
+      const showWarning = PWA.Vue.ref(true);
+
+      const actionClose = (elemHash) => {
+        showWarning.value = false;
+        localStorage.setItem(elemHash, true);
+      };
+
+      const validationCookie = PWA.Vue.computed(() => {
+        const isText = text && text != ""
+        const isSubtext = subtext && subtext != ""
+        const isContent = content && content != ""
+        return (isText || isSubtext || isContent) && !localStorage.getItem('warning_d41d8cd98f00b204e9800998ecf8427e') && showWarning.value
+      })
+
+      return {
+        content,
+        hideClose,
+        actionClose,
+        validationCookie
+      }
+    }
+  }).mount('#phidias_warning_8bbf3736e94d88a0dc00a10a5d867a1e')
+</script>
+
+<style>
+  .phidias_warning.hidden-block {
+    display: none !important;
+  }
+
+  .UiAlert__widget {
+    gap: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .UiAlert__widget--left {
+    flex-grow: 1;
+    width: 200px;
+  }
+
+  .UiAlert__widget .UiItem__text {
+    white-space: unset;
+  }
+
+  .phidias_warning {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .phidias_warning .UiAlert {
+    flex-grow: 1;
+    max-width: 600px;
+    margin-bottom: 2rem;
+  }
+
+  .phidias_warning_align--center {
+    justify-content: center;
+  }
+
+  .phidias_warning_align--right {
+    justify-content: flex-end;
+  }
+</style>
+
+          
+          
+
+
+
+
+
+
+
+<div id="dash_board__alerts">
+        
+
+
+
+
+
+
+
+
+<div id="phidias_warning_21f715181dc481215bb83c7946cce85c" class="phidias_warning pwa-warning hidden-block phidias_warning_align--left" data-v-app=""><div class="UiAlert UiAlert--info"><div class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-alert-circle-outline" full-value="mdi:alert-circle-outline"></span></span><div class="UiItem__body"><!----><!----><div class="UiItem__slot"><div class="UiAlert__widget"><div class="UiAlert__widget--left"><div>Instala Phidias en tu dispositivo</div></div><a href="https://lcb.phidias.co/system/stayconnected?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiButton UiButton--xs UiButton--secondary">Instalar</a></div></div></div><div class="UiItem__actions"><!----><span class="UiIcon"><span class="mdi mdi-close" full-value="mdi:close"></span></span></div><!----></div><!----></div></div>
+
+<script>
+  createPhidiasApp({
+    components: {
+      UiIcon: PWA.ui.UiIcon,
+      UiAlert: PWA.ui.UiAlert,
+    },
+    setup() {
+      const text  = "";
+      const subtext  = "";
+      const content = "Instala Phidias en tu dispositivo";
+      const hideClose = "1";
+      const showWarning = PWA.Vue.ref(true);
+
+      const actionClose = (elemHash) => {
+        showWarning.value = false;
+        localStorage.setItem(elemHash, true);
+      };
+
+      const validationCookie = PWA.Vue.computed(() => {
+        const isText = text && text != ""
+        const isSubtext = subtext && subtext != ""
+        const isContent = content && content != ""
+        return (isText || isSubtext || isContent) && !localStorage.getItem('warning_8a6ed70fc0e580848484ecc60ea32c4a') && showWarning.value
+      })
+
+      return {
+        content,
+        hideClose,
+        actionClose,
+        validationCookie
+      }
+    }
+  }).mount('#phidias_warning_21f715181dc481215bb83c7946cce85c')
+</script>
+
+<style>
+  .phidias_warning.hidden-block {
+    display: none !important;
+  }
+
+  .UiAlert__widget {
+    gap: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .UiAlert__widget--left {
+    flex-grow: 1;
+    width: 200px;
+  }
+
+  .UiAlert__widget .UiItem__text {
+    white-space: unset;
+  }
+
+  .phidias_warning {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .phidias_warning .UiAlert {
+    flex-grow: 1;
+    max-width: 600px;
+    margin-bottom: 2rem;
+  }
+
+  .phidias_warning_align--center {
+    justify-content: center;
+  }
+
+  .phidias_warning_align--right {
+    justify-content: flex-end;
+  }
+</style>
+
+    
+
+<div id="phidias_warning_b12250cac150823269f1a29752efdfef" class="phidias_warning notification-warning hidden-block phidias_warning_align--left" data-v-app=""><div class="UiAlert UiAlert--info"><div class="UiItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-alert-circle-outline" full-value="mdi:alert-circle-outline"></span></span><div class="UiItem__body"><!----><!----><div class="UiItem__slot"><div class="UiAlert__widget"><div class="UiAlert__widget--left"><div>Reciba actualizaciones en tiempo real con nuestras notificaciones push y permanezca conectado con sus contactos</div></div><a href="https://lcb.phidias.co/system/stayconnected?person=11856&amp;_ach=877479970b12865adb386ad651ebb888" class="UiButton UiButton--xs UiButton--secondary">Habilitar</a></div></div></div><div class="UiItem__actions"><!----><span class="UiIcon"><span class="mdi mdi-close" full-value="mdi:close"></span></span></div><!----></div><!----></div></div>
+
+<script>
+  createPhidiasApp({
+    components: {
+      UiIcon: PWA.ui.UiIcon,
+      UiAlert: PWA.ui.UiAlert,
+    },
+    setup() {
+      const text  = "";
+      const subtext  = "";
+      const content = "Reciba actualizaciones en tiempo real con nuestras notificaciones push y permanezca conectado con sus contactos";
+      const hideClose = "1";
+      const showWarning = PWA.Vue.ref(true);
+
+      const actionClose = (elemHash) => {
+        showWarning.value = false;
+        localStorage.setItem(elemHash, true);
+      };
+
+      const validationCookie = PWA.Vue.computed(() => {
+        const isText = text && text != ""
+        const isSubtext = subtext && subtext != ""
+        const isContent = content && content != ""
+        return (isText || isSubtext || isContent) && !localStorage.getItem('warning_b9a67df23e1a9ac7b14bf795888b40a6') && showWarning.value
+      })
+
+      return {
+        content,
+        hideClose,
+        actionClose,
+        validationCookie
+      }
+    }
+  }).mount('#phidias_warning_b12250cac150823269f1a29752efdfef')
+</script>
+
+<style>
+  .phidias_warning.hidden-block {
+    display: none !important;
+  }
+
+  .UiAlert__widget {
+    gap: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .UiAlert__widget--left {
+    flex-grow: 1;
+    width: 200px;
+  }
+
+  .UiAlert__widget .UiItem__text {
+    white-space: unset;
+  }
+
+  .phidias_warning {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .phidias_warning .UiAlert {
+    flex-grow: 1;
+    max-width: 600px;
+    margin-bottom: 2rem;
+  }
+
+  .phidias_warning_align--center {
+    justify-content: center;
+  }
+
+  .phidias_warning_align--right {
+    justify-content: flex-end;
+  }
+</style>
+
+</div>
+
+<div id="dash_board">
+    
+
+            
+
+<div id="interface_banner_tour" class="interface_banner" data-v-app=""><div class="interface_banner_contents"><h1>¡Te damos la bienvenida a Phidias, <strong>Cristian Julian</strong>!</h1><p>Cuéntanos tu experiencia con Phidias</p><div class="interface_banner_actions"><button type="button" class="UiButton">Explorar Phidias</button><button id="phidias_tour_feedback_button" type="button" class="UiButton UiButton--secondary">Dar mi opinión</button></div><div class="UiDialog UiDialog--feedback"><!----><dialog class="UiDialog__dialog"><form class="UiDialog__box" method="dialog"><span class="UiIcon UiDialog__close"><span class="mdi mdi-close" full-value="mdi:close"></span></span><!----><div class="UiDialog__contents"><div id="phidias_tour_feedback"><h2>¿Qué opinas de Phidias?</h2><p style="margin-bottom: 20px;">Tu opinión es importante para nosotros, comparte tu experiencia de forma anónima y contribuye a mejorar nuestra plataforma.</p><div class="UiInput UiInput--type-rating UiInput--empty UiInput--enabled"><label class="UiInput__label" for="UiInput14">¿Cómo calificas tu experiencia general en Phidias?*</label><div class="UiInput__body"><!----><div class="UiInputRating"><span class="UiInputRating__label UiInputRating__label--min">Muy insatisfecho</span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiIcon UiInputRating__star" color="var(--ui-color-primary)" tabindex="0"><span class="mdi mdi-star-outline" full-value="mdi:star-outline"></span></span><span class="UiInputRating__label UiInputRating__label--max">Muy satisfecho</span></div><!----><!----><div class="UiInput__body--actions"></div></div><!----><!----></div><div class="UiInput UiInput--type-textarea UiInput--empty UiInput--enabled"><label class="UiInput__label" for="UiInput15">¿Qué aspectos de la plataforma Phidias podríamos mejorar para ofrecerte una mejor experiencia de uso?</label><div class="UiInput__body"><!----><textarea id="UiInput15" class="UiInput__element" type="textarea" label="¿Qué aspectos de la plataforma Phidias podríamos mejorar para ofrecerte una mejor experiencia de uso?" placeholder="" subtext="" errors="" debounce="0" value="" style=""></textarea><div class="UiInput__body--actions"></div></div><!----><!----></div><div class="feedback_confirm"><input type="checkbox" id="feedback_confirm_cb" style=""><label for="feedback_confirm_cb">Entiendo que este comentario es anónimo y será utilizado únicamente por el equipo de producto para mejorar la experiencia de uso de la plataforma Phidias. No será compartido con el colegio, ni recibiré una respuesta</label></div><!----></div></div><footer class="UiDialog__footer"><button type="button" class="UiButton">Enviar</button><button type="button" class="UiButton UiButton--secondary">Cancelar</button></footer></form></dialog></div></div><span class="UiIcon interface_banner_close"><span class="mdi mdi-close" full-value="mdi:close"></span></span></div>
+
+<script type="module">
+  import { loadDriver } from '/cdn/interface/banner/tour.js'
+  import { validationFeedback } from '/cdn/interface/banner/feedback.js'
+
+  createPhidiasApp({
+    components: {
+      UiIcon: PWA.ui.UiIcon,
+      UiDialog: PWA.ui.UiDialog,
+      UiInput: PWA.ui.UiInput,
+      UiItem: PWA.ui.UiItem,
+      UiAlert: PWA.ui.UiAlert
+    },
+
+    setup() {
+      const steps = [
+        {
+          "popover": {
+            "title": "¡Bienvenido a Phidias!",
+            "description": "Te invitamos a conocer las principales secciones de nuestra plataforma"
+          }
+        },
+        {
+          "element": "#phidias_left",
+          "popover": {
+            "title": "Menú",
+            "description": "Aquí encontraras todas las categorías de phidias con sus contenidos "
+          }
+        },
+        {
+          "element": "#phidias_left_toggler",
+          "popover": {
+            "title": "Menú",
+            "description": "Puedes ocultarlo dando clic en el icono o presionando CTRL-M"
+          }
+        },
+        {
+          "element": "#phidias_sidebar_input",
+          "popover": {
+            "title": "Filtro del menú",
+            "description": "Con este filtro, puedes localizar de forma rápida y sencilla la opción que necesitas dentro del menú"
+          }
+        },
+        {
+          "element": ".phidias_search_button",
+          "popover": {
+            "title": "Buscador general",
+            "description": "En esta opción podrás buscar personas de diferentes roles, materias e información relacionada a tesorería. Puedes abrirlo rápidamente presionando CTRL-K"
+          }
+        },
+        {
+          "element": "#phidias_toolbar>.toolbar_user_icon",
+          "popover": {
+            "title": "Accesos rápidos",
+            "description": "Aquí podrás encontrar botones que te llevarán directamente a secciones de uso recurrente"
+          }
+        },
+        {
+          "element": ".phidias_toolbar_dropdown",
+          "popover": {
+            "title": "Accesos rápidos",
+            "description": "Algunas de las opciones que puedes encontrar son: Colegio, Carnet, Bandeja de entrada,  Calendario y la opción de dar una opinión sobre Phidias"
+          }
+        },
+        {
+          "element": "#phidias_tour_feedback_button",
+          "popover": {
+            "title": "Opina sobre Phidias",
+            "description": "Aquí tienes una opción para dejarnos comentarios sobre tu experiencia en la plataforma."
+          }
+        }
+      ];
+
+      let driverObj;
+      PWA.Vue.onMounted(() => driverObj = loadDriver(steps))
+      const startTour = () => driverObj.drive()
+
+      const loader = PWA.Vue.ref(false)
+      const toggleDialog = PWA.Vue.ref(false)
+      const openDialog = () => toggleDialog.value = true
+      const responsePost = PWA.Vue.ref({});
+      const feedback = PWA.Vue.reactive({
+        score: null,
+        comments: '',
+        confirm: false,
+        role: "2",
+        role_list: "Soporte TIC, employee",
+        school: "https://lcb.phidias.co/",
+      })
+
+      function sendFeedback() {
+        validationFeedback({
+          body: feedback,
+          onBefore: () => loader.value = true,
+          onSuccess: (res) => {
+            feedback.comments = ''
+            feedback.score = 0
+            feedback.confirm = false
+            responsePost.value = { rating: '', alert: false } // Value default
+            console.log("Gracias!")
+            toggleDialog.value = false;
+          },
+          onError: (err) => responsePost.value = err,
+          onFinally: () => loader.value = false
+        });
+      }
+
+      const closeBanner = () => {
+        document.getElementById('interface_banner_tour').style.display = 'none'
+        const client = PWA.api.getClient('core')
+        client.post('/interface/banner/close', { table: 'interface-banner', key: 'banner-tour-feedback' })
+      }
+
+      const titleCustom = PWA.Vue.computed(() => {
+        const template = "¡Te damos la bienvenida a Phidias, %name%!"
+        const name = "Cristian Julian"
+        return template.replace('%name%', '<strong>' + name + '</strong>')
+      })
+
+      return {
+        startTour,
+        responsePost,
+        feedback,
+        loader,
+        sendFeedback,
+        toggleDialog,
+        openDialog,
+        closeBanner,
+        titleCustom
+      }
+    }
+  }).mount("#interface_banner_tour");
+</script>
+
+<style>
+  #interface_banner_tour::before {
+    content: ' ';
+    position: absolute;
+    bottom: -60px;
+    right: 4%;
+
+    width: 300px;
+    height: 300px;
+
+    background-image: url('/cdn/interface/banner/img/tour3.png');
+    background-repeat: no-repeat;
+    background-position: 100% center;
+    background-size: contain;
+  }
+
+  @media screen and (max-width: 599px) {
+    #interface_banner_tour .interface_banner_actions > button:nth-child(1) {
+      display: none;
+    }
+    #interface_banner_tour::before {
+      width: 274px;
+      bottom: -22%;
+      right: -1%;
+    }
+  }
+</style>
+
+    
+    <!--  -->
+
+    
+    
+                
+    
+
+    
+  
+<div id="v4_dashboard_posts" class="dash bigdash" data-v-app=""><a href="https://lcb.phidias.co/communications?person=11856&amp;_ach=877479970b12865adb386ad651ebb888"><div class="header"><div class="inbox-content"><div class="text"><h1>Bandeja de entrada</h1></div></div><p>Vista previa de los últimos 5 mensajes</p></div></a><div class="contents"><a href="https://lcb.phidias.co/communications?person=11856&amp;thread=6afdb170afb75&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem dashboard_list_item"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="//lcb.api.phidias.co/icons/md/64/B3E6BF/arrow_drop_down_circle.png" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://lcb.api.phidias.co/icons/md/64/B3E6BF/arrow_drop_down_circle.png&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">Envío de muestra para revisión de notas</div><p class="UiItem__subtext">Adriana Maria, Gonzalez</p><div class="UiItem__slot"><small class="is_responsive">19 nov 2026, 14:18</small></div></div><div class="UiItem__actions"><small>19 nov 2026, 14:18</small></div><!----></a><a href="https://lcb.phidias.co/communications?person=11856&amp;thread=6aff0890d515e&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem dashboard_list_item dashboard_list_item--unread"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="//lcb.api.phidias.co/icons/md/64/B3E6BF/arrow_drop_down_circle.png" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://lcb.api.phidias.co/icons/md/64/B3E6BF/arrow_drop_down_circle.png&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">REPORTE DESEMPEÑO PROGRESO POR PERIODO FINAL</div><p class="UiItem__subtext">Jorge Mario, Salamanca</p><div class="UiItem__slot"><small class="is_responsive">19 nov 2026, 09:35</small></div></div><div class="UiItem__actions"><small>19 nov 2026, 09:35</small></div><!----></a><a href="https://lcb.phidias.co/communications?person=11856&amp;thread=6afdc3a9e80d4&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem dashboard_list_item"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="//lcb.api.phidias.co/icons/md/64/B3E6BF/arrow_drop_down_circle.png" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://lcb.api.phidias.co/icons/md/64/B3E6BF/arrow_drop_down_circle.png&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">Actualización de Informe Correo Académico</div><p class="UiItem__subtext">Paula Marcela, Lopez</p><div class="UiItem__slot"><small class="is_responsive">19 nov 2026, 08:44</small></div></div><div class="UiItem__actions"><small>19 nov 2026, 08:44</small></div><!----></a><a href="https://lcb.phidias.co/communications?person=11856&amp;thread=6afddd203ff91&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem dashboard_list_item"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="//lcb.api.phidias.co/icons/md/64/B3E6BF/arrow_drop_down_circle.png" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://lcb.api.phidias.co/icons/md/64/B3E6BF/arrow_drop_down_circle.png&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">ACCESO CURSOS 2025</div><p class="UiItem__subtext">Juan Manuel, Canal</p><div class="UiItem__slot"><small class="is_responsive">19 nov 2026, 08:01</small></div></div><div class="UiItem__actions"><small>19 nov 2026, 08:01</small></div><!----></a><a href="https://lcb.phidias.co/communications?person=11856&amp;thread=6afe49aa449ec&amp;_ach=877479970b12865adb386ad651ebb888" class="UiItem dashboard_list_item"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="//lcb.api.phidias.co/icons/md/64/B3E6BF/arrow_drop_down_circle.png" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://lcb.api.phidias.co/icons/md/64/B3E6BF/arrow_drop_down_circle.png&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">Instructivo – Nuevo Aplicativo UNIKA para Gestión de Recursos</div><p class="UiItem__subtext">Javier Arturo, Ramirez</p><div class="UiItem__slot"><small class="is_responsive">18 nov 2026, 19:58</small></div></div><div class="UiItem__actions"><small>18 nov 2026, 19:58</small></div><!----></a></div><div class="footer"><div class="footer-content"><a href="https://lcb.phidias.co/communications?person=11856&amp;_ach=877479970b12865adb386ad651ebb888"><button type="button" class="UiButton UiButton--component" style="--ui-button-loading-label: 'Ver todas';"><div class="UiItem"><!----><div class="UiItem__body"><div class="UiItem__text">Ver todas</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-timer-sand" full-value="mdi:timer-sand"></span></span></div><!----></div></button></a><a href="https://lcb.phidias.co/v4/message/compose?person=11856"><button type="button" class="UiButton UiButton--component UiButton--secondary UiButton--secondary" style="--ui-button-loading-label: 'Redactar mensaje';"><div class="UiItem"><!----><div class="UiItem__body"><div class="UiItem__text">Redactar mensaje</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-timer-sand" full-value="mdi:timer-sand"></span></span></div><!----></div></button></a></div></div></div>
+
+<script>
+  createPhidiasApp({
+    components: {
+      UiItem: PWA.ui.UiItem,
+      UiButton: PWA.ui.UiButton,
+      UiIcon: PWA.ui.UiIcon
+    }
+  }).mount('#v4_dashboard_posts')
+</script>
+
+<style>
+  .dashboard_list_item--unread {
+    font-weight: 500;
+    color: var(--ui-color-z4);
+  }
+
+  #v4_dashboard_posts .contents .UiItem {
+    align-items: start !important;
+  }
+
+  #v4_dashboard_posts .contents .is_responsive {
+    display: none;
+  }
+
+  .buttonSecondary {
+    background-color: #FFF;
+    color: inherit;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+  }
+
+  .buttonSecondary:hover {
+    background-color: var(--ui-color-hover);
+  }
+
+  .button-compose {
+    flex-grow: 1;
+    text-align: right;
+    padding-right: 11px;
+  }
+
+  .inbox-content {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  @media only screen and (max-width: 599px) {
+    #v4_dashboard_posts .contents .UiItem__actions {
+      display: none !important;
+    }
+    #v4_dashboard_posts .contents .is_responsive {
+      display: block;
+    }
+    .button-compose {
+      padding-right: 0px;
+    }
+
+    #v4_dashboard_posts .header {
+      flex-wrap: wrap;
+    }
+
+    #v4_dashboard_posts .button-compose {
+      text-align: left;
+      margin-top: 8px;
+    }
+  }
+</style>
+
+
+
+
+
+    
+    
+                        
+                                                        <div class="dash normaldash">
+		<a href="https://lcb.phidias.co/person/details?person=11856&amp;_ach=877479970b12865adb386ad651ebb888">
+			<div class="header">
+				<div class="text">
+					<h1>Mi perfil</h1>
+									</div>
+			</div>
+		</a>
+		    <div id="dashboard_personal_information" data-v-app=""><div class="contents dashboard_personal_information"><div class="imgprofile"><img src="https://phidias-storage-1.s3.amazonaws.com/lcb/pictures/current/thumb_bce89a69519a717ca60c1e0c7d12bb67.jpg" width="38px" border="0"></div><h3><a href="https://lcb.phidias.co/person/details?person=11856&amp;_ach=877479970b12865adb386ad651ebb888">Cristian Julian Cardenas Parra</a></h3><span> Colaborador </span><div class="form_list"></div></div><div class="footer"><div class="footer-content"><a href="https://lcb.phidias.co/person/edit?person=11856&amp;_ach=877479970b12865adb386ad651ebb888"><button type="button" class="UiButton UiButton--component UiButton--secondary UiButton--secondary" style="--ui-button-loading-label: 'Editar información personal';"><div class="UiItem"><!----><div class="UiItem__body"><div class="UiItem__text">Editar información personal</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-timer-sand" full-value="mdi:timer-sand"></span></span></div><!----></div></button></a><a href="https://lcb.phidias.co/person/password?person=11856&amp;_ach=877479970b12865adb386ad651ebb888"><button type="button" class="UiButton UiButton--component UiButton--secondary UiButton--secondary" style="--ui-button-loading-label: 'Cambiar contraseña';"><div class="UiItem"><!----><div class="UiItem__body"><div class="UiItem__text">Cambiar contraseña</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-timer-sand" full-value="mdi:timer-sand"></span></span></div><!----></div></button></a></div></div></div>
+
+<script>
+    createPhidiasApp({
+      components: {
+        UiButton: PWA.ui.UiButton
+      }
+    }).mount('#dashboard_personal_information')
+</script>
+
+
+
+
+    </div>
+
+                    
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+            
+                        
+        
+        
+        
+
+        
+        
+        
+                                                                    
+                    
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+            
+                        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+            
+                        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+                                                                        <div class="dash normaldash">
+		<a href="https://lcb.phidias.co/external/login?person=11856&amp;dashboard=1&amp;_ach=877479970b12865adb386ad651ebb888">
+			<div class="header">
+				<div class="text">
+					<h1>Pasarelas públicas</h1>
+									</div>
+			</div>
+		</a>
+		    
+            
+
+<script>
+    var openURL_public = function (url, blank, mark, external) {
+
+        if (mark) {
+            var xhttp = new XMLHttpRequest();
+            xhttp.open("POST", "https://lcb.phidias.co/external/public/activity/mark", true);
+            xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            xhttp.send("external="+ external);
+        }
+
+        if (blank) {
+            window.open(url, '_blank');
+        } else {
+            window.open(url, '_self');
+        }
+    };
+
+    var submitForm_public = function (idForm, mark, external) {
+        if (mark) {
+            var xhttp = new XMLHttpRequest();
+            xhttp.open("POST", "https://lcb.phidias.co/external/public/activity/mark", true);
+            xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            xhttp.send("external="+ external);
+        }
+        if (idForm) {
+            document.getElementById(idForm).submit();
+        }
+    };
+</script>
+
+
+
+  
+    </div>
+
+                    
+        
+        
+        
+            
+                        
+        
+        
+        
+
+        
+        
+        
+        
+                            
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+            
+                        
+        
+        
+                                                                        <div class="dash normaldash">
+		<a href="https://lcb.phidias.co/external/login?person=11856&amp;dashboard=1&amp;_ach=877479970b12865adb386ad651ebb888">
+			<div class="header">
+				<div class="text">
+					<h1>Pasarelas</h1>
+									</div>
+			</div>
+		</a>
+		    
+            
+
+<script>
+    var openURL_private = function (url, blank, mark, external) {
+
+        if (mark) {
+            var xhttp = new XMLHttpRequest();
+            xhttp.open("POST", "https://lcb.phidias.co/external/activity/mark", true);
+            xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            xhttp.send("external="+ external);
+        }
+
+        if (blank) {
+            window.open(url, '_blank');
+        } else {
+            window.open(url, '_self');
+        }
+    };
+
+    var submitForm_private = function (idForm, mark, external) {
+        if (mark) {
+            var xhttp = new XMLHttpRequest();
+            xhttp.open("POST", "https://lcb.phidias.co/external/activity/mark", true);
+            xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            xhttp.send("external="+ external);
+        }
+        if (idForm) {
+            document.getElementById(idForm).submit();
+        }
+    };
+</script>
+
+
+<div id="external_credentials_vue__private" class="dashboard_list" data-v-app=""><div class="contents"><div onclick="submitForm_private('form_26_private', true, 26)"><form action="http://cobolcbsmvi.lcbedu.local/osTicket/" method="" target="_blank" name="entrar" id="form_26_private"><div class="UiItem dashboard_list_item"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="//phidias-storage-1.s3.amazonaws.com/lcb/pictures/external/picture_26.jpg" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://phidias-storage-1.s3.amazonaws.com/lcb/pictures/external/picture_26.jpg&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">Solicitud de apoyo técnico y mantenimiento (Help-desk)</div><!----><!----></div><!----><!----></div></form></div><div onclick="submitForm_private('form_28_private', true, 28)"><form action="https://liceodecolombia.edu.co/pagos-en-linea/" method="" target="_blank" name="entrar" id="form_28_private"><div class="UiItem dashboard_list_item"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="//phidias-storage-1.s3.amazonaws.com/lcb/pictures/external/picture_28.jpg" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://phidias-storage-1.s3.amazonaws.com/lcb/pictures/external/picture_28.jpg&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">Pagos en Línea</div><!----><!----></div><!----><!----></div></form></div><div onclick="submitForm_private('form_32_private', true, 32)"><form action="https://recursos.liceodecolombia.edu.co/" method="" target="_blank" name="entrar" id="form_32_private"><div class="UiItem dashboard_list_item"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="//phidias-storage-1.s3.amazonaws.com/lcb/pictures/external/picture_32.jpg" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://phidias-storage-1.s3.amazonaws.com/lcb/pictures/external/picture_32.jpg&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">UNIKA</div><!----><!----></div><!----><!----></div></form></div><div class="UiItem dashboard_list_item" onclick="openURL_private('https://forms.office.com/r/Lyj21jCysX', true, true, 5)"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="//phidias-storage-1.s3.amazonaws.com/lcb/pictures/external/picture_5.jpg" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://phidias-storage-1.s3.amazonaws.com/lcb/pictures/external/picture_5.jpg&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">Solicitud elementos deportivos</div><!----><!----></div><!----><!----></div><div onclick="submitForm_private('form_14_private', true, 14)"><form action="https://forms.cloud.microsoft/r/rWzeEwa67c?origin=lprLink" method="" target="_blank" name="entrar" id="form_14_private"><div class="UiItem dashboard_list_item"><span class="UiIcon UiItem__icon"><div class="UiIcon__image" value="//phidias-storage-1.s3.amazonaws.com/lcb/pictures/external/picture_14.jpg" style="display: block; min-width: 1em; min-height: 1em; width: 100%; height: 100%; background-image: url(&quot;https://phidias-storage-1.s3.amazonaws.com/lcb/pictures/external/picture_14.jpg&quot;); background-size: contain; background-repeat: no-repeat;"></div></span><div class="UiItem__body"><div class="UiItem__text">Solicitud de compras</div><!----><!----></div><!----><!----></div></form></div></div><div class="footer"><div class="footer-content"><a href="https://lcb.phidias.co/external/login?person=11856&amp;_ach=877479970b12865adb386ad651ebb888"><button type="button" class="UiButton UiButton--component" style="--ui-button-loading-label: 'Ver más';"><div class="UiItem"><!----><div class="UiItem__body"><div class="UiItem__text">Ver más</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-timer-sand" full-value="mdi:timer-sand"></span></span></div><!----></div></button></a></div></div></div>
+<script>
+    createPhidiasApp({
+        components: {
+            UiItem: PWA.ui.UiItem,
+            UiButton: PWA.ui.UiButton,
+        }
+    }).mount('#external_credentials_vue__private')
+</script>
+
+  
+    </div>
+
+                    
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+            
+                        
+        
+        
+        
+
+        
+        
+        
+        
+        
+                                                                        <div class="dash normaldash">
+		<a href="https://lcb.phidias.co/poll/consolidate/bystudent?person=11856&amp;_ach=877479970b12865adb386ad651ebb888">
+			<div class="header">
+				<div class="text">
+					<h1>Seguimientos</h1>
+									</div>
+			</div>
+		</a>
+		  
+<div id="dashboard_panel_poll" class="dashboard_list" data-v-app=""><div class="contents"><div class="UiItem dashboard_list_item"><span class="UiIcon UiItem__icon"><span class="mdi mdi-file-edit-outline" full-value="mdi:file-edit-outline"></span></span><div class="UiItem__body"><div class="UiItem__text">SEGUIMIENTO CASOS ESPECIALES DE SALUD</div><p class="UiItem__subtext">0 records</p><!----></div><div class="UiItem__actions"><input type="button" class="input_button" onclick="window.location = 'https://lcb.phidias.co/poll/record/add?poll=548&amp;person=11856&amp;_ach=b89388003b68a88e52c3eacb0485652f'" value="Agregar" style=""></div><!----></div><div class="UiItem dashboard_list_item"><span class="UiIcon UiItem__icon"><span class="mdi mdi-file-edit-outline" full-value="mdi:file-edit-outline"></span></span><div class="UiItem__body"><div class="UiItem__text">OPORTUNIDAD DE MEJORA Y/O FELICITACIÓN FT-DIR-028-V2</div><p class="UiItem__subtext">0 records</p><!----></div><div class="UiItem__actions"><input type="button" class="input_button" onclick="window.location = 'https://lcb.phidias.co/poll/record/add?poll=592&amp;person=11856&amp;_ach=35b354207a5ea990987ad764ced7bad2'" value="Agregar" style=""></div><!----></div><div class="UiItem dashboard_list_item"><span class="UiIcon UiItem__icon"><span class="mdi mdi-file-edit-outline" full-value="mdi:file-edit-outline"></span></span><div class="UiItem__body"><div class="UiItem__text">3. SOLICITUD DE DOCUMENTOS</div><p class="UiItem__subtext">1 records</p><!----></div><div class="UiItem__actions"><input type="button" class="input_button" onclick="window.location = 'https://lcb.phidias.co/poll/record/add?poll=553&amp;person=11856&amp;_ach=4f91dd9cdc0796605b9e71033c2d8e7b'" value="Agregar" style=""></div><!----></div><div class="UiItem dashboard_list_item"><span class="UiIcon UiItem__icon"><span class="mdi mdi-file-edit-outline" full-value="mdi:file-edit-outline"></span></span><div class="UiItem__body"><div class="UiItem__text">4. SOLICITUD DE APOYO A CAPACITACIÓN</div><p class="UiItem__subtext">0 records</p><!----></div><div class="UiItem__actions"><input type="button" class="input_button" onclick="window.location = 'https://lcb.phidias.co/poll/record/add?poll=555&amp;person=11856&amp;_ach=3c933e9b71a12a4ca76ceea477085bcf'" value="Agregar" style=""></div><!----></div><div class="UiItem dashboard_list_item"><span class="UiIcon UiItem__icon"><span class="mdi mdi-file-edit-outline" full-value="mdi:file-edit-outline"></span></span><div class="UiItem__body"><div class="UiItem__text">5. SEGUIMIENTO EN MEDICINA LABORAL</div><p class="UiItem__subtext">1 records</p><!----></div><div class="UiItem__actions"><input type="button" class="input_button" onclick="window.location = 'https://lcb.phidias.co/poll/record/add?poll=554&amp;person=11856&amp;_ach=90b218f85e6d1a4326f79295efac1f84'" value="Agregar" style=""></div><!----></div></div></div>
+
+<script>
+createPhidiasApp({
+    components: {
+        UiItem: PWA.ui.UiItem,
+        UiButton: PWA.ui.UiButton,
+    },
+    setup() {
+        const goTo = (url) => {
+            window.location.href = url;
+        }
+        return { goTo };
+    }
+}).mount('#dashboard_panel_poll')
+
+</script>
+
+
+    </div>
+
+                    
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+            
+                        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+                                                                <div class="dash normaldash">
+		<a href="https://lcb.phidias.co/process/pending?person=11856">
+			<div class="header">
+				<div class="text">
+					<h1>Procesos en línea</h1>
+									</div>
+			</div>
+		</a>
+		
+  
+<div id="dashboard_panel_process" class="dashboard_list" data-v-app=""><div class="contents"><a href="https://lcb.phidias.co/process/start?responsible=11856&amp;process=131&amp;target=11856" class="UiItem dashboard_list_item ProcessListItem"><span class="UiIcon UiItem__icon"><span class="mdi mdi-clipboard-text" full-value="mdi:clipboard-text"></span></span><div class="UiItem__body"><div class="UiItem__text">CONTRATACIÓN 2026 avanzado</div><!----><div class="UiItem__slot"><div class="ProcessListItem__body"><div class="ProcessListItem__description"></div><div class="ProcessListItem__endDate">hecho septiembre 08, 2026</div></div></div></div><!----><!----></a></div></div>
+
+<script>
+createPhidiasApp({
+    components: {
+        UiItem: PWA.ui.UiItem,
+        UiButton: PWA.ui.UiButton,
+    }
+}).mount('#dashboard_panel_process')
+</script>
+
+
+
+    </div>
+
+                    
+        
+        
+        
+        
+        
+        
+        
+            
+                        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+                                                                <div class="dash normaldash">
+		<a href="https://lcb.phidias.co/person/file?person=11856">
+			<div class="header">
+				<div class="text">
+					<h1>Archivos globales</h1>
+									</div>
+			</div>
+		</a>
+		    <div id="dashboard_panel_files" data-v-app=""><div class="contents"><div class="UiTree"><!----></div></div><div class="footer"><div class="footer-content"><a href="https://lcb.phidias.co/person/file?person=11856"><button type="button" class="UiButton UiButton--component" style="--ui-button-loading-label: 'Ver más';"><div class="UiItem"><!----><div class="UiItem__body"><div class="UiItem__text">Ver más</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-timer-sand" full-value="mdi:timer-sand"></span></span></div><!----></div></button></a></div></div></div>
+
+<script>
+createPhidiasApp({
+    components: {
+        UiTree: PWA.ui.UiTree,
+        UiItem: PWA.ui.UiItem,
+        UiIcon: PWA.ui.UiIcon,
+        UiButton: PWA.ui.UiButton,
+    },
+
+    setup() {
+        const tree = (null)
+        return { tree }
+    }
+}).mount('#dashboard_panel_files')
+</script>
+
+
+
+    </div>
+
+                    
+        
+        
+        
+        
+        
+            
+                        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+                                                                        <div class="dash normaldash">
+		<a href="https://lcb.phidias.co/person/details?person=11856&amp;_ach=877479970b12865adb386ad651ebb888">
+			<div class="header">
+				<div class="text">
+					<h1>Familiares</h1>
+									</div>
+			</div>
+		</a>
+		    <div class="dashboard_list" id="dashboard_panel_relatives_vue" data-v-app=""><!----></div>
+    <script>
+        createPhidiasApp({
+            components: {
+                UiItem: PWA.ui.UiItem
+            }
+        }).mount('#dashboard_panel_relatives_vue')
+    </script>
+
+
+    </div>
+
+                    
+        
+            
+                        
+        
+        
+        
+
+        
+        
+                                    
+                                                                        
+                                    <!-- PHIDIAS ERROR: v4/calendar/dashboard  Access denied -->
+                                    
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+            
+                        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+                                                                                                                                                                                        <div class="dash normaldash">
+		<a href="https://lcb.phidias.co/person/employee/dashboard/classes?person=11856">
+			<div class="header">
+				<div class="text">
+					<h1>Docencia</h1>
+									</div>
+			</div>
+		</a>
+		<div id="dashboard_panel_teaching" data-v-app=""><div class="contents"><div class="segment"><div id="dashboard_my_profile_vue" class="dashboard_list" data-v-app=""></div></div></div><div class="footer"><div class="footer-content"><a href="https://lcb.phidias.co/person/employee/dashboard/classes?person=11856"><button type="button" class="UiButton UiButton--component UiButton--secondary UiButton--secondary" style="--ui-button-loading-label: 'Clases';"><div class="UiItem"><!----><div class="UiItem__body"><div class="UiItem__text">Clases</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-timer-sand" full-value="mdi:timer-sand"></span></span></div><!----></div></button></a><a href="https://lcb.phidias.co/person/employee/dashboard/direction?person=11856"><button type="button" class="UiButton UiButton--component UiButton--secondary UiButton--secondary" style="--ui-button-loading-label: 'Dirección de grupo';"><div class="UiItem"><!----><div class="UiItem__body"><div class="UiItem__text">Dirección de grupo</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-timer-sand" full-value="mdi:timer-sand"></span></span></div><!----></div></button></a><a href="https://lcb.phidias.co/academic/course/group/teacher/details?person=11856"><button type="button" class="UiButton UiButton--component UiButton--secondary UiButton--secondary" style="--ui-button-loading-label: 'Asignación de materias';"><div class="UiItem"><!----><div class="UiItem__body"><div class="UiItem__text">Asignación de materias</div><!----><!----></div><div class="UiItem__actions"><span class="UiIcon"><span class="mdi mdi-timer-sand" full-value="mdi:timer-sand"></span></span></div><!----></div></button></a></div></div></div>
+
+<script>
+createPhidiasApp({
+    components: {
+        UiButton: PWA.ui.UiButton,
+    }
+}).mount('#dashboard_panel_teaching')
+</script>
+    </div>
+
+                                                        
+        
+        
+            
+                        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+            
+                        
+        
+        
+        
+
+                            
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+            
+                        
+        
+        
+        
+
+        
+                            
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+            </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+        
+      
+    
+        <!-- Start of phidias Zendesk Widget script -->
+        <script id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=4811c322-6041-4da9-bc8a-d10e14f0d2f7"> </script>
+        <!-- End of phidias Zendesk Widget script -->
+
+        <script>
+            zE(
+                'messenger',
+                'loginUser',
+                (callback) => {
+                    callback("eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImFwcF82NmE5NzQ5YjhhMmUwMDAwNzViMjUyNjMifQ.eyJleHRlcm5hbF9pZCI6ImxjYl8xMTg1NiIsIm5hbWUiOiJDcmlzdGlhbiBKdWxpYW4gQ2FyZGVuYXMgUGFycmEgIiwiZW1haWwiOiJjcmlzdGhpYW5qdWxpNUBnbWFpbC5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwic2NvcGUiOiJ1c2VyIiwiaWF0IjoxNzk1MTE3MjI0LCJqdGkiOiI0ZGVlNzM4NWU2NDM2MDQyIn0.wXckUBmz4-VlwftdYc4SSsBKxIeRfuwIk8U1214v4Pg");
+                },
+                (error) => {
+                    if (error) {
+                        // Example error handling
+                        const { type, reason, message } = error
+                        console.log("Type:", type);
+                        console.log("Reason:", reason);
+                        console.log("Message:", message);
+                    }
+                }
+            )
+        </script>
+
+        <script>
+            /*
+            El widget de chat no debe aparecer en nada que se imprima
+            (boletines, recibos, facturas, reportes).
+
+            Ojo: zE('messenger', 'hide') NO sirve aqui, no lanza error pero
+            tampoco oculta nada. Hay que ocultar los nodos a mano.
+
+            Zendesk cuelga sus iframes de <body>: unos sueltos y los visibles
+            (launcher, mensaje proactivo y boton de cerrar) dentro de un <div>
+            anonimo, sin id ni class. Los title estan traducidos al idioma del
+            usuario, asi que tampoco sirven de selector. Por eso partimos de los
+            iframes que quedan fuera de la app y subimos hasta el hijo directo
+            de <body> que los contiene.
+            */
+            (function () {
+                var hiddenNodes = [];
+
+                function findWidgetNodes() {
+                    var appRoot = document.getElementById('phidias_container');
+                    var frames = document.querySelectorAll('iframe');
+                    var nodes = [];
+
+                    for (var i = 0; i < frames.length; i++) {
+                        var frame = frames[i];
+
+                        // iframes propios de la pagina: esos si deben imprimirse
+                        if (appRoot && appRoot.contains(frame)) { continue; }
+
+                        var node = frame;
+                        while (node.parentElement && node.parentElement !== document.body) {
+                            node = node.parentElement;
+                        }
+
+                        if (node.parentElement === document.body && nodes.indexOf(node) === -1) {
+                            nodes.push(node);
+                        }
+                    }
+
+                    return nodes;
+                }
+
+                function hideForPrint() {
+                    if (hiddenNodes.length) { return; }
+
+                    var nodes = findWidgetNodes();
+                    for (var i = 0; i < nodes.length; i++) {
+                        var node = nodes[i];
+                        hiddenNodes.push({
+                            node: node,
+                            display: node.style.getPropertyValue('display'),
+                            priority: node.style.getPropertyPriority('display')
+                        });
+                        // important: Zendesk usa estilos inline en sus iframes
+                        node.style.setProperty('display', 'none', 'important');
+                    }
+                }
+
+                function restoreAfterPrint() {
+                    for (var i = 0; i < hiddenNodes.length; i++) {
+                        var entry = hiddenNodes[i];
+                        entry.node.style.removeProperty('display');
+                        if (entry.display) {
+                            entry.node.style.setProperty('display', entry.display, entry.priority);
+                        }
+                    }
+                    hiddenNodes = [];
+                }
+
+                window.addEventListener('beforeprint', hideForPrint);
+                window.addEventListener('afterprint', restoreAfterPrint);
+
+                // Safari no dispara beforeprint
+                if (window.matchMedia) {
+                    var printQuery = window.matchMedia('print');
+                    var onPrintChange = function (query) {
+                        if (query.matches) { hideForPrint(); } else { restoreAfterPrint(); }
+                    };
+
+                    if (printQuery.addEventListener) {
+                        printQuery.addEventListener('change', onPrintChange);
+                    } else if (printQuery.addListener) {
+                        printQuery.addListener(onPrintChange);
+                    }
+                }
+            })();
+        </script>
+    
+  
+
+
+<iframe data-product="web_widget" title="No content" role="presentation" tabindex="-1" allow="microphone *" aria-hidden="true" src="about:blank" style="width: 0px; height: 0px; border: 0px; position: absolute; top: -9999px;"></iframe><div style="visibility: visible;"><div></div><div><div style="display: flex; flex-direction: column; z-index: 999999; bottom: 88px; position: fixed; right: 16px; direction: ltr; align-items: end; gap: 8px;"><div style="display: flex; gap: 8px;"><iframe title="Cerrar mensaje" style="color-scheme: light; height: 40px; width: 40px; border: 0px; background-color: transparent; box-shadow: rgba(23, 73, 77, 0.15) 0px 20px 30px; border-radius: 100%; vertical-align: unset; opacity: 1; align-self: end;"></iframe><iframe title="Mensaje de la compañía" style="color-scheme: light; width: 141.788px; height: 44px; max-width: 280px; overflow: auto; border: 0px; background-color: transparent; box-shadow: rgba(23, 73, 77, 0.15) 0px 20px 30px; border-radius: 20px; display: inline-block; vertical-align: unset; transform-origin: right bottom; opacity: 1; transform: scale(1);"></iframe></div></div><style>
+        @-webkit-keyframes ww-c3505787-acea-4cbb-adfb-fc6f44b8b7cb-launcherOnOpen {
+          0% {
+            -webkit-transform: translateY(0px) rotate(0deg);
+                    transform: translateY(0px) rotate(0deg);
+          }
+
+          30% {
+            -webkit-transform: translateY(-5px) rotate(2deg);
+                    transform: translateY(-5px) rotate(2deg);
+          }
+
+          60% {
+            -webkit-transform: translateY(0px) rotate(0deg);
+                    transform: translateY(0px) rotate(0deg);
+          }
+
+
+          90% {
+            -webkit-transform: translateY(-1px) rotate(0deg);
+                    transform: translateY(-1px) rotate(0deg);
+
+          }
+
+          100% {
+            -webkit-transform: translateY(-0px) rotate(0deg);
+                    transform: translateY(-0px) rotate(0deg);
+          }
+        }
+        @keyframes ww-c3505787-acea-4cbb-adfb-fc6f44b8b7cb-launcherOnOpen {
+          0% {
+            -webkit-transform: translateY(0px) rotate(0deg);
+                    transform: translateY(0px) rotate(0deg);
+          }
+
+          30% {
+            -webkit-transform: translateY(-5px) rotate(2deg);
+                    transform: translateY(-5px) rotate(2deg);
+          }
+
+          60% {
+            -webkit-transform: translateY(0px) rotate(0deg);
+                    transform: translateY(0px) rotate(0deg);
+          }
+
+
+          90% {
+            -webkit-transform: translateY(-1px) rotate(0deg);
+                    transform: translateY(-1px) rotate(0deg);
+
+          }
+
+          100% {
+            -webkit-transform: translateY(-0px) rotate(0deg);
+                    transform: translateY(-0px) rotate(0deg);
+          }
+        }
+
+        @keyframes ww-c3505787-acea-4cbb-adfb-fc6f44b8b7cb-widgetOnLoad {
+          0% {
+            opacity: 0;
+          }
+          100% {
+            opacity: 1;
+          }
+        }
+
+        @-webkit-keyframes ww-c3505787-acea-4cbb-adfb-fc6f44b8b7cb-widgetOnLoad {
+          0% {
+            opacity: 0;
+          }
+          100% {
+            opacity: 1;
+          }
+        }
+      </style><iframe title="Botón para iniciar la ventana de mensajería" id="launcher" style="color-scheme: light; height: 64px; width: 64px; position: fixed; bottom: 16px; right: 16px; border: 0px; margin-top: 0px; opacity: 0; box-shadow: rgba(23, 73, 77, 0.15) 0px 20px 30px; animation: 0.2s ease-in 0.5s 1 normal forwards running ww-c3505787-acea-4cbb-adfb-fc6f44b8b7cb-widgetOnLoad; z-index: 999999; border-radius: 20px;"></iframe></div></div></body></html>
