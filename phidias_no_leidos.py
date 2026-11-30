@@ -1,22 +1,26 @@
 # -*- coding: utf-8 -*-
 """
-Cuenta los mensajes NO LEIDOS (Tipo de mensaje = "Mensaje", Ver = "No leidos")
+Cuenta los mensajes NO LEIDOS (Tipo de mensaje = "Mensaje")
 de cada colaborador de un Excel, en Phidias (lcb.phidias.co).
 
-Recorrido por persona (igual que a mano):
-  Buscar -> pestana Colaboradores -> escribir nombre -> clic en el resultado
-  -> Mensajeria (menu izquierdo) -> Tipo de mensaje = Mensaje -> Ver = No leidos
-  -> se anota el numero rojo de "Mensaje".
+Optimizaciones de velocidad:
+  - Modo oculto (headless) por defecto (usa --ver para mostrar el navegador).
+  - Varias pestanas en paralelo compartiendo la misma sesion (--hilos 5 por defecto).
+  - Salto directo a /communications?person=...&_ach=... (evita cargar el perfil y clic en Mensajeria).
+  - Bloqueo de imagenes, fuentes y chat externo.
+  - Solo aplica el filtro Ver = No leidos cuando se usa --contar.
 
 Uso:
-    python phidias_no_leidos.py lista.xlsx             -> todos
+    python phidias_no_leidos.py lista.xlsx             -> todos (rapido, 5 hilos, oculto)
+    python phidias_no_leidos.py lista.xlsx --hilos 8   -> 8 pestanas en paralelo
+    python phidias_no_leidos.py lista.xlsx --ver       -> muestra el navegador
     python phidias_no_leidos.py lista.xlsx --prueba 3  -> solo los 3 primeros
-    python phidias_no_leidos.py lista.xlsx --oculto    -> sin mostrar el navegador (mas rapido)
     python phidias_no_leidos.py lista.xlsx --contar    -> ademas cuenta la lista pagina por pagina
 
 Credenciales: variables de entorno PHIDIAS_USER / PHIDIAS_PASS, o se piden al iniciar.
 """
 import argparse
+import asyncio
 import csv
 import datetime as dt
 import getpass
@@ -24,18 +28,32 @@ from html.parser import HTMLParser
 import os
 import re
 import sys
+import time
+from typing import Any
 import unicodedata
+from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import openpyxl  # type: ignore
 from openpyxl.styles import Font, PatternFill  # type: ignore
-from playwright.sync_api import TimeoutError as PWTimeout
-from playwright.sync_api import sync_playwright
+from playwright.async_api import TimeoutError as PWTimeout
+from playwright.async_api import async_playwright
 
 BASE = "https://lcb.phidias.co"
 CARPETA_DIAG = Path("diagnostico")
 VACIAS = {"de", "del", "la", "las", "los", "y"}
+HOSTS_BLOQUEADOS = (
+    "zdassets.com",
+    "zendesk.com",
+    "googletagmanager.com",
+    "google-analytics.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "amazonaws.com",
+    "intercom.io",
+    "crisp.chat",
+)
 
 
 # ------------------------------------------------------------------ utilidades
@@ -55,26 +73,45 @@ def limpiar(nombre):
     return re.sub(r"\s+", " ", str(nombre).replace("\xa0", " ")).replace(" ,", ",").strip()
 
 
-def guardar_diag(page, etiqueta):
+async def guardar_diag(page, etiqueta):
     CARPETA_DIAG.mkdir(exist_ok=True)
     seguro = re.sub(r"[^a-z0-9]+", "_", normalizar(etiqueta))[:60]
     try:
-        page.screenshot(path=str(CARPETA_DIAG / f"{seguro}.png"))
-        (CARPETA_DIAG / f"{seguro}.html").write_text(page.content(), encoding="utf-8")
+        await page.screenshot(path=str(CARPETA_DIAG / f"{seguro}.png"))
+        (CARPETA_DIAG / f"{seguro}.html").write_text(await page.content(), encoding="utf-8")
     except Exception:
         pass
 
 
-def quieto(page, ms=500):
-    try:
-        page.wait_for_load_state("domcontentloaded", timeout=5000)
-    except PWTimeout:
-        pass
-    page.wait_for_timeout(ms)
-
-
 def paso(texto):
     print(f"   {dt.datetime.now():%H:%M:%S}  {texto}", flush=True)
+
+
+async def _bloquear_recursos(route):
+    req = route.request
+    if req.resource_type in ("image", "media", "font"):
+        await route.abort()
+        return
+    host = (urlsplit(req.url).hostname or "").lower()
+    if any(host == h or host.endswith("." + h) for h in HOSTS_BLOQUEADOS):
+        await route.abort()
+        return
+    await route.continue_()
+
+
+async def esperar_carga(page, timeout=15000):
+    """Espera a que desaparezca el indicador 'Cargando...' de Phidias sin pausas muertas."""
+    cargando = page.locator(".UiLoading--loading")
+    try:
+        await cargando.wait_for(state="hidden", timeout=timeout)
+    except PWTimeout:
+        pass
+    await page.wait_for_timeout(60)
+    if await cargando.is_visible():
+        try:
+            await cargando.wait_for(state="hidden", timeout=timeout)
+        except PWTimeout:
+            pass
 
 
 # JS: entre los resultados de Buscar, elige el que mejor coincide con el nombre
@@ -102,168 +139,191 @@ def boton_buscar(page):
     return page.locator(".phidias_search_button").first
 
 
-def iniciar_sesion(page, usuario, clave):
+async def iniciar_sesion(page, usuario, clave):
     paso("Abriendo Phidias...")
-    page.goto(BASE, wait_until="domcontentloaded")
-    quieto(page, 1500)
-    if boton_buscar(page).is_visible():
+    await page.goto(BASE, wait_until="domcontentloaded")
+    try:
+        await page.locator(".phidias_search_button, input[type=password], input[type=text], input[type=email]").first.wait_for(timeout=15000)
+    except PWTimeout:
+        pass
+    if await boton_buscar(page).is_visible():
         paso("Ya habia sesion iniciada")
         return
     campo_usuario = page.locator("input[type=text]:visible, input[type=email]:visible, input:not([type]):visible").first
     campo_clave = page.locator("input[type=password]:visible").first
-    if campo_clave.count() == 0 and campo_usuario.count() > 0:
-        # login en dos pasos: primero usuario, luego contrasena
-        campo_usuario.fill(usuario)
-        campo_usuario.press("Enter")
-        page.locator("input[type=password]:visible").first.wait_for(timeout=10000)
+    if await campo_clave.count() == 0 and await campo_usuario.count() > 0:
+        await campo_usuario.fill(usuario)
+        await campo_usuario.press("Enter")
+        await page.locator("input[type=password]:visible").first.wait_for(timeout=10000)
         campo_clave = page.locator("input[type=password]:visible").first
     else:
-        campo_usuario.fill(usuario)
+        await campo_usuario.fill(usuario)
     paso("Iniciando sesion...")
-    campo_clave.fill(clave)
-    campo_clave.press("Enter")
-    quieto(page, 1500)
-    if page.locator("input[type=password]:visible").count() > 0:
-        boton = page.locator("button[type=submit]:visible, input[type=submit]:visible, button:has-text('Ingresar'), button:has-text('Entrar')").first
-        if boton.count() > 0:
-            boton.click()
-            quieto(page, 1500)
-    if page.locator("input[type=password]:visible").count() > 0:
-        guardar_diag(page, "login_fallido")
-        sys.exit("No se pudo iniciar sesion. Revisa usuario y contrasena (captura en 'diagnostico').")
+    await campo_clave.fill(clave)
+    await campo_clave.press("Enter")
     try:
-        boton_buscar(page).wait_for(timeout=20000)
+        await boton_buscar(page).wait_for(timeout=8000)
+        paso("Sesion iniciada")
+        return
     except PWTimeout:
-        guardar_diag(page, "despues_del_login")
+        pass
+    if await page.locator("input[type=password]:visible").count() > 0:
+        boton = page.locator("button[type=submit]:visible, input[type=submit]:visible, button:has-text('Ingresar'), button:has-text('Entrar')").first
+        if await boton.count() > 0:
+            await boton.click()
+    try:
+        await boton_buscar(page).wait_for(timeout=15000)
+    except PWTimeout:
+        if await page.locator("input[type=password]:visible").count() > 0:
+            await guardar_diag(page, "login_fallido")
+            sys.exit("No se pudo iniciar sesion. Revisa usuario y contrasena (captura en 'diagnostico').")
+        await guardar_diag(page, "despues_del_login")
         sys.exit("Entro, pero no aparece el boton 'Buscar'. Envia la captura de la carpeta 'diagnostico'.")
     paso("Sesion iniciada")
 
 
-def abrir_buscador(page):
+async def abrir_buscador(page):
     caja = page.locator("#phidias_search input[type=search]")
-    if not caja.is_visible():
-        boton_buscar(page).click()
-    caja.wait_for(state="visible", timeout=8000)
+    if not await caja.is_visible():
+        await boton_buscar(page).click()
+    await caja.wait_for(state="visible", timeout=8000)
     return caja
 
 
-def poner_colaboradores(page):
+async def poner_colaboradores(page):
+    seleccionada = page.locator("#phidias_search .UiTab--selected .UiItem[value=employees]")
+    if await seleccionada.count() > 0:
+        return
     pestana = page.locator("#phidias_search .UiItem[value=employees]")
     for _ in range(3):
-        pestana.click()
-        page.wait_for_timeout(300)
-        if page.locator("#phidias_search .UiTab--selected .UiItem[value=employees]").count() > 0:
+        await pestana.click()
+        try:
+            await seleccionada.wait_for(state="attached", timeout=1000)
             return
+        except PWTimeout:
+            pass
     raise RuntimeError("No se pudo seleccionar la pestana Colaboradores")
 
 
-def esperar_resultados(page, objetivo, minimo):
+async def esperar_resultados(page, objetivo, minimo, timeout_s=4.5):
     r = {}
-    for _ in range(30):  # hasta ~6 s (Phidias espera 0.6 s antes de buscar)
-        page.wait_for_timeout(200)
-        r = page.evaluate(JS_ELEGIR_RESULTADO, objetivo)
+    t0 = time.monotonic()
+    while time.monotonic() - t0 < timeout_s:
+        await page.wait_for_timeout(80)
+        r = await page.evaluate(JS_ELEGIR_RESULTADO, objetivo)
         if r.get("puntos", 0) >= minimo:
+            return r
+        # Phidias tiene debounce de ~0.6 s; si ya salio 'No hay resultados' no esperar de mas
+        if r.get("vacio") and (time.monotonic() - t0) >= 1.2:
             return r
     return r
 
 
-def buscar_y_abrir(page, nombre):
+async def buscar_colaborador(page, nombre):
     objetivo = tokens(nombre)
     minimo = max(2, len(objetivo) - 1) if len(objetivo) > 2 else len(objetivo)
-    paso("Buscar > Colaboradores")
-    caja = abrir_buscador(page)
-    poner_colaboradores(page)
-    caja.fill(nombre)
-    r = esperar_resultados(page, objetivo, minimo)
+    caja = await abrir_buscador(page)
+    await poner_colaboradores(page)
+    await caja.fill(nombre)
+    r = await esperar_resultados(page, objetivo, minimo)
     if r.get("puntos", 0) < minimo:
-        # segundo intento: primer nombre + primer apellido
         partes = [x.strip() for x in nombre.split(",")]
         if len(partes) == 2 and partes[0] and partes[1]:
             corto = f"{partes[1].split()[0]} {partes[0].split()[0]}"
         else:
             corto = " ".join(nombre.split()[:2])
-        caja.fill(corto)
-        r = esperar_resultados(page, objetivo, minimo)
+        if normalizar(corto) != normalizar(nombre):
+            await caja.fill(corto)
+            r = await esperar_resultados(page, objetivo, minimo)
     if r.get("puntos", 0) < minimo:
-        guardar_diag(page, f"sin_resultado_{nombre}")
+        await guardar_diag(page, f"sin_resultado_{nombre}")
         raise RuntimeError("No aparece en Buscar > Colaboradores")
-    paso(f"Abriendo perfil: {r['texto']}")
-    page.goto(r["href"], wait_until="domcontentloaded")
-    quieto(page)
-    return r["texto"]
+    return r["texto"], r["href"]
 
 
-def esperar_carga(page, timeout=15000):
-    """Espera a que desaparezca el indicador 'Cargando...' de Phidias."""
-    cargando = page.locator(".UiLoading--loading")
-    try:
-        cargando.wait_for(state="hidden", timeout=timeout)
-    except PWTimeout:
-        pass
-    page.wait_for_timeout(300)
-    if cargando.is_visible():
+async def abrir_mensajeria_directo(page, href):
+    """Salta directo a /communications?person=...&_ach=...; si no aplica, usa el menu Mensajeria."""
+    u = urlsplit(href)
+    if "person=" in u.query:
+        url_msg = f"{u.scheme}://{u.netloc}/communications?{u.query}"
+        await page.goto(url_msg, wait_until="domcontentloaded")
         try:
-            cargando.wait_for(state="hidden", timeout=timeout)
+            await page.locator(".CommunicationFeedTypeFilter").first.wait_for(state="visible", timeout=12000)
+            await esperar_carga(page)
+            return
         except PWTimeout:
             pass
 
-
-def abrir_mensajeria(page):
+    # Fallback: abrir perfil y hacer clic en Mensajeria
+    await page.goto(href, wait_until="domcontentloaded")
     item = page.get_by_text("Mensajería", exact=True).locator("visible=true").first
-    paso("Mensajeria")
-    item.click(timeout=10000)
-    page.locator(".CommunicationFeedTypeFilter").first.wait_for(state="visible", timeout=15000)
-    esperar_carga(page)
+    await item.click(timeout=10000)
+    await page.locator(".CommunicationFeedTypeFilter").first.wait_for(state="visible", timeout=15000)
+    await esperar_carga(page)
+                                                       
 
-
-def elegir_desplegable(page, contenedor, etiqueta, texto_objetivo):
+async def elegir_desplegable(page, contenedor, etiqueta, texto_objetivo, esperar_post=True):
     """Abre el UiDropdown dentro de `contenedor` y hace clic en la opcion exacta `texto_objetivo`.
     Devuelve el texto completo de la opcion elegida (incluye la insignia numerica si la hay)."""
     objetivo = normalizar(texto_objetivo)
     box = page.locator(contenedor).first
-    box.wait_for(state="visible", timeout=10000)
+    await box.wait_for(state="visible", timeout=10000)
     trigger = box.locator(".UiDropdown__trigger button").first
     items = box.locator(".UiDropdown__container .selection_dropdown .UiItem")
 
     for intento in range(2):
-        esperar_carga(page)
-        if box.locator(".UiDropdown--open").count() == 0:
-            trigger.click(timeout=8000)
+        await esperar_carga(page)
+        if await box.locator(".UiDropdown--open").count() == 0:
+            await trigger.click(timeout=8000)
         try:
-            items.first.wait_for(state="visible", timeout=8000)
+            await items.first.wait_for(state="visible", timeout=8000)
             break
         except PWTimeout:
             if intento == 0:
-                page.keyboard.press("Escape")
-                page.wait_for_timeout(400)
+                await page.keyboard.press("Escape")
+                await page.wait_for_timeout(200)
             else:
                 raise RuntimeError(f"Se abrio '{etiqueta}' pero la lista de opciones siguio vacia")
 
     disponibles = []
-    for it in items.all():
-        texto_bruto = re.sub(r"\s+", " ", it.inner_text()).strip()
+    for it in await items.all():
+        texto_bruto = re.sub(r"\s+", " ", await it.inner_text()).strip()
         etiqueta_item = it.locator(".UiItem__text").first
-        texto_label = etiqueta_item.inner_text() if etiqueta_item.count() > 0 else texto_bruto
+        texto_label = await etiqueta_item.inner_text() if await etiqueta_item.count() > 0 else texto_bruto
         disponibles.append(texto_bruto)
         if normalizar(texto_label) == objetivo or normalizar(texto_bruto) == objetivo:
-            it.click(timeout=8000)
-            esperar_carga(page)
+            await it.click(timeout=8000)
+            if esperar_post:
+                await esperar_carga(page)
+            else:
+                try:
+                    await page.wait_for_function(
+                        "([sel, txt]) => (document.querySelector(sel)?.innerText || '').toLowerCase().includes(txt)",
+                        arg=[f"{contenedor} .UiDropdown__trigger button", objetivo],
+                        timeout=3000,
+                    )
+                except PWTimeout:
+                    pass
             return texto_bruto
 
     raise RuntimeError(f"No aparece '{texto_objetivo}' en '{etiqueta}' (visibles: {', '.join(disponibles)})")
 
 
-def leer_no_leidos(page, contar_lista):
-    paso("Filtro: Tipo de mensaje = Mensaje")
-    texto_op = elegir_desplegable(page, ".CommunicationFeedTypeFilter", "Tipo de mensaje", "Mensaje")
-    paso(f"   opcion elegida: '{texto_op}'")
-    paso("Filtro: Ver = No leidos")
-    elegir_desplegable(page, ".CommunicationFeed__options--see", "Ver", "No leídos")
+async def leer_no_leidos(page, contar_lista):
+    texto_op = await elegir_desplegable(
+        page,
+        ".CommunicationFeedTypeFilter",
+        "Tipo de mensaje",
+        "Mensaje",
+        esperar_post=contar_lista,
+    )
+    if contar_lista:
+        await elegir_desplegable(page, ".CommunicationFeed__options--see", "Ver", "No leídos", esperar_post=True)
 
     texto_boton = re.sub(
         r"\s+",
         " ",
-        page.locator(".CommunicationFeedTypeFilter .UiDropdown__trigger button").first.inner_text(),
+        await page.locator(".CommunicationFeedTypeFilter .UiDropdown__trigger button").first.inner_text(),
     ).strip()
     m = re.search(r"\d+\+?", texto_boton) or re.search(r"\d+\+?", texto_op)
     if not m:
@@ -278,27 +338,34 @@ def leer_no_leidos(page, contar_lista):
         hilos = set()
         for _ in range(60):
             antes = len(hilos)
-            for a in page.locator("a[href*='thread=']").all():
-                t = re.search(r"thread=([^&]+)", a.get_attribute("href") or "")
+            for a in await page.locator("a[href*='thread=']").all():
+                t = re.search(r"thread=([^&]+)", (await a.get_attribute("href")) or "")
                 if t:
                     hilos.add(t.group(1))
             sig = page.locator(".CommunicationFeed__options--paginator").locator("button, a").last
-            if sig.count() == 0 or len(hilos) == antes or "disabled" in ((sig.get_attribute("class") or "") + str(sig.get_attribute("disabled"))):
+            if (
+                await sig.count() == 0
+                or len(hilos) == antes
+                or "disabled" in (((await sig.get_attribute("class")) or "") + str(await sig.get_attribute("disabled")))
+            ):
                 break
-            sig.click()
-            esperar_carga(page)
+            await sig.click()
+            await esperar_carga(page)
         contados = len(hilos)
     return insignia, contados
 
 
-def cerrar_pestanas(page):
+async def cerrar_pestanas(page):
     """Cierra las pestanas amarillas de personas abiertas (menu 'Cerrar todos')."""
     try:
-        page.locator(".InterfaceTabs__button").first.click(timeout=2000)
-        page.locator(".close_all_tabs").first.click(timeout=2000)
-        page.wait_for_timeout(300)
+        await page.locator(".InterfaceTabs__button").first.click(timeout=2000)
+        await page.locator(".close_all_tabs").first.click(timeout=2000)
+        await page.wait_for_timeout(200)
     except Exception:
-        page.keyboard.press("Escape")
+        try:
+            await page.keyboard.press("Escape")
+        except Exception:
+            pass
 
 
 # ------------------------------------------------------------------ excel
@@ -347,13 +414,11 @@ def _leer_filas_archivo(ruta):
     cab_bytes = raw[:2048].lstrip()
     cab_low = cab_bytes.lower()
 
-    # 1) XLSX / XLSM real (archivo ZIP)
     if raw.startswith(b"PK\x03\x04"):
         with p.open("rb") as fh:
             ws = openpyxl.load_workbook(fh, data_only=True).worksheets[0]
             return [list(f) for f in ws.iter_rows(values_only=True)]
 
-    # 2) XLS binario antiguo (OLE2)
     if raw.startswith(b"\xd0\xcf\x11\xe0"):
         try:
             import xlrd  # type: ignore
@@ -363,14 +428,12 @@ def _leer_filas_archivo(ruta):
         sh = wb.sheet_by_index(0)
         return [sh.row_values(r) for r in range(sh.nrows)]
 
-    # 3) Exportacion web HTML guardada con extension .xls
     if b"<table" in cab_low or b"<html" in cab_low or b"<!doctype html" in cab_low or b"<tr" in cab_low:
         parser = _TablaHTML()
         parser.feed(_decodificar(raw))
         if parser.filas:
             return parser.filas
 
-    # 4) SpreadsheetML XML guardado como .xls
     if cab_low.startswith(b"<?xml") or b"<workbook" in cab_low:
         root = ET.fromstring(_decodificar(raw))
         filas = []
@@ -386,7 +449,6 @@ def _leer_filas_archivo(ruta):
         if filas:
             return filas
 
-    # 5) CSV / texto delimitado
     texto = _decodificar(raw)
     try:
         dialecto = csv.Sniffer().sniff(texto[:4096], delimiters=",;\t")
@@ -457,56 +519,105 @@ def guardar_resultado(filas, ruta, con_conteo):
 
 
 # ------------------------------------------------------------------ principal
+async def _procesar_colaborador(page, nombre, contar):
+    encontrado, href = await buscar_colaborador(page, nombre)
+    await abrir_mensajeria_directo(page, href)
+    insignia, contados = await leer_no_leidos(page, contar)
+    estado = "OK"
+    if isinstance(insignia, str) and contados is None:
+        estado = "OK - insignia con '+', usa --contar para exacto"
+    elif contados is not None and str(contados) != str(insignia):
+        estado = "OK - el número rojo y la lista no coinciden, revisar"
+    return encontrado, insignia, contados, estado
+
+
+async def ejecutar_async(a, nombres, usuario, clave):
+    total = len(nombres)
+    n_hilos = max(1, min(a.hilos, total)) if total else 1
+    filas: list[list[Any]] = [[] for _ in range(total)]
+    progreso = {"hechos": 0}
+    cola = asyncio.Queue()
+    for idx, nombre in enumerate(nombres):
+        cola.put_nowait((idx, nombre))
+
+    async with async_playwright() as p:
+        nav = await p.chromium.launch(headless=not a.ver)
+        ctx = await nav.new_context(viewport={"width": 1440, "height": 900})
+        await ctx.route("**/*", _bloquear_recursos)
+
+        page0 = await ctx.new_page()
+        page0.set_default_timeout(10000)
+        await iniciar_sesion(page0, usuario, clave)
+
+        paginas = [page0]
+        if n_hilos > 1:
+            paso(f"Abriendo {n_hilos} pestanas en paralelo...")
+            extras = [await ctx.new_page() for _ in range(n_hilos - 1)]
+            for pg in extras:
+                pg.set_default_timeout(10000)
+            await asyncio.gather(*(pg.goto(BASE, wait_until="domcontentloaded") for pg in extras))
+            await asyncio.gather(*(boton_buscar(pg).wait_for(timeout=15000) for pg in extras))
+            paginas.extend(extras)
+
+        async def worker(pg):
+            while True:
+                try:
+                    idx, nombre = cola.get_nowait()
+                except asyncio.QueueEmpty:
+                    return
+                hora = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+                encontrado = ""
+                try:
+                    encontrado, insignia, contados, estado = await _procesar_colaborador(pg, nombre, a.contar)
+                    filas[idx] = [nombre, encontrado, insignia, contados, estado, hora]
+                    progreso["hechos"] += 1
+                    print(f"[{progreso['hechos']}/{total}] {nombre} => {insignia}", flush=True)
+                except Exception as e:
+                    await guardar_diag(pg, f"error_{nombre}")
+                    err = str(e).splitlines()[0]
+                    filas[idx] = [nombre, encontrado, None, None, "ERROR: " + err[:110], hora]
+                    progreso["hechos"] += 1
+                    print(f"[{progreso['hechos']}/{total}] {nombre} => ERROR: {err}", flush=True)
+                    try:
+                        await pg.keyboard.press("Escape")
+                        if not await boton_buscar(pg).is_visible():
+                            await pg.goto(BASE, wait_until="domcontentloaded")
+                    except Exception:
+                        pass
+                finally:
+                    cola.task_done()
+
+        await asyncio.gather(*(worker(pg) for pg in paginas))
+        await cerrar_pestanas(page0)
+        await nav.close()
+
+    return filas
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("excel")
     ap.add_argument("--prueba", type=int, default=0)
-    ap.add_argument("--oculto", action="store_true")
+    ap.add_argument("--hilos", type=int, default=5, help="Pestanas en paralelo (default: 5)")
+    ap.add_argument("--ver", action="store_true", help="Mostrar el navegador (por defecto va oculto)")
+    ap.add_argument("--oculto", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--contar", action="store_true")
     a = ap.parse_args()
 
     nombres, dup = leer_lista(a.excel)
     if a.prueba:
         nombres = nombres[: a.prueba]
-    print(f"{len(nombres)} colaboradores a consultar ({dup} repetidos omitidos)")
+    print(f"{len(nombres)} colaboradores a consultar ({dup} repetidos omitidos) | hilos={min(a.hilos, max(1, len(nombres)))}")
 
     usuario = os.environ.get("PHIDIAS_USER") or input("Usuario Phidias: ").strip()
     clave = os.environ.get("PHIDIAS_PASS") or getpass.getpass("Contraseña Phidias (no se ve al escribir): ")
 
-    filas, inicio = [], dt.datetime.now()
-    with sync_playwright() as p:
-        nav = p.chromium.launch(headless=a.oculto)
-        page = nav.new_page(viewport={"width": 1600, "height": 950})
-        page.set_default_timeout(10000)
-        iniciar_sesion(page, usuario, clave)
-
-        for i, nombre in enumerate(nombres, 1):
-            hora = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
-            encontrado = ""
-            print(f"[{i}/{len(nombres)}] {nombre}", flush=True)
-            try:
-                encontrado = buscar_y_abrir(page, nombre)
-                abrir_mensajeria(page)
-                insignia, contados = leer_no_leidos(page, a.contar)
-                estado = "OK"
-                if isinstance(insignia, str) and contados is None:
-                    estado = "OK - insignia con '+', usa --contar para exacto"
-                elif contados is not None and str(contados) != str(insignia):
-                    estado = "OK - el número rojo y la lista no coinciden, revisar"
-                filas.append([nombre, encontrado, insignia, contados, estado, hora])
-                print(f"   => {insignia} no leidos", flush=True)
-            except Exception as e:
-                guardar_diag(page, f"error_{nombre}")
-                filas.append([nombre, encontrado, None, None, "ERROR: " + str(e).splitlines()[0][:110], hora])
-                print(f"   => ERROR: {str(e).splitlines()[0]}", flush=True)
-                page.keyboard.press("Escape")
-            if i % 5 == 0:
-                cerrar_pestanas(page)
-        nav.close()
+    inicio = time.monotonic()
+    filas = asyncio.run(ejecutar_async(a, nombres, usuario, clave))
 
     salida = Path(a.excel).with_name(f"no_leidos_{dt.datetime.now():%Y-%m-%d_%H%M}.xlsx")
     guardar_resultado(filas, salida, a.contar)
-    seg = (dt.datetime.now() - inicio).seconds
+    seg = int(time.monotonic() - inicio)
     print(f"\nListo en {seg // 60} min {seg % 60} s. Resultado: {salida}")
     if CARPETA_DIAG.exists():
         print("Hubo casos con problemas: revisa las capturas en la carpeta 'diagnostico'.")
