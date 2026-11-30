@@ -1088,35 +1088,39 @@ def guardar_resultado(filas, ruta, con_conteo, umbral=UMBRAL_ALERTA_DEFAULT):
     ws_dash.cell(row=fila_tot, column=4).number_format = "0.00"
     ws_dash.cell(row=fila_tot, column=9).number_format = "0.0%"
 
-    # Tabla de Distribucion por Rangos (2 filas abajo de TOTAL GENERAL)
+    # Tabla de Distribucion por Rangos (cols A:F, con E:F combinadas para 'Accion')
     fila_dist_tit = fila_tot + 2
-    ws_dash.merge_cells(f"A{fila_dist_tit}:E{fila_dist_tit}")
+    ws_dash.merge_cells(f"A{fila_dist_tit}:F{fila_dist_tit}")
     ws_dash.cell(row=fila_dist_tit, column=1, value="DISTRIBUCIÓN POR RANGOS DE CORREOS SIN LEER")
     ws_dash.cell(row=fila_dist_tit, column=1).font = font_sec
     ws_dash.cell(row=fila_dist_tit, column=1).fill = fill_banner
     ws_dash.cell(row=fila_dist_tit, column=1).alignment = Alignment(horizontal="left", vertical="center", indent=1)
-    ws_dash.row_dimensions[fila_dist_tit].height = 22
+    ws_dash.row_dimensions[fila_dist_tit].height = 24
 
     fila_dist_hdr = fila_dist_tit + 1
-    ws_dash.row_dimensions[fila_dist_hdr].height = 22
+    ws_dash.row_dimensions[fila_dist_hdr].height = 24
+    ws_dash.merge_cells(f"E{fila_dist_hdr}:F{fila_dist_hdr}")
     for c_idx, titulo in enumerate(["Rango", "Personas", "% del total", "Estado", "Acción"], start=1):
         cell = ws_dash.cell(row=fila_dist_hdr, column=c_idx, value=titulo)
         cell.font = font_header
         cell.fill = fill_header
         cell.alignment = Alignment(horizontal="center", vertical="center")
         cell.border = borde
+    ws_dash.cell(row=fila_dist_hdr, column=6).fill = fill_header
+    ws_dash.cell(row=fila_dist_hdr, column=6).border = borde
 
     corte_bajo = max(1, umbral // 2 - 1)
     rangos_def = [
         ("0 correos", f"=COUNTIF({rango_num}, 0)", "Excelente", "No alertar", fill_ok, font_ok),
         (f"1 a {corte_bajo} correos", f'=COUNTIFS({rango_num}, ">=1", {rango_num}, "<={corte_bajo}")', "Bien", "No alertar", fill_ok_suave, font_ok),
-        (f"{corte_bajo + 1} a {umbral - 1} correos", f'=COUNTIFS({rango_num}, ">={corte_bajo + 1}", {rango_num}, "<{umbral}")', "Aceptable (cerca)", "Sin alerta aún", fill_zebra, font_base),
+        (f"{corte_bajo + 1} a {umbral - 1} correos", f'=COUNTIFS({rango_num}, ">={corte_bajo + 1}", {rango_num}, "<{umbral}")', "Normal", "Sin alerta aún", fill_zebra, font_base),
         (f"{umbral} a {umbral_critico - 1} correos", f'=COUNTIFS({rango_num}, ">={umbral}", {rango_num}, "<{umbral_critico}")', "ALERTA", "Tener cuidado", fill_alerta, font_alerta),
         (f"{umbral_critico} o más correos", f'=COUNTIF({rango_num}, ">={umbral_critico}")', "CRÍTICA", "Seguimiento prioritario", fill_critico, font_alerta),
     ]
     for offset, (etq, formula, est_r, acc_r, fl_r, fn_r) in enumerate(rangos_def, start=1):
         r_num = fila_dist_hdr + offset
-        ws_dash.row_dimensions[r_num].height = 20
+        ws_dash.row_dimensions[r_num].height = 22
+        ws_dash.merge_cells(f"E{r_num}:F{r_num}")
         vals_r: list[Any] = [etq, formula, f"=IFERROR(B{r_num}/$B${fila_tot}, 0)", est_r, acc_r]
         for c_idx, val in enumerate(vals_r, start=1):
             cell = ws_dash.cell(row=r_num, column=c_idx, value=val)
@@ -1124,74 +1128,88 @@ def guardar_resultado(filas, ruta, con_conteo, umbral=UMBRAL_ALERTA_DEFAULT):
             cell.fill = fl_r
             cell.font = fn_r if c_idx in (1, 4, 5) else font_base
             cell.alignment = Alignment(horizontal="center" if c_idx in (2, 3, 4) else "left", vertical="center")
+        ws_dash.cell(row=r_num, column=6).fill = fl_r
+        ws_dash.cell(row=r_num, column=6).border = borde
         ws_dash.cell(row=r_num, column=3).number_format = "0.0%"
 
-    # Dos Graficos nativos limpios y con etiquetas de datos (sin solaparse)
+    # Tres Graficos horizontales limpios (solo valor numerico, ejes visibles, sin superposicion)
+    def _etiqueta_valor():
+        dl = DataLabelList()
+        dl.showVal = True
+        dl.showCatName = False
+        dl.showSerName = False
+        dl.showPercent = False
+        dl.showLegendKey = False
+        return dl
+
+    def _preparar_ejes_barra(chart, titulo_val):
+        chart.type = "bar"
+        chart.style = 10
+        chart.x_axis.delete = False
+        chart.y_axis.delete = False
+        chart.x_axis.tickLblPos = "low"
+        chart.y_axis.tickLblPos = "low"
+        chart.x_axis.scaling.orientation = "maxMin"
+        chart.y_axis.title = titulo_val
+        chart.x_axis.title = None
+
     if resumen_ciclos:
         cats = Reference(ws_dash, min_col=1, min_row=inicio_ciclos, max_row=fin_ciclos)
+        alto_grafico = max(8, min(12, 5 + len(resumen_ciclos)))
 
-        # Grafico 1: Composicion por Ciclo (0 sin leer / 1..9 Bien / Alerta >=10) al lado de Distribucion
+        # Grafico 1: Composicion horizontal apilada por Ciclo (cols G:J, al lado de Distribucion)
         chart_comp = BarChart()
-        chart_comp.type = "col"
+        _preparar_ejes_barra(chart_comp, "Colaboradores")
         chart_comp.grouping = "stacked"
         chart_comp.overlap = 100
-        chart_comp.style = 10
         chart_comp.title = f"Composición por Ciclo: Al Día vs Alerta (>={umbral})"
-        chart_comp.y_axis.title = "Colaboradores"
-        chart_comp.x_axis.title = "Ciclo"
         data_comp = Reference(ws_dash, min_col=6, max_col=8, min_row=fila_hdr_ciclos, max_row=fin_ciclos)
         chart_comp.add_data(data_comp, titles_from_data=True)
         chart_comp.set_categories(cats)
         colores_comp = ("198754", "74C69D", "DC3545")
         for s_idx, serie in enumerate(chart_comp.series):
             serie.graphicalProperties.solidFill = colores_comp[s_idx]
-            serie.dLbls = DataLabelList()
-            serie.dLbls.showVal = True
-        chart_comp.width = 15
-        chart_comp.height = 7
-        ws_dash.add_chart(chart_comp, f"F{fila_dist_tit}")
+        if chart_comp.legend is not None:
+            chart_comp.legend.position = "b"
+        chart_comp.width = 16
+        chart_comp.height = alto_grafico
+        ws_dash.add_chart(chart_comp, f"G{fila_dist_tit}")
 
-        # Grafico 2: Total de correos sin leer por Ciclo (con margen amplio bajo tabla y Grafico 1)
-        fila_chart2 = fila_dist_tit + 12
+        # Segunda fila de graficos con margen amplio debajo de tabla y Grafico 1
+        fila_chart2 = fila_dist_tit + int(alto_grafico * 1.8) + 3
+
+        # Grafico 2: Total de correos sin leer por Ciclo (cols A:F)
         chart_tot = BarChart()
-        chart_tot.type = "col"
-        chart_tot.style = 10
+        _preparar_ejes_barra(chart_tot, "Correos sin leer")
         chart_tot.legend = None
         chart_tot.title = "Total de correos sin leer por Ciclo"
-        chart_tot.y_axis.title = "Correos sin leer"
-        chart_tot.x_axis.title = "Ciclo"
         data_tot = Reference(ws_dash, min_col=3, min_row=fila_hdr_ciclos, max_row=fin_ciclos)
         chart_tot.add_data(data_tot, titles_from_data=True)
         chart_tot.set_categories(cats)
         chart_tot.series[0].graphicalProperties.solidFill = "1B4332"
-        chart_tot.series[0].dLbls = DataLabelList()
-        chart_tot.series[0].dLbls.showVal = True
-        chart_tot.width = 14
-        chart_tot.height = 8
+        chart_tot.series[0].dLbls = _etiqueta_valor()
+        chart_tot.width = 17
+        chart_tot.height = alto_grafico
         ws_dash.add_chart(chart_tot, f"A{fila_chart2}")
 
-        # Grafico 3: Promedio de correos sin leer por persona por Ciclo al lado del Grafico 2
+        # Grafico 3: Promedio de correos sin leer por persona por Ciclo (cols G:J)
         chart_prom = BarChart()
-        chart_prom.type = "col"
-        chart_prom.style = 10
+        _preparar_ejes_barra(chart_prom, "Promedio por persona")
         chart_prom.legend = None
         chart_prom.title = "Promedio de correos sin leer por persona"
-        chart_prom.y_axis.title = "Promedio"
-        chart_prom.x_axis.title = "Ciclo"
         data_prom = Reference(ws_dash, min_col=4, min_row=fila_hdr_ciclos, max_row=fin_ciclos)
         chart_prom.add_data(data_prom, titles_from_data=True)
         chart_prom.set_categories(cats)
         chart_prom.series[0].graphicalProperties.solidFill = "0D6EFD"
-        chart_prom.series[0].dLbls = DataLabelList()
-        chart_prom.series[0].dLbls.showVal = True
-        chart_prom.width = 15
-        chart_prom.height = 8
-        ws_dash.add_chart(chart_prom, f"F{fila_chart2}")
+        chart_prom.series[0].dLbls = _etiqueta_valor()
+        chart_prom.width = 16
+        chart_prom.height = alto_grafico
+        ws_dash.add_chart(chart_prom, f"G{fila_chart2}")
 
-    anchos_dash = [22, 13, 15, 13, 12, 13, 14, 15, 12] + ([16, 17] if tiene_hist else []) + [38]
+    anchos_dash = [22, 13, 15, 15, 13, 13, 14, 15, 12] + ([16, 17] if tiene_hist else []) + [38]
     for i, ancho in enumerate(anchos_dash, start=1):
         ws_dash.column_dimensions[get_column_letter(i)].width = ancho
-    ws_dash.freeze_panes = f"A{inicio_ciclos}"
+    ws_dash.freeze_panes = "A3"
     _configurar_impresion(ws_dash)
 
     # ---------------------------------------------------- Hoja 2: Alertas (>=umbral)
