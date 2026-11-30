@@ -25,6 +25,7 @@ import csv
 import datetime as dt
 import getpass
 from html.parser import HTMLParser
+import io
 import os
 import re
 import sys
@@ -36,13 +37,38 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import openpyxl  # type: ignore
-from openpyxl.styles import Font, PatternFill  # type: ignore
+from openpyxl.chart import BarChart, Reference  # type: ignore
+from openpyxl.chart.label import DataLabelList  # type: ignore
+from openpyxl.formatting.rule import DataBarRule  # type: ignore
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side  # type: ignore
+from openpyxl.utils import get_column_letter  # type: ignore
 from playwright.async_api import TimeoutError as PWTimeout
 from playwright.async_api import async_playwright
 
 BASE = "https://lcb.phidias.co"
 CARPETA_DIAG = Path("diagnostico")
 VACIAS = {"de", "del", "la", "las", "los", "y"}
+UMBRAL_ALERTA_DEFAULT = 10
+PALABRAS_CICLO = (
+    "preescolar",
+    "preschool",
+    "primaria",
+    "primary",
+    "escuela media",
+    "escuela alta",
+    "middle school",
+    "high school",
+    "bachillerato",
+    "secundaria",
+    "administrativo",
+    "administracion",
+    "coordinacion",
+    "direccion",
+    "transicion",
+    "jardin",
+    "ciclo",
+    "seccion",
+)
 HOSTS_BLOQUEADOS = (
     "zdassets.com",
     "zendesk.com",
@@ -71,6 +97,28 @@ def tokens(texto):
 
 def limpiar(nombre):
     return re.sub(r"\s+", " ", str(nombre).replace("\xa0", " ")).replace(" ,", ",").strip()
+
+
+def limpiar_para_busqueda(nombre):
+    sin_par = re.sub(r"\([^)]*\)", " ", nombre)
+    return limpiar(sin_par)
+
+
+def inferir_ciclo_desde_cargo(subtexto):
+    t = normalizar(subtexto)
+    if not t:
+        return "Sin ciclo"
+    if any(k in t for k in ("preescolar", "preschool", "kinder", "early years")):
+        return "PREESCOLAR"
+    if any(k in t for k in ("lower primary", "primaria baja")):
+        return "PRIMARIA BAJA"
+    if any(k in t for k in ("upper primary", "primaria alta")):
+        return "PRIMARIA ALTA"
+    if any(k in t for k in ("middle", "escuela media")):
+        return "ESCUELA MEDIA"
+    if any(k in t for k in ("high school", "escuela alta", "bachillerato")):
+        return "ESCUELA ALTA"
+    return "Sin ciclo"
 
 
 async def guardar_diag(page, etiqueta):
@@ -126,7 +174,11 @@ JS_ELEGIR_RESULTADO = r"""
     if (!a) continue;
     const palabras = new Set(norm(it.innerText).split(' '));
     const p = objetivo.filter(w => palabras.has(w)).length;
-    if (p > puntos) { puntos = p; mejor = {href: a.href, texto: it.innerText.trim().split('\n')[0]}; }
+    if (p > puntos) {
+      const lineas = it.innerText.trim().split('\n').map(x => x.trim()).filter(Boolean);
+      puntos = p;
+      mejor = {href: a.href, texto: lineas[0] || '', subtexto: lineas.slice(1).join(' ')};
+    }
   }
   const vacio = /no hay resultados/i.test(document.querySelector('#phidias_search .InterfaceSearch__results')?.innerText || '');
   return {puntos, total: items.length, vacio, ...(mejor || {})};
@@ -220,25 +272,26 @@ async def esperar_resultados(page, objetivo, minimo, timeout_s=4.5):
 
 
 async def buscar_colaborador(page, nombre):
-    objetivo = tokens(nombre)
+    consulta = limpiar_para_busqueda(nombre)
+    objetivo = tokens(consulta)
     minimo = max(2, len(objetivo) - 1) if len(objetivo) > 2 else len(objetivo)
     caja = await abrir_buscador(page)
     await poner_colaboradores(page)
-    await caja.fill(nombre)
+    await caja.fill(consulta)
     r = await esperar_resultados(page, objetivo, minimo)
     if r.get("puntos", 0) < minimo:
-        partes = [x.strip() for x in nombre.split(",")]
+        partes = [x.strip() for x in consulta.split(",")]
         if len(partes) == 2 and partes[0] and partes[1]:
             corto = f"{partes[1].split()[0]} {partes[0].split()[0]}"
         else:
-            corto = " ".join(nombre.split()[:2])
-        if normalizar(corto) != normalizar(nombre):
+            corto = " ".join(consulta.split()[:2])
+        if normalizar(corto) != normalizar(consulta):
             await caja.fill(corto)
             r = await esperar_resultados(page, objetivo, minimo)
     if r.get("puntos", 0) < minimo:
         await guardar_diag(page, f"sin_resultado_{nombre}")
         raise RuntimeError("No aparece en Buscar > Colaboradores")
-    return r["texto"], r["href"]
+    return r["texto"], r["href"], r.get("subtexto", "")
 
 
 async def abrir_mensajeria_directo(page, href):
@@ -452,75 +505,795 @@ def _leer_filas_archivo(ruta):
     texto = _decodificar(raw)
     try:
         dialecto = csv.Sniffer().sniff(texto[:4096], delimiters=",;\t")
-        return list(csv.reader(texto.splitlines(), dialecto))
+        return list(csv.reader(io.StringIO(texto), dialecto))
     except csv.Error:
-        return list(csv.reader(texto.splitlines()))
+        return list(csv.reader(io.StringIO(texto)))
+
+
+def _es_fila_total(texto_norm):
+    return texto_norm.startswith(("total", "gran total", "subtotal", "promedio", "resumen"))
+
+
+def _es_encabezado_ciclo(texto_bruto, resto_vacio):
+    if not resto_vacio:
+        return False
+    t_norm = normalizar(texto_bruto)
+    if not t_norm or "," in texto_bruto or _es_fila_total(t_norm):
+        return False
+    if any(p in t_norm for p in PALABRAS_CICLO):
+        return True
+    palabras = t_norm.split()
+    return texto_bruto.isupper() and 1 <= len(palabras) <= 2
+
+
+def _extraer_historial(fila, excluir_cols):
+    nums = []
+    for idx, val in enumerate(fila):
+        if idx in excluir_cols or val is None:
+            continue
+        if isinstance(val, bool):
+            continue
+        if isinstance(val, (int, float)):
+            if val >= 0:
+                nums.append(float(val))
+            continue
+        s = str(val).strip()
+        if re.fullmatch(r"\d+(?:[.,]\d+)?", s):
+            nums.append(float(s.replace(",", ".")))
+    return nums
 
 
 def leer_lista(ruta):
+    """Devuelve (colaboradores, duplicados_omitidos), donde cada colaborador es un dict:
+    {'nombre': str, 'ciclo': str, 'prom_hist': float | None}."""
     filas = [f for f in _leer_filas_archivo(ruta) if any(c is not None and str(c).strip() for c in f)]
     if not filas:
         return [], 0
 
-    claves_cab = ("colaborador", "nombre completo", "nombre", "docente", "empleado", "persona")
-    fila_cab, col = 0, 0
+    claves_cab = (
+        "colaborador",
+        "colaboradores",
+        "docente",
+        "docentes",
+        "nombre completo",
+        "nombre",
+        "empleado",
+        "persona",
+    )
+    claves_ciclo = ("ciclo", "seccion", "area", "nivel", "departamento", "grupo")
+
+    fila_cab, col, col_ciclo = 0, 0, None
     encontrado_cab = False
-    for idx, f in enumerate(filas[:5]):
+    for idx, f in enumerate(filas[:6]):
         cab = [normalizar(str(c or "")) for c in f]
         for clave in claves_cab:
             for c_idx, val in enumerate(cab):
-                if val == clave or (clave in ("colaborador", "nombre") and clave in val):
+                if val == clave or (clave in ("colaborador", "docente", "nombre") and clave in val):
                     fila_cab, col, encontrado_cab = idx, c_idx, True
                     break
             if encontrado_cab:
                 break
         if encontrado_cab:
+            for c_idx, val in enumerate(cab):
+                if c_idx != col and any(val == kc or kc in val for kc in claves_ciclo):
+                    col_ciclo = c_idx
+                    break
             break
 
-    inicio = fila_cab + 1
-    nombres = [
-        limpiar(f[col])
-        for f in filas[inicio:]
-        if len(f) > col and f[col] is not None and str(f[col]).strip()
-    ]
+    inicio = fila_cab + 1 if encontrado_cab else 1
+    ciclo_actual: str = ""
+    registros: list[dict[str, Any]] = []
+    excluir_base = {col} | ({col_ciclo} if col_ciclo is not None else set())
+
+    for f in filas[inicio:]:
+        if len(f) <= col or f[col] is None or not str(f[col]).strip():
+            continue
+        bruto = limpiar(f[col])
+        t_norm = normalizar(bruto)
+        if not t_norm or _es_fila_total(t_norm):
+            continue
+
+        resto_vacio = all(
+            (c is None or not str(c).strip())
+            for i_c, c in enumerate(f)
+            if i_c != col
+        )
+        if col_ciclo is None and _es_encabezado_ciclo(bruto, resto_vacio):
+            ciclo_actual = bruto.upper()
+            continue
+
+        if col_ciclo is not None and len(f) > col_ciclo and f[col_ciclo] is not None:
+            ciclo = limpiar(f[col_ciclo]).upper()
+        else:
+            ciclo = ciclo_actual
+
+        hist = _extraer_historial(f, excluir_base)
+        prom_hist = round(sum(hist[-4:]) / len(hist[-4:]), 2) if len(hist) >= 2 else None
+        registros.append({"nombre": bruto, "ciclo": ciclo, "prom_hist": prom_hist})
+
     vistos, unicos = set(), []
-    for n in nombres:
-        clave = frozenset(tokens(n))
-        if clave not in vistos:
+    for reg in registros:
+        clave = frozenset(tokens(limpiar_para_busqueda(reg["nombre"])))
+        if clave and clave not in vistos:
             vistos.add(clave)
-            unicos.append(n)
-    return unicos, len(nombres) - len(unicos)
+            unicos.append(reg)
+    return unicos, len(registros) - len(unicos)
 
 
-def guardar_resultado(filas, ruta, con_conteo):
+def _valor_numerico(val):
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, (int, float)):
+        return int(val)
+    m = re.search(r"\d+", str(val))
+    return int(m.group()) if m else None
+
+
+def _diagnostico_ciclo(en_alerta, total_validos, promedio, umbral):
+    if total_validos == 0:
+        return "SIN DATOS", "FFF3CD", "664D03"
+    pct_alerta = en_alerta / total_validos
+    if en_alerta == 0 and promedio < (umbral / 2):
+        return "● BIEN — Sin novedad (no requiere acción)", "D1E7DD", "0F5132"
+    if pct_alerta >= 0.25 or promedio >= umbral or en_alerta >= 3:
+        return "■ ALERTA — Tendencia alta a no leer", "F8D7DA", "842029"
+    return "▲ PRECAUCIÓN — Tendencia a acumular", "FFF3CD", "664D03"
+
+
+def _configurar_impresion(ws):
+    ws.page_setup.orientation = ws.ORIENTATION_LANDSCAPE
+    ws.page_setup.paperSize = ws.PAPERSIZE_LETTER
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 0
+
+
+def _aplicar_tarjeta_kpi(ws, col_ini, col_fin, fila_ini, titulo, formula_o_valor, subtitulo, acento, fondo, fmt=None):
+    borde_suave = Side(style="thin", color="DCE1E7")
+    borde_top = Side(style="medium", color=acento)
+    for r in range(fila_ini, fila_ini + 3):
+        ws.merge_cells(start_row=r, start_column=col_ini, end_row=r, end_column=col_fin)
+        for c in range(col_ini, col_fin + 1):
+            cell = ws.cell(row=r, column=c)
+            cell.fill = PatternFill("solid", fgColor=fondo)
+            cell.border = Border(
+                top=borde_top if r == fila_ini else None,
+                bottom=borde_suave if r == fila_ini + 2 else None,
+                left=borde_suave if c == col_ini else None,
+                right=borde_suave if c == col_fin else None,
+            )
+
+    c_tit = ws.cell(row=fila_ini, column=col_ini, value=titulo)
+    c_tit.font = Font(name="Segoe UI", size=8, bold=True, color="495057")
+    c_tit.alignment = Alignment(horizontal="center", vertical="bottom")
+
+    c_val = ws.cell(row=fila_ini + 1, column=col_ini, value=formula_o_valor)
+    c_val.font = Font(name="Segoe UI", size=19, bold=True, color=acento)
+    c_val.alignment = Alignment(horizontal="center", vertical="center")
+    if fmt:
+        c_val.number_format = fmt
+
+    c_sub = ws.cell(row=fila_ini + 2, column=col_ini, value=subtitulo)
+    c_sub.font = Font(name="Segoe UI", size=8, italic=True, color="6C757D")
+    c_sub.alignment = Alignment(horizontal="center", vertical="top")
+
+
+def guardar_resultado(filas, ruta, con_conteo, umbral=UMBRAL_ALERTA_DEFAULT):
     wb = openpyxl.Workbook()
-    ws = wb.worksheets[0]
-    ws.title = "No leidos"
-    cab = ["Colaborador (Excel)", "Nombre en Phidias", "No leídos (Mensaje)"]
+    fuente = "Segoe UI"
+    umbral_critico = max(umbral * 2, umbral + 10)
+    tiene_hist = any(r.get("prom_hist") is not None for r in filas)
+
+    # Paleta corporativa limpia
+    borde_fino = Side(style="thin", color="D8DEE9")
+    borde_med = Side(style="medium", color="1B4332")
+    borde = Border(left=borde_fino, right=borde_fino, top=borde_fino, bottom=borde_fino)
+    borde_tot = Border(left=borde_fino, right=borde_fino, top=borde_med, bottom=borde_med)
+
+    fill_banner = PatternFill("solid", fgColor="1B4332")
+    fill_subbanner = PatternFill("solid", fgColor="E8F5E9")
+    fill_header = PatternFill("solid", fgColor="2E7D32")
+    fill_header_det = PatternFill("solid", fgColor="334155")
+    fill_header_alerta = PatternFill("solid", fgColor="842029")
+    fill_banner_alerta = PatternFill("solid", fgColor="B02A37")
+    fill_zebra = PatternFill("solid", fgColor="F8FAFC")
+    fill_alerta = PatternFill("solid", fgColor="F8D7DA")
+    fill_critico = PatternFill("solid", fgColor="F5C2C7")
+    fill_warn = PatternFill("solid", fgColor="FFF3CD")
+    fill_ok = PatternFill("solid", fgColor="D1E7DD")
+    fill_ok_suave = PatternFill("solid", fgColor="EAF7EE")
+    fill_total = PatternFill("solid", fgColor="E9ECEF")
+
+    font_titulo = Font(name=fuente, bold=True, color="FFFFFF", size=14)
+    font_sub = Font(name=fuente, italic=True, color="1B4332", size=9)
+    font_sec = Font(name=fuente, bold=True, color="FFFFFF", size=10)
+    font_header = Font(name=fuente, bold=True, color="FFFFFF", size=9)
+    font_base = Font(name=fuente, size=9, color="1E293B")
+    font_bold = Font(name=fuente, bold=True, size=9, color="1E293B")
+    font_alerta = Font(name=fuente, bold=True, size=9, color="842029")
+    font_alerta_txt = Font(name=fuente, size=9, color="842029")
+    font_warn = Font(name=fuente, bold=True, size=9, color="664D03")
+    font_ok = Font(name=fuente, bold=True, size=9, color="0F5132")
+
+    # Crear las 3 hojas en orden ejecutivo: Dashboard -> Alertas -> Detalle
+    ws_dash = wb.worksheets[0]
+    ws_dash.title = "Dashboard"
+    ws_dash.sheet_properties.tabColor = "1B5E20"
+    ws_dash.views.sheetView[0].showGridLines = False
+
+    ws_alerta = wb.create_sheet("Alertas")
+    ws_alerta.views.sheetView[0].showGridLines = False
+
+    ws_det = wb.create_sheet("Detalle")
+    ws_det.sheet_properties.tabColor = "334155"
+
+    # ---------------------------------------------------- Hoja 3: Detalle
+    cab_det = ["Ciclo", "Colaborador (Excel)", "Nombre en Phidias", "No leídos (Mensaje)"]
     if con_conteo:
-        cab.append("Contados en la lista")
-    cab += ["Estado", "Consultado"]
-    ws.append(cab)
-    for c in ws[1]:
-        c.font = Font(bold=True, color="FFFFFF")
-        c.fill = PatternFill("solid", fgColor="2E7D32")
-    for f in filas:
-        if not con_conteo:
-            f = f[:3] + f[4:]
-        ws.append(f)
-        if not str(f[-2]).startswith("OK"):
-            for c in ws[ws.max_row]:
-                c.fill = PatternFill("solid", fgColor="FFF3CD")
-    for i, ancho in enumerate([38, 38, 18] + ([18] if con_conteo else []) + [45, 17]):
-        ws.column_dimensions[chr(65 + i)].width = ancho
-    ws.freeze_panes = "A2"
-    ws.auto_filter.ref = ws.dimensions
+        cab_det.append("Contados en la lista")
+    if tiene_hist:
+        cab_det.append("Prom. hist. (4 sem.)")
+    cab_det += ["Alerta", "Estado", "Consultado"]
+    ws_det.append(cab_det)
+    ws_det.row_dimensions[1].height = 26
+    for c in ws_det[1]:
+        c.font = font_header
+        c.fill = fill_header_det
+        c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        c.border = borde
+
+    for i_reg, reg in enumerate(filas):
+        num = _valor_numerico(reg["no_leidos"])
+        es_plus = isinstance(reg["no_leidos"], str) and reg["no_leidos"].endswith("+")
+        es_error = not str(reg["estado"]).startswith("OK")
+        en_alerta = (not es_error) and (num is not None) and (num >= umbral)
+        alerta_txt = "Sin dato" if es_error else ("ALERTA - Tener cuidado" if en_alerta else "")
+
+        val_celda: Any = num if num is not None else reg["no_leidos"]
+        fila_out: list[Any] = [reg["ciclo"] or "Sin ciclo", reg["nombre_excel"], reg["nombre_phidias"], val_celda]
+        if con_conteo:
+            fila_out.append(reg["contados"])
+        if tiene_hist:
+            fila_out.append(reg["prom_hist"] if reg.get("prom_hist") is not None else None)
+        fila_out += [alerta_txt, reg["estado"], reg["hora"]]
+        ws_det.append(fila_out)
+
+        r_cur = ws_det.max_row
+        ws_det.row_dimensions[r_cur].height = 20
+        for c in ws_det[r_cur]:
+            c.border = borde
+            c.font = font_base
+            if es_error:
+                c.fill = fill_warn
+                c.font = font_warn
+            elif en_alerta:
+                c.fill = fill_critico if (num is not None and num >= umbral_critico) else fill_alerta
+                c.font = font_alerta
+            elif i_reg % 2 == 1:
+                c.fill = fill_zebra
+
+        c_num = ws_det.cell(row=r_cur, column=4)
+        c_num.alignment = Alignment(horizontal="center")
+        if es_plus:
+            c_num.number_format = '0"+"'
+        if con_conteo:
+            ws_det.cell(row=r_cur, column=5).alignment = Alignment(horizontal="center")
+        if tiene_hist:
+            col_h = 6 if con_conteo else 5
+            c_h = ws_det.cell(row=r_cur, column=col_h)
+            c_h.alignment = Alignment(horizontal="center")
+            if c_h.value is not None:
+                c_h.number_format = "0.0"
+
+    fin_det = max(2, ws_det.max_row)
+    anchos_det = (
+        [20, 34, 34, 17]
+        + ([17] if con_conteo else [])
+        + ([18] if tiene_hist else [])
+        + [24, 38, 17]
+    )
+    for i, ancho in enumerate(anchos_det, start=1):
+        ws_det.column_dimensions[get_column_letter(i)].width = ancho
+    ws_det.freeze_panes = "A2"
+    ws_det.auto_filter.ref = ws_det.dimensions
+    _configurar_impresion(ws_det)
+
+    # ---------------------------------------------------- Calculos estadisticos
+    por_ciclo: dict[str, list[dict[str, Any]]] = {}
+    for reg in filas:
+        ciclo = reg["ciclo"] or "Sin ciclo"
+        por_ciclo.setdefault(ciclo, []).append(reg)
+
+    validos_global = [r for r in filas if _valor_numerico(r["no_leidos"]) is not None]
+    errores_global = len(filas) - len(validos_global)
+    nums_global_clean = [n for n in (_valor_numerico(r["no_leidos"]) for r in validos_global) if n is not None]
+    alertas_global = [r for r in validos_global if (_valor_numerico(r["no_leidos"]) or 0) >= umbral]
+    sin_alerta_global = len(validos_global) - len(alertas_global)
+    pct_alerta_glob = (len(alertas_global) / len(validos_global)) if validos_global else 0.0
+    pct_ok_glob = (sin_alerta_global / len(validos_global)) if validos_global else 0.0
+
+    resumen_ciclos: list[dict[str, Any]] = []
+    for ciclo, regs in por_ciclo.items():
+        vals_ok = [v for v in (_valor_numerico(r["no_leidos"]) for r in regs) if v is not None]
+        n_ok = len(vals_ok)
+        tot_c = sum(vals_ok)
+        prom_c = round(tot_c / n_ok, 2) if n_ok else 0.0
+        max_c = max(vals_ok) if vals_ok else 0
+        en_alerta_c = sum(1 for v in vals_ok if v >= umbral)
+        pct_alerta_c = (en_alerta_c / n_ok) if n_ok else 0.0
+        diag_txt, diag_bg, diag_fg = _diagnostico_ciclo(en_alerta_c, n_ok, prom_c, umbral)
+
+        hist_vals = [float(r["prom_hist"]) for r in regs if r.get("prom_hist") is not None]
+        prom_hist_c = round(sum(hist_vals) / len(hist_vals), 2) if hist_vals else None
+        tendencia_hist = "—"
+        if prom_hist_c is not None and n_ok:
+            diff = prom_c - prom_hist_c
+            if diff >= 1.5:
+                tendencia_hist = f"↑ Subiendo (+{diff:.1f})"
+            elif diff <= -1.5:
+                tendencia_hist = f"↓ Bajando ({diff:.1f})"
+            else:
+                tendencia_hist = "→ Estable"
+
+        resumen_ciclos.append(
+            {
+                "ciclo": ciclo,
+                "validos": n_ok,
+                "total": tot_c,
+                "promedio": prom_c,
+                "maximo": max_c,
+                "en_alerta": en_alerta_c,
+                "pct_alerta": pct_alerta_c,
+                "prom_hist": prom_hist_c,
+                "tendencia_hist": tendencia_hist,
+                "diag_txt": diag_txt,
+                "diag_bg": diag_bg,
+                "diag_fg": diag_fg,
+            }
+        )
+
+    resumen_ciclos.sort(key=lambda x: (x["pct_alerta"], x["promedio"], x["total"]), reverse=True)
+    mejor_rc = min(resumen_ciclos, key=lambda x: (x["pct_alerta"], x["promedio"], x["total"])) if resumen_ciclos else None
+    peor_rc = resumen_ciclos[0] if resumen_ciclos else None
+
+    # ---------------------------------------------------- Hoja 1: Dashboard
+    total_cols_dash = 12 if tiene_hist else 10
+    ultima_col_dash = get_column_letter(total_cols_dash)
+
+    # Banner superior
+    ws_dash.merge_cells(f"A1:{ultima_col_dash}1")
+    ws_dash["A1"] = "REPORTE EJECUTIVO DE CORRESPONDENCIA NO LEÍDA — PHIDIAS"
+    ws_dash["A1"].font = font_titulo
+    ws_dash["A1"].fill = fill_banner
+    ws_dash["A1"].alignment = Alignment(horizontal="center", vertical="center")
+    ws_dash.row_dimensions[1].height = 34
+
+    ws_dash.merge_cells(f"A2:{ultima_col_dash}2")
+    ws_dash["A2"] = (
+        f"Generado: {dt.datetime.now():%d/%m/%Y %H:%M}   |   "
+        f"Regla: >= {umbral} correos = ALERTA (Tener cuidado)   |   "
+        f"< {umbral} correos = Sin alerta"
+    )
+    ws_dash["A2"].font = font_sub
+    ws_dash["A2"].fill = fill_subbanner
+    ws_dash["A2"].alignment = Alignment(horizontal="center", vertical="center")
+    ws_dash.row_dimensions[2].height = 20
+    ws_dash.row_dimensions[3].height = 8
+
+    # 5 Tarjetas KPI (filas 4-6, columnas A-J) con formulas en vivo hacia Detalle
+    ws_dash.row_dimensions[4].height = 17
+    ws_dash.row_dimensions[5].height = 30
+    ws_dash.row_dimensions[6].height = 16
+    rango_num = f"Detalle!$D$2:$D${fin_det}"
+    rango_ciclo = f"Detalle!$A$2:$A${fin_det}"
+
+    _aplicar_tarjeta_kpi(
+        ws_dash, 1, 2, 4,
+        "EVALUADOS",
+        f'=COUNTIF({rango_num}, ">=0")',
+        f"{errores_global} con error" if errores_global else "100% consultados",
+        "1B4332", "F8FAFC", "#,##0",
+    )
+    _aplicar_tarjeta_kpi(
+        ws_dash, 3, 4, 4,
+        "TOTAL SIN LEER",
+        f"=SUM({rango_num})",
+        "Acumulado en todos los ciclos",
+        "0D6EFD", "F0F6FF", "#,##0",
+    )
+    _aplicar_tarjeta_kpi(
+        ws_dash, 5, 6, 4,
+        "PROMEDIO X PERSONA",
+        f"=IFERROR(AVERAGE({rango_num}), 0)",
+        "Correos por colaborador",
+        "6F42C1", "F7F3FF", "0.00",
+    )
+    _aplicar_tarjeta_kpi(
+        ws_dash, 7, 8, 4,
+        f"EN ALERTA (>= {umbral})",
+        f'=COUNTIF({rango_num}, ">={umbral}")',
+        f"{pct_alerta_glob:.1%} — Tener cuidado",
+        "B02A37" if alertas_global else "198754",
+        "FDF2F2" if alertas_global else "EAF7EE",
+        "#,##0",
+    )
+    _aplicar_tarjeta_kpi(
+        ws_dash, 9, 10, 4,
+        f"AL DÍA (< {umbral})",
+        f'=COUNTIF({rango_num}, "<{umbral}")',
+        f"{pct_ok_glob:.1%} — Sin alerta",
+        "198754", "EAF7EE", "#,##0",
+    )
+    ws_dash.row_dimensions[7].height = 8
+
+    # 2 Tarjetas de Lectura Rapida de Ciclos (filas 8-9)
+    ws_dash.row_dimensions[8].height = 17
+    ws_dash.row_dimensions[9].height = 22
+    mitad = total_cols_dash // 2
+    col_izq_fin = get_column_letter(mitad)
+    col_der_ini = get_column_letter(mitad + 1)
+
+    ws_dash.merge_cells(f"A8:{col_izq_fin}8")
+    ws_dash.merge_cells(f"A9:{col_izq_fin}9")
+    ws_dash["A8"] = "CICLO MEJOR POSICIONADO (NO REQUIERE ACCIÓN)"
+    ws_dash["A8"].font = Font(name=fuente, size=8, bold=True, color="0F5132")
+    ws_dash["A8"].alignment = Alignment(horizontal="center", vertical="bottom")
+    ws_dash["A9"] = (
+        f"{mejor_rc['ciclo']}   —   Promedio: {mejor_rc['promedio']:.2f}   |   "
+        f"En alerta: {mejor_rc['en_alerta']} ({mejor_rc['pct_alerta']:.0%})"
+        if mejor_rc else "Sin datos"
+    )
+    ws_dash["A9"].font = Font(name=fuente, size=10, bold=True, color="0F5132")
+    ws_dash["A9"].alignment = Alignment(horizontal="center", vertical="center")
+    for r in (8, 9):
+        for c in range(1, mitad + 1):
+            cell = ws_dash.cell(row=r, column=c)
+            cell.fill = fill_ok
+            cell.border = borde
+
+    peor_en_alerta = bool(peor_rc and int(peor_rc["en_alerta"]) > 0)
+    fill_peor = fill_alerta if peor_en_alerta else fill_warn
+    color_peor = "842029" if peor_en_alerta else "664D03"
+    ws_dash.merge_cells(f"{col_der_ini}8:{ultima_col_dash}8")
+    ws_dash.merge_cells(f"{col_der_ini}9:{ultima_col_dash}9")
+    ws_dash[f"{col_der_ini}8"] = "CICLO CON MAYOR TENDENCIA A ACUMULAR"
+    ws_dash[f"{col_der_ini}8"].font = Font(name=fuente, size=8, bold=True, color=color_peor)
+    ws_dash[f"{col_der_ini}8"].alignment = Alignment(horizontal="center", vertical="bottom")
+    ws_dash[f"{col_der_ini}9"] = (
+        f"{peor_rc['ciclo']}   —   Promedio: {peor_rc['promedio']:.2f}   |   "
+        f"En alerta: {peor_rc['en_alerta']} ({peor_rc['pct_alerta']:.0%})"
+        if peor_rc else "Sin datos"
+    )
+    ws_dash[f"{col_der_ini}9"].font = Font(name=fuente, size=10, bold=True, color=color_peor)
+    ws_dash[f"{col_der_ini}9"].alignment = Alignment(horizontal="center", vertical="center")
+    for r in (8, 9):
+        for c in range(mitad + 1, total_cols_dash + 1):
+            cell = ws_dash.cell(row=r, column=c)
+            cell.fill = fill_peor
+            cell.border = borde
+
+    ws_dash.row_dimensions[10].height = 10
+
+    # Tabla principal: Estadistica por Ciclo (fila 11 titulo, fila 12 cabeceras)
+    ws_dash.merge_cells(f"A11:{ultima_col_dash}11")
+    ws_dash["A11"] = "ESTADÍSTICA POR CICLO (ORDENADA DE MAYOR A MENOR RIESGO)"
+    ws_dash["A11"].font = font_sec
+    ws_dash["A11"].fill = fill_banner
+    ws_dash["A11"].alignment = Alignment(horizontal="left", vertical="center", indent=1)
+    ws_dash.row_dimensions[11].height = 24
+
+    fila_hdr_ciclos = 12
+    cab_ciclos = [
+        "Ciclo",
+        "Evaluados",
+        "Total sin leer",
+        "Promedio",
+        "Máximo",
+        "0 sin leer",
+        f"1 a {umbral - 1} (Bien)",
+        f"Alerta (>={umbral})",
+        "% Alerta",
+    ]
+    if tiene_hist:
+        cab_ciclos += ["Prom. hist. (4 sem.)", "Tendencia vs hist."]
+    cab_ciclos.append("Diagnóstico / Tendencia del Ciclo")
+
+    ws_dash.row_dimensions[fila_hdr_ciclos].height = 28
+    for c_idx, titulo in enumerate(cab_ciclos, start=1):
+        cell = ws_dash.cell(row=fila_hdr_ciclos, column=c_idx, value=titulo)
+        cell.font = font_header
+        cell.fill = fill_header
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        cell.border = borde
+
+    inicio_ciclos = fila_hdr_ciclos + 1
+    for i_c, rc in enumerate(resumen_ciclos):
+        r_num = inicio_ciclos + i_c
+        ws_dash.row_dimensions[r_num].height = 22
+        vals_ciclo: list[Any] = [
+            rc["ciclo"],
+            f'=COUNTIFS({rango_ciclo}, A{r_num}, {rango_num}, ">=0")',
+            f"=SUMIFS({rango_num}, {rango_ciclo}, A{r_num})",
+            f"=IFERROR(C{r_num}/B{r_num}, 0)",
+            int(rc["maximo"]),
+            f"=COUNTIFS({rango_ciclo}, A{r_num}, {rango_num}, 0)",
+            f'=COUNTIFS({rango_ciclo}, A{r_num}, {rango_num}, ">=1", {rango_num}, "<{umbral}")',
+            f'=COUNTIFS({rango_ciclo}, A{r_num}, {rango_num}, ">={umbral}")',
+            f"=IFERROR(H{r_num}/B{r_num}, 0)",
+        ]
+        if tiene_hist:
+            vals_ciclo += [rc["prom_hist"] if rc["prom_hist"] is not None else "—", rc["tendencia_hist"]]
+        vals_ciclo.append(rc["diag_txt"])
+
+        for c_idx, val in enumerate(vals_ciclo, start=1):
+            cell = ws_dash.cell(row=r_num, column=c_idx, value=val)
+            cell.border = borde
+            cell.font = font_bold if c_idx == 1 else font_base
+            if i_c % 2 == 1:
+                cell.fill = fill_zebra
+            if 2 <= c_idx < len(vals_ciclo):
+                cell.alignment = Alignment(horizontal="center", vertical="center")
+            else:
+                cell.alignment = Alignment(horizontal="left", vertical="center")
+
+        ws_dash.cell(row=r_num, column=3).number_format = "#,##0"
+        ws_dash.cell(row=r_num, column=4).number_format = "0.00"
+        ws_dash.cell(row=r_num, column=9).number_format = "0.0%"
+        if int(rc["en_alerta"]) > 0:
+            c_al = ws_dash.cell(row=r_num, column=8)
+            c_al.font = font_alerta
+            c_al.fill = fill_alerta
+        if tiene_hist and rc["prom_hist"] is not None:
+            ws_dash.cell(row=r_num, column=10).number_format = "0.00"
+            c_tend = ws_dash.cell(row=r_num, column=11)
+            if str(rc["tendencia_hist"]).startswith("↑"):
+                c_tend.font = font_alerta
+            elif str(rc["tendencia_hist"]).startswith("↓"):
+                c_tend.font = font_ok
+
+        c_diag = ws_dash.cell(row=r_num, column=len(vals_ciclo))
+        c_diag.fill = PatternFill("solid", fgColor=str(rc["diag_bg"]))
+        c_diag.font = Font(name=fuente, bold=True, size=9, color=str(rc["diag_fg"]))
+
+    fin_ciclos = inicio_ciclos + len(resumen_ciclos) - 1
+    fila_tot = fin_ciclos + 1 if resumen_ciclos else inicio_ciclos
+    ws_dash.row_dimensions[fila_tot].height = 24
+
+    if resumen_ciclos:
+        tot_vals: list[Any] = [
+            "TOTAL GENERAL",
+            f"=SUM(B{inicio_ciclos}:B{fin_ciclos})",
+            f"=SUM(C{inicio_ciclos}:C{fin_ciclos})",
+            f"=IFERROR(C{fila_tot}/B{fila_tot}, 0)",
+            max(nums_global_clean) if nums_global_clean else 0,
+            f"=SUM(F{inicio_ciclos}:F{fin_ciclos})",
+            f"=SUM(G{inicio_ciclos}:G{fin_ciclos})",
+            f"=SUM(H{inicio_ciclos}:H{fin_ciclos})",
+            f"=IFERROR(H{fila_tot}/B{fila_tot}, 0)",
+        ]
+    else:
+        tot_vals = ["TOTAL GENERAL", 0, 0, 0, 0, 0, 0, 0, 0]
+    if tiene_hist:
+        tot_vals += ["—", "—"]
+    tot_vals.append(f"{len(alertas_global)} alerta(s) en {len(resumen_ciclos)} ciclo(s)")
+
+    for c_idx, val in enumerate(tot_vals, start=1):
+        cell = ws_dash.cell(row=fila_tot, column=c_idx, value=val)
+        cell.font = font_bold
+        cell.fill = fill_total
+        cell.border = borde_tot
+        if 2 <= c_idx < len(tot_vals):
+            cell.alignment = Alignment(horizontal="center", vertical="center")
+    ws_dash.cell(row=fila_tot, column=3).number_format = "#,##0"
+    ws_dash.cell(row=fila_tot, column=4).number_format = "0.00"
+    ws_dash.cell(row=fila_tot, column=9).number_format = "0.0%"
+
+    # Tabla de Distribucion por Rangos (2 filas abajo de TOTAL GENERAL)
+    fila_dist_tit = fila_tot + 2
+    ws_dash.merge_cells(f"A{fila_dist_tit}:E{fila_dist_tit}")
+    ws_dash.cell(row=fila_dist_tit, column=1, value="DISTRIBUCIÓN POR RANGOS DE CORREOS SIN LEER")
+    ws_dash.cell(row=fila_dist_tit, column=1).font = font_sec
+    ws_dash.cell(row=fila_dist_tit, column=1).fill = fill_banner
+    ws_dash.cell(row=fila_dist_tit, column=1).alignment = Alignment(horizontal="left", vertical="center", indent=1)
+    ws_dash.row_dimensions[fila_dist_tit].height = 22
+
+    fila_dist_hdr = fila_dist_tit + 1
+    ws_dash.row_dimensions[fila_dist_hdr].height = 22
+    for c_idx, titulo in enumerate(["Rango", "Personas", "% del total", "Estado", "Acción"], start=1):
+        cell = ws_dash.cell(row=fila_dist_hdr, column=c_idx, value=titulo)
+        cell.font = font_header
+        cell.fill = fill_header
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+        cell.border = borde
+
+    corte_bajo = max(1, umbral // 2 - 1)
+    rangos_def = [
+        ("0 correos", f"=COUNTIF({rango_num}, 0)", "Excelente", "No alertar", fill_ok, font_ok),
+        (f"1 a {corte_bajo} correos", f'=COUNTIFS({rango_num}, ">=1", {rango_num}, "<={corte_bajo}")', "Bien", "No alertar", fill_ok_suave, font_ok),
+        (f"{corte_bajo + 1} a {umbral - 1} correos", f'=COUNTIFS({rango_num}, ">={corte_bajo + 1}", {rango_num}, "<{umbral}")', "Aceptable (cerca)", "Sin alerta aún", fill_zebra, font_base),
+        (f"{umbral} a {umbral_critico - 1} correos", f'=COUNTIFS({rango_num}, ">={umbral}", {rango_num}, "<{umbral_critico}")', "ALERTA", "Tener cuidado", fill_alerta, font_alerta),
+        (f"{umbral_critico} o más correos", f'=COUNTIF({rango_num}, ">={umbral_critico}")', "CRÍTICA", "Seguimiento prioritario", fill_critico, font_alerta),
+    ]
+    for offset, (etq, formula, est_r, acc_r, fl_r, fn_r) in enumerate(rangos_def, start=1):
+        r_num = fila_dist_hdr + offset
+        ws_dash.row_dimensions[r_num].height = 20
+        vals_r: list[Any] = [etq, formula, f"=IFERROR(B{r_num}/$B${fila_tot}, 0)", est_r, acc_r]
+        for c_idx, val in enumerate(vals_r, start=1):
+            cell = ws_dash.cell(row=r_num, column=c_idx, value=val)
+            cell.border = borde
+            cell.fill = fl_r
+            cell.font = fn_r if c_idx in (1, 4, 5) else font_base
+            cell.alignment = Alignment(horizontal="center" if c_idx in (2, 3, 4) else "left", vertical="center")
+        ws_dash.cell(row=r_num, column=3).number_format = "0.0%"
+
+    # Dos Graficos nativos limpios y con etiquetas de datos (sin solaparse)
+    if resumen_ciclos:
+        cats = Reference(ws_dash, min_col=1, min_row=inicio_ciclos, max_row=fin_ciclos)
+
+        # Grafico 1: Composicion por Ciclo (0 sin leer / 1..9 Bien / Alerta >=10) al lado de Distribucion
+        chart_comp = BarChart()
+        chart_comp.type = "col"
+        chart_comp.grouping = "stacked"
+        chart_comp.overlap = 100
+        chart_comp.style = 10
+        chart_comp.title = f"Composición por Ciclo: Al Día vs Alerta (>={umbral})"
+        chart_comp.y_axis.title = "Colaboradores"
+        chart_comp.x_axis.title = "Ciclo"
+        data_comp = Reference(ws_dash, min_col=6, max_col=8, min_row=fila_hdr_ciclos, max_row=fin_ciclos)
+        chart_comp.add_data(data_comp, titles_from_data=True)
+        chart_comp.set_categories(cats)
+        colores_comp = ("198754", "74C69D", "DC3545")
+        for s_idx, serie in enumerate(chart_comp.series):
+            serie.graphicalProperties.solidFill = colores_comp[s_idx]
+            serie.dLbls = DataLabelList()
+            serie.dLbls.showVal = True
+        chart_comp.width = 15
+        chart_comp.height = 7
+        ws_dash.add_chart(chart_comp, f"F{fila_dist_tit}")
+
+        # Grafico 2: Total de correos sin leer por Ciclo (con margen amplio bajo tabla y Grafico 1)
+        fila_chart2 = fila_dist_tit + 12
+        chart_tot = BarChart()
+        chart_tot.type = "col"
+        chart_tot.style = 10
+        chart_tot.legend = None
+        chart_tot.title = "Total de correos sin leer por Ciclo"
+        chart_tot.y_axis.title = "Correos sin leer"
+        chart_tot.x_axis.title = "Ciclo"
+        data_tot = Reference(ws_dash, min_col=3, min_row=fila_hdr_ciclos, max_row=fin_ciclos)
+        chart_tot.add_data(data_tot, titles_from_data=True)
+        chart_tot.set_categories(cats)
+        chart_tot.series[0].graphicalProperties.solidFill = "1B4332"
+        chart_tot.series[0].dLbls = DataLabelList()
+        chart_tot.series[0].dLbls.showVal = True
+        chart_tot.width = 14
+        chart_tot.height = 8
+        ws_dash.add_chart(chart_tot, f"A{fila_chart2}")
+
+        # Grafico 3: Promedio de correos sin leer por persona por Ciclo al lado del Grafico 2
+        chart_prom = BarChart()
+        chart_prom.type = "col"
+        chart_prom.style = 10
+        chart_prom.legend = None
+        chart_prom.title = "Promedio de correos sin leer por persona"
+        chart_prom.y_axis.title = "Promedio"
+        chart_prom.x_axis.title = "Ciclo"
+        data_prom = Reference(ws_dash, min_col=4, min_row=fila_hdr_ciclos, max_row=fin_ciclos)
+        chart_prom.add_data(data_prom, titles_from_data=True)
+        chart_prom.set_categories(cats)
+        chart_prom.series[0].graphicalProperties.solidFill = "0D6EFD"
+        chart_prom.series[0].dLbls = DataLabelList()
+        chart_prom.series[0].dLbls.showVal = True
+        chart_prom.width = 15
+        chart_prom.height = 8
+        ws_dash.add_chart(chart_prom, f"F{fila_chart2}")
+
+    anchos_dash = [22, 13, 15, 13, 12, 13, 14, 15, 12] + ([16, 17] if tiene_hist else []) + [38]
+    for i, ancho in enumerate(anchos_dash, start=1):
+        ws_dash.column_dimensions[get_column_letter(i)].width = ancho
+    ws_dash.freeze_panes = f"A{inicio_ciclos}"
+    _configurar_impresion(ws_dash)
+
+    # ---------------------------------------------------- Hoja 2: Alertas (>=umbral)
+    alertas_ordenadas = sorted(
+        alertas_global,
+        key=lambda r: _valor_numerico(r["no_leidos"]) or 0,
+        reverse=True,
+    )
+    ws_alerta.sheet_properties.tabColor = "B02A37" if alertas_ordenadas else "198754"
+    cols_alerta = 8 if tiene_hist else 6
+    ult_col_a = get_column_letter(cols_alerta)
+
+    ws_alerta.merge_cells(f"A1:{ult_col_a}1")
+    ws_alerta["A1"] = f"COLABORADORES EN ALERTA — TENER CUIDADO (>= {umbral} CORREOS SIN LEER)"
+    ws_alerta["A1"].font = font_titulo
+    ws_alerta["A1"].fill = fill_banner_alerta if alertas_ordenadas else fill_banner
+    ws_alerta["A1"].alignment = Alignment(horizontal="center", vertical="center")
+    ws_alerta.row_dimensions[1].height = 32
+
+    ws_alerta.merge_cells(f"A2:{ult_col_a}2")
+    ws_alerta["A2"] = (
+        f"{len(alertas_ordenadas)} colaborador(es) en alerta sobre {len(validos_global)} evaluados ({pct_alerta_glob:.1%})   |   "
+        f"Los colaboradores con menos de {umbral} correos no se muestran aquí."
+    )
+    ws_alerta["A2"].font = Font(name=fuente, italic=True, size=9, color="842029" if alertas_ordenadas else "0F5132")
+    ws_alerta["A2"].fill = fill_alerta if alertas_ordenadas else fill_subbanner
+    ws_alerta["A2"].alignment = Alignment(horizontal="center", vertical="center")
+    ws_alerta.row_dimensions[2].height = 20
+    ws_alerta.row_dimensions[3].height = 8
+
+    cab_alerta = ["#", "Ciclo", "Colaborador", "No leídos", "Prioridad"]
+    if tiene_hist:
+        cab_alerta += ["Prom. hist. (4 sem.)", "Variación"]
+    cab_alerta.append("Acción sugerida")
+
+    ws_alerta.row_dimensions[4].height = 26
+    for c_idx, titulo in enumerate(cab_alerta, start=1):
+        cell = ws_alerta.cell(row=4, column=c_idx, value=titulo)
+        cell.font = font_header
+        cell.fill = fill_header_alerta if alertas_ordenadas else fill_header
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        cell.border = borde
+
+    if alertas_ordenadas:
+        for rank, reg in enumerate(alertas_ordenadas, start=1):
+            r_num = 4 + rank
+            ws_alerta.row_dimensions[r_num].height = 21
+            num_a = _valor_numerico(reg["no_leidos"]) or 0
+            es_plus = isinstance(reg["no_leidos"], str) and reg["no_leidos"].endswith("+")
+            es_crit = num_a >= umbral_critico
+            prioridad = f"CRÍTICA (>= {umbral_critico})" if es_crit else "ALERTA — Tener cuidado"
+            accion = "Seguimiento prioritario" if es_crit else "Enviar recordatorio / revisar"
+
+            vals_a: list[Any] = [rank, reg["ciclo"] or "Sin ciclo", reg["nombre_excel"], num_a, prioridad]
+            if tiene_hist:
+                ph = reg.get("prom_hist")
+                var_txt = f"{num_a - ph:+.1f}" if ph is not None else "—"
+                vals_a += [ph if ph is not None else "—", var_txt]
+            vals_a.append(accion)
+
+            for c_idx, val in enumerate(vals_a, start=1):
+                cell = ws_alerta.cell(row=r_num, column=c_idx, value=val)
+                cell.border = borde
+                cell.fill = fill_critico if es_crit else (fill_alerta if rank % 2 == 1 else PatternFill("solid", fgColor="FFF5F5"))
+                cell.font = font_alerta if c_idx in (1, 4, 5) else font_alerta_txt
+                cell.alignment = Alignment(horizontal="center" if c_idx in (1, 4, 5, 6, 7) else "left", vertical="center")
+            if es_plus:
+                ws_alerta.cell(row=r_num, column=4).number_format = '0"+"'
+            if tiene_hist and reg.get("prom_hist") is not None:
+                ws_alerta.cell(row=r_num, column=6).number_format = "0.0"
+
+        fin_a = 4 + len(alertas_ordenadas)
+        ws_alerta.conditional_formatting.add(
+            f"D5:D{fin_a}",
+            DataBarRule(start_type="num", start_value=0, end_type="max", color="E63946"),
+        )
+        ws_alerta.auto_filter.ref = f"A4:{ult_col_a}{fin_a}"
+    else:
+        ws_alerta.merge_cells(f"A5:{ult_col_a}5")
+        cell = ws_alerta.cell(
+            row=5,
+            column=1,
+            value=f"¡Excelente! Ningún colaborador supera el umbral de {umbral} correos sin leer.",
+        )
+        cell.fill = fill_ok
+        cell.font = font_ok
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+        cell.border = borde
+        ws_alerta.row_dimensions[5].height = 28
+
+    anchos_a = [6, 20, 36, 14, 24] + ([18, 13] if tiene_hist else []) + [30]
+    for i, ancho in enumerate(anchos_a, start=1):
+        ws_alerta.column_dimensions[get_column_letter(i)].width = ancho
+    ws_alerta.freeze_panes = "A5"
+    _configurar_impresion(ws_alerta)
+
     wb.save(ruta)
 
 
 # ------------------------------------------------------------------ principal
 async def _procesar_colaborador(page, nombre, contar):
-    encontrado, href = await buscar_colaborador(page, nombre)
+    encontrado, href, subtexto = await buscar_colaborador(page, nombre)
     await abrir_mensajeria_directo(page, href)
     insignia, contados = await leer_no_leidos(page, contar)
     estado = "OK"
@@ -528,17 +1301,17 @@ async def _procesar_colaborador(page, nombre, contar):
         estado = "OK - insignia con '+', usa --contar para exacto"
     elif contados is not None and str(contados) != str(insignia):
         estado = "OK - el número rojo y la lista no coinciden, revisar"
-    return encontrado, insignia, contados, estado
+    return encontrado, subtexto, insignia, contados, estado
 
 
-async def ejecutar_async(a, nombres, usuario, clave):
-    total = len(nombres)
+async def ejecutar_async(a, colaboradores, usuario, clave):
+    total = len(colaboradores)
     n_hilos = max(1, min(a.hilos, total)) if total else 1
-    filas: list[list[Any]] = [[] for _ in range(total)]
+    filas: list[dict[str, Any]] = [{} for _ in range(total)]
     progreso = {"hechos": 0}
-    cola = asyncio.Queue()
-    for idx, nombre in enumerate(nombres):
-        cola.put_nowait((idx, nombre))
+    cola: asyncio.Queue[tuple[int, dict[str, Any]]] = asyncio.Queue()
+    for idx, reg in enumerate(colaboradores):
+        cola.put_nowait((idx, reg))
 
     async with async_playwright() as p:
         nav = await p.chromium.launch(headless=not a.ver)
@@ -562,20 +1335,44 @@ async def ejecutar_async(a, nombres, usuario, clave):
         async def worker(pg):
             while True:
                 try:
-                    idx, nombre = cola.get_nowait()
+                    idx, reg = cola.get_nowait()
                 except asyncio.QueueEmpty:
                     return
+                nombre = reg["nombre"]
+                ciclo = reg["ciclo"]
+                prom_hist = reg["prom_hist"]
                 hora = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
                 encontrado = ""
                 try:
-                    encontrado, insignia, contados, estado = await _procesar_colaborador(pg, nombre, a.contar)
-                    filas[idx] = [nombre, encontrado, insignia, contados, estado, hora]
+                    encontrado, subtexto, insignia, contados, estado = await _procesar_colaborador(pg, nombre, a.contar)
+                    ciclo_final = ciclo or inferir_ciclo_desde_cargo(subtexto)
+                    filas[idx] = {
+                        "ciclo": ciclo_final,
+                        "nombre_excel": nombre,
+                        "nombre_phidias": encontrado,
+                        "no_leidos": insignia,
+                        "contados": contados,
+                        "prom_hist": prom_hist,
+                        "estado": estado,
+                        "hora": hora,
+                    }
                     progreso["hechos"] += 1
-                    print(f"[{progreso['hechos']}/{total}] {nombre} => {insignia}", flush=True)
+                    num = _valor_numerico(insignia)
+                    marca = " [ALERTA]" if (num is not None and num >= a.alerta) else ""
+                    print(f"[{progreso['hechos']}/{total}] {nombre} ({ciclo_final}) => {insignia}{marca}", flush=True)
                 except Exception as e:
                     await guardar_diag(pg, f"error_{nombre}")
                     err = str(e).splitlines()[0]
-                    filas[idx] = [nombre, encontrado, None, None, "ERROR: " + err[:110], hora]
+                    filas[idx] = {
+                        "ciclo": ciclo or "Sin ciclo",
+                        "nombre_excel": nombre,
+                        "nombre_phidias": encontrado,
+                        "no_leidos": None,
+                        "contados": None,
+                        "prom_hist": prom_hist,
+                        "estado": "ERROR: " + err[:110],
+                        "hora": hora,
+                    }
                     progreso["hechos"] += 1
                     print(f"[{progreso['hechos']}/{total}] {nombre} => ERROR: {err}", flush=True)
                     try:
@@ -599,26 +1396,34 @@ def main():
     ap.add_argument("excel")
     ap.add_argument("--prueba", type=int, default=0)
     ap.add_argument("--hilos", type=int, default=5, help="Pestanas en paralelo (default: 5)")
+    ap.add_argument("--alerta", type=int, default=UMBRAL_ALERTA_DEFAULT, help="Umbral de alerta (default: 10)")
     ap.add_argument("--ver", action="store_true", help="Mostrar el navegador (por defecto va oculto)")
     ap.add_argument("--oculto", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--contar", action="store_true")
     a = ap.parse_args()
 
-    nombres, dup = leer_lista(a.excel)
+    colaboradores, dup = leer_lista(a.excel)
+    if not colaboradores:
+        sys.exit("No se encontraron colaboradores en el archivo.")
     if a.prueba:
-        nombres = nombres[: a.prueba]
-    print(f"{len(nombres)} colaboradores a consultar ({dup} repetidos omitidos) | hilos={min(a.hilos, max(1, len(nombres)))}")
+        colaboradores = colaboradores[: a.prueba]
+    ciclos_detectados = len({c["ciclo"] for c in colaboradores if c["ciclo"]})
+    print(
+        f"{len(colaboradores)} colaboradores a consultar ({dup} repetidos omitidos) | "
+        f"ciclos={ciclos_detectados or 'auto'} | hilos={min(a.hilos, len(colaboradores))} | alerta>={a.alerta}"
+    )
 
     usuario = os.environ.get("PHIDIAS_USER") or input("Usuario Phidias: ").strip()
     clave = os.environ.get("PHIDIAS_PASS") or getpass.getpass("Contraseña Phidias (no se ve al escribir): ")
 
     inicio = time.monotonic()
-    filas = asyncio.run(ejecutar_async(a, nombres, usuario, clave))
+    filas = asyncio.run(ejecutar_async(a, colaboradores, usuario, clave))
 
     salida = Path(a.excel).with_name(f"no_leidos_{dt.datetime.now():%Y-%m-%d_%H%M}.xlsx")
-    guardar_resultado(filas, salida, a.contar)
+    guardar_resultado(filas, salida, a.contar, umbral=a.alerta)
     seg = int(time.monotonic() - inicio)
-    print(f"\nListo en {seg // 60} min {seg % 60} s. Resultado: {salida}")
+    en_alerta = sum(1 for f in filas if (_valor_numerico(f["no_leidos"]) or 0) >= a.alerta)
+    print(f"\nListo en {seg // 60} min {seg % 60} s. Alertas (>={a.alerta}): {en_alerta}. Resultado: {salida}")
     if CARPETA_DIAG.exists():
         print("Hubo casos con problemas: revisa las capturas en la carpeta 'diagnostico'.")
 
